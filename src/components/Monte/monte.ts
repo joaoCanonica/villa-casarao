@@ -112,6 +112,8 @@ export function iniciarMonte(secao: HTMLElement): void {
     cena?.atualizar(estado);
     if (campo.name === 'c' || (estado.arco && !tinhaArco)) ver('convidados');
   });
+  // O endereço passa a levar as escolhas, e "/#visita" sem elas recarregaria a página e apagaria tudo. "#visita" só rola.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>(`a[href^="${location.pathname}#"]`)) a.setAttribute('href', a.hash);
   form.addEventListener('submit', (ev) => ev.preventDefault());
   // "Ver a cena com chuva", nas dúvidas: liga a chuva aqui mesmo, sem recarregar e sem perder o que o casal já escolheu.
   document.addEventListener('click', (ev) => {

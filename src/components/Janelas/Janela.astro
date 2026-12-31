@@ -17,12 +17,12 @@ const legenda = credito ?? (emProducao ? '' : 'Crédito pendente');
 
 <article class="janela" data-aberta={String(aberta)}>
   <div class="vao">
-    <Image src={src} alt={alt} widths={widths} sizes={sizes} format="avif" />
+    <Image src={src} alt={alt} widths={widths} sizes={sizes} format="avif" quality={45} />
     <i class="folha esquerda"></i>
     <i class="folha direita"></i>
   </div>
   <div class="peitoril"></div>
-  <h3><button type="button" aria-expanded={aberta ? 'true' : 'false'} aria-controls={id}>{titulo}</button></h3>
+  <h3><button type="button" disabled aria-expanded={aberta ? 'true' : 'false'} aria-controls={id}>{titulo}</button></h3>
   <div class="texto" id={id}>
     <slot />
     <p class="ver">
@@ -41,6 +41,9 @@ const legenda = credito ?? (emProducao ? '' : 'Crédito pendente');
 
 <script>
   import { abrirJanela } from './abrir';
+
+  // Sem JavaScript as janelas já nascem abertas e o botão não teria o que fazer.
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.janela h3 button')) b.disabled = false;
 
   document.addEventListener('click', (e) => {
     const botao = e.target instanceof Element && e.target.closest<HTMLButtonElement>('.janela h3 button');
@@ -126,8 +129,12 @@ const legenda = credito ?? (emProducao ? '' : 'Crédito pendente');
     border: 0;
     background: none;
     letter-spacing: inherit;
+    color: inherit;
     text-align: left;
     cursor: pointer;
+  }
+  button:disabled {
+    cursor: auto;
   }
   /* A janela inteira é o alvo do toque. */
   button::before {

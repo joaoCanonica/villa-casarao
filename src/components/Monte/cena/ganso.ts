@@ -14,7 +14,7 @@ const TRILHA: Record<Vista, [z: number, x0: number, x1: number, camera: 1 | -1]>
 const PASSO = 0.95;
 const PAUSA = 2.2;
 
-/** O ganso da casa. De vez em quando atravessa, para no meio, confere os noivos e segue. */
+/** O ganso da casa. De vez em quando atravessa, para no meio, confere o casal e segue. */
 export function criarGanso({ cena }: Contexto) {
   const bola = (r: number, e: [number, number, number], p: [number, number, number], cor: string, r3: [number, number, number] = [0, 0, 0]) => {
     const g = new T.SphereGeometry(r, 14, 10);

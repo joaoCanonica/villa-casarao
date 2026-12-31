@@ -28,8 +28,8 @@ const texturas = {
 };
 // Mesmos arquivos da Porta aberta: já estão no cache quando a pessoa chega aqui.
 const capela = foto('porta/capela.webp');
-const estreita = await getImage({ src: capela.src, width: 640, height: 1440, fit: 'cover', format: 'avif', quality: 50 });
-const larga = await getImage({ src: capela.src, width: 1440, format: 'avif', quality: 50 });
+const estreita = await getImage({ src: capela.src, width: 640, height: 1440, fit: 'cover', format: 'avif', quality: 40 });
+const larga = await getImage({ src: capela.src, width: 1440, format: 'avif', quality: 40 });
 const vistas = [
   { valor: 'convidados', rotulo: 'Do corredor' },
   { valor: 'altar', rotulo: 'Do altar' },

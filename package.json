@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test \"src/**/*.test.ts\"",
+    "qa": "playwright test",
     "midia": "node scripts/manifesto.ts",
     "pendencias": "node scripts/pendencias.ts"
   },
@@ -24,8 +25,10 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.8",
+    "@playwright/test": "1.63.0",
     "@types/node": "^22.20.8",
     "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
     "typescript": "^6.0.3"
   }
 }

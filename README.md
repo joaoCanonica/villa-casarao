@@ -84,3 +84,13 @@ Para ligar:
 - **Prévia e dev não contam**, mesmo com a medição ligada. Quem usa sinal de não rastrear ou recusa em `/privacidade` também não.
 - **Limites:** 5.000 eventos por dia e 13 meses guardados. O endereço de envio é público, então alguém pode inflar os números: servem para comparar, não para cobrar.
 - **Plano gratuito do Supabase:** pausa o projeto sem uso. O site continua funcionando, só não conta.
+
+## Revisão antes de publicar
+
+```bash
+pnpm build:previa
+pnpm test
+pnpm qa
+```
+
+`pnpm qa` abre o que está em `dist` em 390, 768, 1440 e 1920: clica em cada botão e link, anda só com o teclado, roda o axe e confere sem JavaScript, sem WebGL e com movimento reduzido. Falha se a página inicial passar de 1,2 MB (sem 3D nem vídeo) ou de 35 KB de JavaScript inicial. Na primeira vez em cada computador: `pnpm exec playwright install chromium`. `pnpm test` procura as palavras proibidas no build.

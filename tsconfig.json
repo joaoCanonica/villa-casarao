@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": { "noUncheckedIndexedAccess": true, "types": ["node"] },
-  "include": [".astro/types.d.ts", "src", "scripts", "astro.config.ts"],
+  "include": [".astro/types.d.ts", "src", "scripts", "qa", "playwright.config.ts", "astro.config.ts"],
   "exclude": ["dist", "prototipo"]
 }

@@ -24,10 +24,10 @@ const folhas = [
 <section class="porta" id="porta" data-abertura aria-label="Abertura">
   <div class="quadro">
     <div class="palco">
-      <Foto src={fechada.src} parada={aberta.src} alt="Porta verde da capela de pedra, de frente para a baía" qualidade={45} prioridade />
+      <Foto src={fechada.src} parada={aberta.src} alt="Porta verde da capela de pedra, de frente para a baía" qualidade={40} prioridade />
       <div class="cena interior parede"></div>
-      <template class="modelo"><div class="foto-aberta"><Foto src={aberta.src} alt="" qualidade={50} /></div></template>
-      <noscript><Foto src={aberta.src} alt="" qualidade={50} /></noscript>
+      <template class="modelo"><div class="foto-aberta"><Foto src={aberta.src} alt="" qualidade={40} /></div></template>
+      <noscript><Foto src={aberta.src} alt="" qualidade={40} /></noscript>
       <div class="cena folhas">
         {
           folhas.map(({ lado, src }) => (
@@ -39,7 +39,7 @@ const folhas = [
         }
       </div>
       <div class="cena bancos">
-        <Foto src={fechada.src} parada={aberta.src} alt="" qualidade={45} />
+        <Foto src={fechada.src} parada={aberta.src} alt="" qualidade={40} />
         <div class="interior"></div>
       </div>
       <div class="cena fresta"></div>
