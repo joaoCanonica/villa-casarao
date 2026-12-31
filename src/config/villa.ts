@@ -60,6 +60,11 @@ export const villa = {
   }),
 
   // Avisos: ficam fora da página até a resposta chegar.
+  prepararNaCasa: campo<string>({
+    v: 'Vocês se arrumam aqui mesmo, cada um no seu espaço, com a família por perto.',
+    s: 'aviso',
+    fonte: 'Texto do protótipo para a primeira janela, sem fonte. Confirmar se o casal se arruma na Villa e em quantos espaços',
+  }),
   historia: campo<{ ano: string; texto: string }>({
     v: null,
     s: 'aviso',

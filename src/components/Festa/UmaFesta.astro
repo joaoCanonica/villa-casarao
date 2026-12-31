@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { foto } from '../../lib/midia';
+import Botao from '../Botao.astro';
+import Creditos from './Creditos.astro';
+
+type Props = { festa: CollectionEntry<'festas'>; outras: CollectionEntry<'festas'>[] };
+const { festa, outras } = Astro.props;
+---
+
+<header>
+  <h1>{festa.data.nome}</h1>
+  <div>
+    <p>{festa.data.texto}</p>
+    <Creditos festa={festa.data} />
+  </div>
+</header>
+<div class="fotos">
+  {
+    festa.data.fotos.map((caminho, i) => {
+      const { src, alt } = foto(caminho);
+      return (
+        <Image src={src} alt={alt} widths={[360, 540, 720, 1125].filter((w) => w <= src.width)} sizes="(min-width: 900px) 48vw, 92vw" format="avif" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+      );
+    })
+  }
+</div>
+<section>
+  <h2>Gostaram das cores?</h2>
+  <p>Abram o montador com elas já escolhidas e troquem o que quiserem.</p>
+  <Botao href={`/?f=${festa.data.flores}#monte`}>Montar com estas cores</Botao>
+  {
+    outras.length > 0 && (
+      <nav aria-label="Outras festas">
+        {outras.map((o) => (
+          <a href={`/festas/${o.id}/`}>{o.data.nome}</a>
+        ))}
+      </nav>
+    )
+  }
+</section>
+
+<style>
+  header {
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e4) var(--margem);
+  }
+  header div {
+    display: grid;
+    gap: var(--e2);
+    align-content: end;
+    max-width: 34em;
+  }
+  .fotos {
+    display: grid;
+    gap: 14px;
+    padding-inline: var(--margem);
+  }
+  .fotos :global(img) {
+    width: 100%;
+  }
+  section {
+    display: grid;
+    justify-items: start;
+    gap: var(--e3);
+    padding: var(--e5) var(--margem);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e3);
+  }
+  nav a {
+    padding: 10px 0;
+    font-weight: 650;
+  }
+  @media (min-width: 900px) {
+    header {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--e4);
+    }
+    /* Duas colunas desencontradas, cada foto na proporção dela. */
+    .fotos {
+      display: block;
+      columns: 2;
+      column-gap: 14px;
+    }
+    .fotos :global(img) {
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+  }
+</style>

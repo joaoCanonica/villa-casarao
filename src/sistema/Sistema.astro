@@ -7,7 +7,8 @@ import Campo from '../components/Campo.astro';
 import Citacao from '../components/Citacao.astro';
 import Faixa from '../components/Faixa.astro';
 import GrupoOpcoes from '../components/GrupoOpcoes.astro';
-import Janela from '../components/Janela.astro';
+import Janela from '../components/Janelas/Janela.astro';
+import FotoInteira from '../components/Janelas/FotoInteira.astro';
 import Pergunta from '../components/Pergunta.astro';
 import Topo from '../components/Topo.astro';
 import Base from '../layouts/Base.astro';
@@ -164,6 +165,7 @@ const escala = [
       <Botao tipo="contorno">Contorno</Botao>
     </div>
   </Faixa>
+  <FotoInteira />
 </Base>
 
 <style>

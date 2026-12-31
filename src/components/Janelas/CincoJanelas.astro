@@ -1,0 +1,191 @@
+---
+import { villa } from '../../config/villa';
+import { publico } from '../../lib/campo';
+import FotoInteira from './FotoInteira.astro';
+import Janela from './Janela.astro';
+
+type Props = { id?: string };
+const { id } = Astro.props;
+const preparar = publico(villa.prepararNaCasa);
+---
+
+<section id={id} class="casa">
+  <header>
+    <h2>Cinco janelas,<br />um dia inteiro.</h2>
+    <p>O casarão tem cinco janelas para a baía. Abram cada uma.</p>
+  </header>
+  <div class="fachada">
+    <div class="beiral"></div>
+    <div class="fila">
+      <Janela id="janela-1" titulo={preparar ? 'Acordar na casa' : 'Chegar na casa'} imagem="lugar/casarao.webp" aberta>
+        <p>{preparar ?? 'O casarão aparece entre as árvores, branco, de porta azul.'}</p>
+      </Janela>
+      <Janela id="janela-2" titulo="O sim" imagem="lugar/silhueta-capela.webp">
+        <p>Em frente à capela de pedra, embaixo da buganvília.</p>
+      </Janela>
+      <Janela id="janela-3" titulo="As fotos" imagem="lugar/coreto.webp">
+        <p>Escadaria, coreto, lago, ponte. Tudo dentro da Villa, sem pegar carro.</p>
+      </Janela>
+      <Janela id="janela-4" titulo="O almoço" imagem="festa/coral-mesa.webp">
+        <p>Mesas sob a cobertura, ao lado do casarão, com a baía de fundo.</p>
+      </Janela>
+      <Janela id="janela-5" titulo="O sol na água" imagem="lugar/por-do-sol.webp">
+        <p>Ele se põe bem na frente. A pista já está aberta.</p>
+      </Janela>
+    </div>
+  </div>
+  <FotoInteira />
+</section>
+
+<script>
+  import { abrirJanela } from './abrir';
+
+  // No celular, a janela que chega ao centro abre sozinha.
+  const fila = document.querySelector<HTMLElement>('.fachada .fila')!;
+  const estreita = matchMedia('(max-width: 899px)');
+  const janelas = [...fila.querySelectorAll<HTMLElement>('.janela')];
+  const io = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) if (e.intersectionRatio >= 0.7) abrirJanela(e.target as HTMLElement);
+    },
+    { root: fila, threshold: 0.7 },
+  );
+  const ligar = () => janelas.forEach((j) => (estreita.matches ? io.observe(j) : io.unobserve(j)));
+  estreita.addEventListener('change', ligar);
+  ligar();
+
+  // Toque ou teclado numa vizinha: ela vem para o centro.
+  fila.addEventListener('click', (e) => {
+    const janela = e.target instanceof Element && e.target.closest('.janela');
+    if (!janela || !estreita.matches) return;
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    janela.scrollIntoView({ inline: 'center', block: 'nearest', behavior: parado ? 'instant' : 'smooth' });
+  });
+</script>
+
+<style>
+  .casa {
+    /* O respiro da faixa já livra o topo do site. */
+    scroll-margin-top: -90px;
+    padding-top: var(--e5);
+    overflow: clip;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--e3) var(--e4);
+    padding-inline: var(--margem);
+  }
+  header p {
+    max-width: 25em;
+  }
+  /* A fachada: beiral de telha, cunhais laranja e parede caiada. */
+  .fachada {
+    --telha: color-mix(in srgb, var(--cunhal) 72%, var(--mata));
+    --quina: clamp(18px, 2.6vw, 44px);
+    position: relative;
+    margin-top: var(--e4);
+    background: linear-gradient(var(--cal2), var(--cal) 14%);
+    border-bottom: 1.5px solid var(--linha);
+  }
+  .beiral {
+    position: relative;
+    z-index: 2;
+    height: 59px;
+    border-bottom: 15px solid var(--cunhal);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--telha) 0 17px,
+      color-mix(in srgb, var(--telha) 72%, var(--mata)) 17px 21px,
+      color-mix(in srgb, var(--telha) 84%, var(--cal)) 21px 34px
+    );
+    box-shadow: 0 12px 22px color-mix(in srgb, var(--tinta) 20%, transparent);
+  }
+  .fachada::before,
+  .fachada::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 59px;
+    bottom: 0;
+    width: var(--quina);
+    background: var(--cunhal);
+  }
+  .fachada::before {
+    left: 0;
+  }
+  .fachada::after {
+    right: 0;
+  }
+
+  .fila {
+    display: flex;
+    padding: 44px 15vw var(--e4);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .fila :global(.janela) {
+    /* Cresce 1 também aqui, sem efeito: ao virar a tela, a largura não anima a partir do zero. */
+    flex: 1 0 70vw;
+    scroll-snap-align: center;
+    --proporcao: 4 / 5;
+  }
+
+  @media (min-width: 900px) {
+    .fila {
+      gap: clamp(14px, 1.8vw, 28px);
+      padding: 52px clamp(46px, 6vw, 110px) 0;
+      overflow: visible;
+    }
+    .fila :global(.janela) {
+      flex: 1 1 0;
+      --proporcao: 3 / 5;
+      padding-bottom: var(--e4);
+    }
+    /* Com JS: uma aberta e quatro fechadas, altura fixa para nada pular embaixo. */
+    @media (scripting: enabled) {
+      .fila {
+        --legenda: 10.5rem;
+        height: clamp(34rem, 86svh, 51rem);
+      }
+      .fila :global(.janela) {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0;
+        --proporcao: auto;
+        transition: flex-grow 0.45s var(--abrir);
+      }
+      .fila :global(.janela[data-aberta='true']) {
+        flex-grow: 5.2;
+      }
+      .fila :global(.vao) {
+        flex: 1;
+        min-height: 0;
+      }
+      .fila :global(.janela h3) {
+        flex: none;
+      }
+      /* Legenda de altura fixa: a janela não muda de altura quando o texto muda de largura. */
+      .fila :global(.janela .texto) {
+        flex: none;
+        height: var(--legenda);
+      }
+      .fila :global(.janela[data-aberta='false'] .texto) {
+        display: none;
+      }
+      .fila :global(.janela[data-aberta='false'] h3) {
+        height: calc(var(--legenda) + var(--e1) + 1.15 * var(--t-h3));
+        font-size: 1.25rem;
+      }
+    }
+  }
+  @media (min-width: 1200px) and (scripting: enabled) {
+    .fila {
+      --legenda: 8.2rem;
+    }
+  }
+</style>

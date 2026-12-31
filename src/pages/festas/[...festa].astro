@@ -1,0 +1,27 @@
+---
+/** /festas e uma página por casamento. Em produção, sem nenhum casamento autorizado, nem /festas existe. */
+import Base from '../../layouts/Base.astro';
+import TodasAsFestas from '../../components/Festa/TodasAsFestas.astro';
+import UmaFesta from '../../components/Festa/UmaFesta.astro';
+import Topo from '../../components/Topo.astro';
+import { festasNoAr } from '../../lib/festas-no-ar';
+import { navegacao } from '../../lib/navegacao';
+
+export async function getStaticPaths() {
+  const festas = await festasNoAr();
+  if (!festas.length) return [];
+  return [
+    { params: { festa: undefined }, props: { festa: undefined, festas } },
+    ...festas.map((festa) => ({ params: { festa: festa.id }, props: { festa, festas } })),
+  ];
+}
+
+const { festa, festas } = Astro.props;
+const titulo = festa ? `${festa.data.nome}, casamento na Villa Casarão` : 'Festas de casamento na Villa Casarão, Florianópolis';
+const descricao = festa ? festa.data.texto : 'Decorações reais, feitas na Villa Casarão, no Ribeirão da Ilha. Cada uma com o nome de quem fez.';
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <Topo slot="topo" links={await navegacao()} />
+  {festa ? <UmaFesta festa={festa} outras={festas.filter((f) => f.id !== festa.id)} /> : <TodasAsFestas festas={festas} />}
+</Base>

@@ -1,0 +1,48 @@
+---
+import Clipe from './Clipe.astro';
+---
+
+<section class="anfitrioes">
+  <div class="gansos"><Clipe nome="gansos" rotulo="o vídeo dos gansos" sizes="(min-width: 900px) 28vw, 44vw" /></div>
+  <div class="ovelhas"><Clipe nome="ovelhas" rotulo="o vídeo das ovelhas" sizes="(min-width: 900px) 28vw, 44vw" /></div>
+  <div class="texto">
+    <h2>Os anfitriões já moram aqui.</h2>
+    <p>Gansos na porta da capela, ovelhas no gramado. Ninguém contratou, eles são da casa.</p>
+  </div>
+</section>
+
+<style>
+  .anfitrioes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e3) 14px;
+    padding: var(--e5) var(--margem);
+  }
+  .anfitrioes :global(.clipe) {
+    aspect-ratio: 9 / 13;
+  }
+  .ovelhas {
+    margin-top: 44px;
+  }
+  .texto {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--e3);
+  }
+  p {
+    max-width: 26em;
+  }
+  @media (min-width: 900px) {
+    .anfitrioes {
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: clamp(18px, 3vw, 48px);
+      align-items: end;
+    }
+    .ovelhas {
+      margin: 0 0 -60px;
+    }
+    .texto {
+      grid-column: auto;
+    }
+  }
+</style>

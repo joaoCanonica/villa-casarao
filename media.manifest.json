@@ -36,6 +36,33 @@
     "alt": "Ovelha pastando no jardim"
   },
   {
+    "arquivo": "src/assets/clipe/aerea.webp",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Vista aérea da propriedade entre a mata e a baía"
+  },
+  {
+    "arquivo": "src/assets/clipe/gansos.webp",
+    "origem": "videos/SaveClip.App_AQOPprVEnRWPeGTQzHQETlfZkfcAoNG38b1fTWdHMqf1IpagzQn1x3c3jUiUH-JCw9tOKnao0dHBxZr8HozvYVhiG3XSpcDOvwav40U.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Gansos andando no pátio da capela"
+  },
+  {
+    "arquivo": "src/assets/clipe/ovelhas.webp",
+    "origem": "videos/snapinsta-1798684045814.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Ovelha pastando no jardim"
+  },
+  {
     "arquivo": "src/assets/festa/branco-cardapio.webp",
     "origem": "videos/SaveClip.App_AQO4vbQLsvKiECg1mlnY8cU3VNYtaYjPfHgPIGQlVr2OjC2e2L_kjawgkQf3t4CwqtHyUeJ0lbrdZ6bl8bU0PpkaLnBWf1jvRJTnn6E.mp4",
     "autor": null,

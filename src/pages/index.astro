@@ -1,15 +1,27 @@
 ---
-import Base from '../layouts/Base.astro';
+import Aerea from '../components/Aerea.astro';
+import Anfitrioes from '../components/Anfitrioes.astro';
+import Festa from '../components/Festa/Festa.astro';
+import CincoJanelas from '../components/Janelas/CincoJanelas.astro';
 import Monte from '../components/Monte/Monte.astro';
 import Porta from '../components/Porta/Porta.astro';
 import Topo from '../components/Topo.astro';
+import Base from '../layouts/Base.astro';
+import { festasNoAr } from '../lib/festas-no-ar';
+import { navegacao } from '../lib/navegacao';
+
+const festas = await festasNoAr();
 ---
 
 <Base
   titulo="Villa Casarão, casamentos no Ribeirão da Ilha, Florianópolis"
   descricao="Casamentos de frente para a baía, no Ribeirão da Ilha, em Florianópolis. Conversem com a Villa pelo WhatsApp e marquem a visita."
 >
-  <Topo slot="topo" sobreFoto />
+  <Topo slot="topo" links={await navegacao()} sobreFoto />
   <Porta destino="#monte" />
   <Monte id="monte" />
+  <CincoJanelas id="casa" />
+  {festas.length > 0 && <Festa id="festa" festas={festas} />}
+  <Aerea />
+  <Anfitrioes />
 </Base>

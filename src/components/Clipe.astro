@@ -1,0 +1,116 @@
+---
+/** Vídeo mudo em laço. Só baixa perto da tela e para fora dela. Sem JS, com movimento reduzido ou economia de dados, fica a imagem. */
+import { Image } from 'astro:assets';
+import { clipe } from '../lib/midia';
+
+type Props = { nome: string; sizes: string; /** O que aparece no botão: "Pausar os gansos". */ rotulo: string };
+const { nome, sizes, rotulo } = Astro.props;
+const { video, parada, alt } = clipe(nome);
+const widths = [360, 540, 800, 1276].filter((w) => w < parada.width).concat(parada.width);
+---
+
+<div class="clipe">
+  <Image src={parada} alt={alt} widths={widths} sizes={sizes} format="avif" />
+  <video data-src={video} width={parada.width} height={parada.height} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+  ></video>
+  <button type="button" hidden aria-label={`Tocar ${rotulo}`} data-rotulo={rotulo}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+      <path class="tocar" d="M8 5.5v13l10.5-6.5z"></path>
+      <path class="pausar" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const economia = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+
+  for (const caixa of document.querySelectorAll<HTMLElement>('.clipe')) {
+    const video = caixa.querySelector('video')!;
+    const botao = caixa.querySelector('button')!;
+    /** O que a pessoa quer. A posição na tela só decide se toca agora. */
+    let quer = !parado && !economia;
+    let perto = false;
+
+    const aplicar = () => {
+      if (quer && perto) {
+        if (!video.src) video.src = video.dataset.src!;
+        // O navegador pode recusar (modo de pouca bateria): fica a imagem e o botão para tocar.
+        video.play().catch((e: unknown) => {
+          if (e instanceof DOMException && e.name === 'NotAllowedError') {
+            quer = false;
+            mostrar();
+          }
+        });
+      } else video.pause();
+      mostrar();
+    };
+    const mostrar = () => {
+      caixa.dataset.tocando = String(quer);
+      botao.setAttribute('aria-label', `${quer ? 'Pausar' : 'Tocar'} ${botao.dataset.rotulo}`);
+    };
+    video.addEventListener('playing', () => (caixa.dataset.pronto = ''), { once: true });
+    botao.addEventListener('click', () => {
+      quer = !quer;
+      aplicar();
+    });
+    botao.hidden = false;
+    new IntersectionObserver(
+      ([e]) => {
+        perto = e!.isIntersecting;
+        aplicar();
+      },
+      { rootMargin: '150px 0px' },
+    ).observe(caixa);
+  }
+</script>
+
+<style>
+  .clipe {
+    position: relative;
+    overflow: hidden;
+    background: var(--mata);
+  }
+  img,
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  video {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  [data-pronto] video {
+    opacity: 1;
+  }
+  button {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--mata) 82%, transparent);
+    color: var(--cal);
+    cursor: pointer;
+    --foco: var(--cunhal);
+  }
+  button[hidden] {
+    display: none;
+  }
+  button:hover {
+    background: var(--mata);
+  }
+  [data-tocando='true'] .tocar,
+  [data-tocando='false'] .pausar {
+    display: none;
+  }
+</style>

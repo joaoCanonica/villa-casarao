@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { foto } from '../../lib/midia';
+
+type Props = { festas: CollectionEntry<'festas'>[] };
+const { festas } = Astro.props;
+---
+
+<header>
+  <h1>Festas que já foram aqui.</h1>
+  <p>Decorações reais, feitas na Villa. Cada uma com o nome de quem fez.</p>
+</header>
+{
+  festas.map((f, i) => {
+    const [grande, pequena] = [foto(f.data.fotos[0]!), foto(f.data.fotos[1] ?? f.data.fotos[0]!)];
+    return (
+      <article>
+        <div class="par">
+          <Image src={grande.src} alt={grande.alt} widths={[360, 540, 720, 1100]} sizes="(min-width: 900px) 40vw, 62vw" format="avif" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+          <Image src={pequena.src} alt={pequena.alt} widths={[240, 360, 540]} sizes="(min-width: 900px) 20vw, 30vw" format="avif" loading={i ? 'lazy' : 'eager'} />
+        </div>
+        <div class="texto">
+          <h2>
+            <a href={`/festas/${f.id}/`}>{f.data.nome}</a>
+          </h2>
+          <p>{f.data.texto}</p>
+        </div>
+      </article>
+    );
+  })
+}
+
+<style>
+  header {
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e4) var(--margem) 0;
+  }
+  h1 {
+    max-width: 9em;
+  }
+  article {
+    position: relative;
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e4) var(--margem);
+  }
+  article:last-of-type {
+    padding-bottom: var(--e5);
+  }
+  .par {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    align-items: end;
+  }
+  .par :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .texto {
+    display: grid;
+    gap: var(--e2);
+    align-content: end;
+    max-width: 30em;
+  }
+  h2 a {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
+  }
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  @media (min-width: 900px) {
+    article {
+      grid-template-columns: 1.7fr 1fr;
+      gap: clamp(30px, 5vw, 84px);
+    }
+    /* Um para cada lado, para a página não virar pilha de cartões. */
+    article:nth-of-type(even) {
+      grid-template-columns: 1fr 1.7fr;
+    }
+    article:nth-of-type(even) .par {
+      order: 2;
+      grid-template-columns: 1fr 2fr;
+    }
+    article:nth-of-type(even) .par :global(img:first-child) {
+      order: 2;
+    }
+  }
+</style>

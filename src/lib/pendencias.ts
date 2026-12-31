@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { villa } from '../config/villa.ts';
 import type { Campo, Status } from './campo.ts';
+import { faltaNaFesta, type Festa } from './festas.ts';
 
 export type Midia = {
   arquivo: string;
@@ -75,7 +76,6 @@ export function pendenciasDeMidia(manifesto: Midia[], arquivos: string[]): Pende
 }
 
 type Duvida = { id: string; pergunta: string; resposta: Campo<string> };
-type Festa = { id: string; nome: string; creditos: unknown[] };
 
 /** Tudo o que falta, lido do disco. Bloqueantes primeiro. */
 export function lerPendencias(): Pendencia[] {
@@ -85,9 +85,10 @@ export function lerPendencias(): Pendencia[] {
     ...pendenciasDeCampos(villa),
     ...pendenciasDeMidia(lerJson<Midia[]>(MANIFESTO), listarMidia()),
     ...pendenciasDeCampos(Object.fromEntries(duvidas.map((d) => [`Dúvida: ${d.pergunta}`, d.resposta]))),
-    ...festas
-      .filter((f) => !f.creditos.length)
-      .map((f): Pendencia => ({ nivel: 'aviso', item: `Festa: ${f.nome}`, detalhe: 'Falta quem fez decoração, flores e foto' })),
+    ...festas.flatMap((f): Pendencia[] => {
+      const falta = faltaNaFesta(f);
+      return falta.length ? [{ nivel: 'aviso', item: `Festa: ${f.nome}`, detalhe: `Fora do ar até ter ${falta.join(', ')}` }] : [];
+    }),
   ];
   return todas.sort((a, b) => Number(b.nivel === 'bloqueante') - Number(a.nivel === 'bloqueante'));
 }

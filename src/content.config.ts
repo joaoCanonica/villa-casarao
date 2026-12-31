@@ -23,12 +23,19 @@ const avaliacoes = defineCollection({
 const festas = defineCollection({
   loader: file('src/content/festas.json'),
   schema: z.object({
+    ordem: z.number(),
     nome: z.string(),
-    /** Caminhos dentro de src/assets. Alt e autor vêm do media.manifest.json. */
+    /** Só o que dá para ver nas fotos. */
+    texto: z.string(),
+    /** Paleta do montador mais parecida, para o link "Montar com estas cores". */
+    flores: z.enum(['coral', 'branco', 'rosa', 'azulejo']),
+    /** Caminhos dentro de src/assets. Alt e autor vêm do media.manifest.json. As quatro primeiras vão para a página inicial. */
     fotos: z.array(z.string()).min(1),
     creditos: z.array(
       z.object({ funcao: z.enum(['decoração', 'flores', 'foto', 'filme']), nome: z.string(), link: z.url().optional() }),
     ),
+    /** Onde está o ok do casal para o casamento ter página. O documento não vem para o repositório. */
+    autorizacao: z.string().nullable(),
   }),
 });
 

@@ -1,0 +1,90 @@
+---
+/** Uma por página. As janelas abrem a foto aqui. */
+---
+
+<dialog class="foto-inteira" id="foto-inteira" aria-label="Foto em tela cheia">
+  <figure>
+    <img alt="" />
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="fechar">Fechar</button>
+</dialog>
+
+<script>
+  const d = document.querySelector<HTMLDialogElement>('#foto-inteira')!;
+  const img = d.querySelector('img')!;
+  document.addEventListener('click', (e) => {
+    const link = e.target instanceof Element && e.target.closest<HTMLAnchorElement>('a[data-foto-inteira]');
+    // Ctrl, Cmd e botão do meio seguem abrindo em outra aba.
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    img.removeAttribute('src');
+    img.width = Number(link.dataset.largura);
+    img.height = Number(link.dataset.altura);
+    img.alt = link.dataset.alt!;
+    img.src = link.href;
+    d.style.setProperty('--w', `${link.dataset.largura}`);
+    d.style.setProperty('--h', `${link.dataset.altura}`);
+    d.querySelector('figcaption')!.textContent = link.dataset.credito!;
+    d.showModal();
+  });
+  // Clique em qualquer lugar fora da foto e da legenda fecha. Esc já vem do navegador.
+  d.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('figure > *')) d.close();
+  });
+</script>
+
+<style>
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 62px 0 14px;
+    border: 0;
+    background: var(--mata);
+    color: var(--cal);
+    --foco: var(--cunhal);
+  }
+  dialog[open] {
+    display: grid;
+    place-items: center;
+    animation: chegar 0.35s both;
+  }
+  @keyframes chegar {
+    from {
+      opacity: 0;
+    }
+  }
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+  figure {
+    display: grid;
+    gap: var(--e2);
+    justify-items: center;
+  }
+  /* Cabe na tela sem passar de 1,5 vez o tamanho real: as fotos do Google têm 680 px. */
+  img {
+    width: min(100vw, var(--w) * 1.5px, (100dvh - 140px) * var(--w) / var(--h));
+    height: auto;
+    background: color-mix(in srgb, var(--cal) 8%, transparent);
+  }
+  figcaption {
+    padding-inline: var(--margem);
+  }
+  .fechar {
+    position: absolute;
+    top: 7px;
+    right: var(--margem);
+    min-height: 48px;
+    padding: 0 0.4em;
+    border: 0;
+    background: none;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+</style>

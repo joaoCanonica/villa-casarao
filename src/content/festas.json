@@ -1,34 +1,49 @@
 [
   {
     "id": "coral",
+    "ordem": 1,
     "nome": "Coral e buganvília",
+    "texto": "Guardanapo laranja, flor do campo e vela na mesa. No teto, tecido branco e luminária de palha.",
+    "flores": "coral",
     "fotos": [
       "festa/coral-redonda.webp",
       "festa/coral-doces.webp",
       "festa/coral-prato.webp",
-      "festa/lirio.webp"
+      "festa/lirio.webp",
+      "festa/coral-mesa.webp",
+      "festa/coral-luz.webp"
     ],
-    "creditos": []
+    "creditos": [],
+    "autorizacao": null
   },
   {
     "id": "jardim",
+    "ordem": 2,
     "nome": "Jardim claro",
+    "texto": "Vaso de barro, flor miúda e lanterna pendurada. A mesa de doces ficou diante das janelas azuis do casarão.",
+    "flores": "rosa",
     "fotos": [
       "festa/jardim-mesa.webp",
       "festa/jardim-doces.webp",
       "festa/jardim-prato.webp",
-      "festa/jardim-longa.webp"
+      "festa/jardim-longa.webp",
+      "festa/jardim-cadeiras.webp"
     ],
-    "creditos": []
+    "creditos": [],
+    "autorizacao": null
   },
   {
     "id": "branco",
+    "ordem": 3,
     "nome": "Branco",
+    "texto": "Flor miúda, tecido leve e a água brilhando atrás dos doces. O cardápio veio em pedra.",
+    "flores": "branco",
     "fotos": [
       "festa/branco-doces.webp",
       "festa/branco-cardapio.webp",
       "festa/branco-jardim.webp"
     ],
-    "creditos": []
+    "creditos": [],
+    "autorizacao": null
   }
 ]

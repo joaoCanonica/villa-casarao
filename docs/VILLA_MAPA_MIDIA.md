@@ -57,3 +57,5 @@
 - `public/video/aerea.mp4`: cortado em 3,4 s. A versão anterior terminava com o rosto de uma pessoa em close.
 - Origem de cada arquivo conferida por comparação de imagem e registrada em `media.manifest.json`. `festa/branco-rosa` é do V2 (Dream Films), outro casamento, e por isso ficou fora da festa "Branco", que é do V5.
 - `porta/porta-e` e `porta-d`: emenda horizontal na altura de 620 px desfeita. Os bancos voltam para a frente das folhas por recorte em `Porta.astro`.
+- `public/video/aerea.mp4`: refeito do V2 em 1276 px (trecho de 159,65 s a 161,65 s), duas vezes mais lento e em ida e volta, para o laço não ter corte.
+- `clipe/`: primeiro quadro de cada vídeo, usado como imagem parada.

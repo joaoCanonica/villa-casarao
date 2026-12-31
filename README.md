@@ -32,3 +32,9 @@ Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/s
 - **Cena 3D:** `cena/` só é baixada perto da seção. As cores dos materiais ficam em `cena/paleta.ts`; as da interface, em `tokens.css`.
 - **Convidados:** o teto vem de `villa.capacidade`. Enquanto ela não for confirmada, vale 150 com aviso na página.
 - **Conferência:** no `pnpm dev`, `cenaDoMonte.medidas()` no console mostra desenhos por quadro e resolução, e `cenaDoMonte.ganso(7)` chama o ganso.
+
+## Festas e janelas
+
+- **Casamento no ar:** `src/content/festas.json`. Em produção, só aparece o que tem quem fez a decoração, as flores e a foto (ou o filme) e a `autorizacao` do casal. Sem nenhum, a seção, o link do topo e `/festas` não são gerados.
+- **Crédito de foto:** sai de `autor` no `media.manifest.json`. Em produção, usar mídia sem autor ou autorização derruba o build.
+- **Clipes:** `public/video/<nome>.mp4` e o primeiro quadro em `src/assets/clipe/<nome>.webp`. Trocou o vídeo, troque o quadro.

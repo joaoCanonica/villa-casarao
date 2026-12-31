@@ -1,0 +1,39 @@
+---
+import { emProducao } from '../../lib/etapa';
+import { faltaNaFesta, type Festa } from '../../lib/festas';
+
+type Props = { festa: Pick<Festa, 'creditos' | 'autorizacao'> };
+const { festa } = Astro.props;
+const FUNCAO: Record<string, string> = { decoração: 'Decoração', flores: 'Flores', foto: 'Foto', filme: 'Filme' };
+const falta = emProducao ? [] : faltaNaFesta(festa);
+---
+
+{
+  festa.creditos.length > 0 && (
+    <ul>
+      {festa.creditos.map((c) => (
+        <li>
+          {FUNCAO[c.funcao]}: {c.link ? <a href={c.link}>{c.nome}</a> : <strong>{c.nome}</strong>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+{falta.length > 0 && <p>Só na prévia: falta {falta.join(', ')}.</p>}
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--e3);
+    padding: 0;
+    list-style: none;
+  }
+  strong,
+  a {
+    font-weight: 650;
+  }
+  p {
+    color: var(--texto2);
+  }
+</style>
