@@ -29,7 +29,7 @@ function gramado({ cena, textura }: Contexto) {
   }
   g.setAttribute('color', new T.BufferAttribute(cor, 3));
   g.computeVertexNormals();
-  malha(g, fosco(COR.branco, { vertexColors: true, map: textura('grama', 46, 34), roughness: 1 }), cena).castShadow = false;
+  malha(g, new T.MeshLambertMaterial({ vertexColors: true, map: textura('grama', 46, 34) }), cena).castShadow = false;
 }
 
 /** Fios de grama só onde a câmera chega perto. */

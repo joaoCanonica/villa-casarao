@@ -53,3 +53,9 @@ export async function descer(page: Page) {
 }
 
 export { expect };
+
+/** No celular o montador mostra uma escolha por vez. No computador, todas. */
+export const etapa = async (page: Page, nome: string) => {
+  const botao = page.locator(`.passos button[value=${nome}]`);
+  if (await botao.isVisible()) await botao.click();
+};

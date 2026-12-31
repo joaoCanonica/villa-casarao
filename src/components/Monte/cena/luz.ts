@@ -43,6 +43,8 @@ export function criarCeu(cena: T.Scene) {
   });
   const ceu = new T.Mesh(new T.SphereGeometry(1400, 32, 20), m);
   ceu.position.y = -19;
+  // Por último: só pinta o que ficou à mostra. As nuvens são a conta mais cara da cena.
+  ceu.renderOrder = 1;
   cena.add(ceu);
   return { uniforms };
 }

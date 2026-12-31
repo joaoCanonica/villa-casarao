@@ -121,11 +121,20 @@ export function iniciarMonte(secao: HTMLElement): void {
     if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault();
     const chuva = el<HTMLInputElement>('input[name=x][value=chuva]');
+    irPara('enfeites');
     secao.scrollIntoView();
     if (!chuva.checked) chuva.click();
     chuva.focus({ preventScroll: true });
     ver('convidados');
   });
+  // No celular, uma escolha por vez, com a cena sempre à vista. No computador o CSS mostra todas.
+  const passos = [...secao.querySelectorAll<HTMLButtonElement>('.passos button')];
+  const irPara = (nome: string) => {
+    for (const b of passos) b.setAttribute('aria-pressed', String(b.value === nome));
+    for (const e of secao.querySelectorAll<HTMLElement>('.etapa')) e.classList.toggle('atual', e.dataset.etapa === nome);
+    passos.find((b) => b.value === nome)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  for (const b of passos) b.addEventListener('click', () => irPara(b.value));
   for (const b of vistas)
     b.addEventListener('click', () => {
       mexeu = true;
@@ -210,6 +219,19 @@ export function iniciarMonte(secao: HTMLElement): void {
     lona.dataset.cena = 'foto';
     olhar.removeAttribute('tabindex');
   };
+  let rolou = 0;
+  /**
+   * Montar a cena ocupa o processador. Cada pedaço espera a rolagem parar, para não travar a travessia da Porta.
+   * Quem não para de rolar espera no máximo 4 segundos no total.
+   */
+  let paciencia = 4000;
+  const respiro = async () => {
+    await new Promise((ok) => setTimeout(ok, 0));
+    while (paciencia > 0 && performance.now() - rolou < 220) {
+      paciencia -= 60;
+      await new Promise((ok) => setTimeout(ok, 60));
+    }
+  };
   const montar = async () => {
     try {
       const [{ criarCena }] = await Promise.all([
@@ -217,8 +239,9 @@ export function iniciarMonte(secao: HTMLElement): void {
         // Sem a fonte, a placa sai com a letra reserva. Não é motivo para perder a cena.
         Promise.allSettled([document.fonts.load(`40px ${fontes.titulo}`), document.fonts.load(`40px ${fontes.texto}`)]),
       ]);
+      await respiro();
       const pronta = await criarCena({
-        canvas, fontes, estado, parado, aoPerder: semCena, texturas: JSON.parse(secao.dataset.texturas!) as Texturas,
+        canvas, fontes, estado, parado, respiro, aoPerder: semCena, texturas: JSON.parse(secao.dataset.texturas!) as Texturas,
       });
       cena = pronta;
       // O casal pode ter mexido no formulário enquanto a cena montava.
@@ -254,5 +277,8 @@ export function iniciarMonte(secao: HTMLElement): void {
       },
       { threshold: 0.55 },
     ).observe(lona);
-  addEventListener('scroll', () => cena?.acordar(), { passive: true });
+  addEventListener('scroll', () => {
+    rolou = performance.now();
+    cena?.rolar();
+  }, { passive: true });
 }

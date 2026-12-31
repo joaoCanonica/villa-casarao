@@ -28,6 +28,8 @@ test('sem WebGL: foto no lugar da cena e imagem com os nomes', async ({ page }) 
   await page.goto('/#monte');
   await expect(page.locator('.lona')).toHaveAttribute('data-cena', 'foto', { timeout: 15_000 });
   await expect(page.locator('.lona .foto img')).toBeVisible();
+  // A porta também depende de WebGL: sem ele, nasce aberta.
+  await expect(page.locator('h1')).toContainText('A porta está aberta.');
   const [arquivo] = await Promise.all([page.waitForEvent('download'), page.locator('.baixar').click()]);
   expect(arquivo.suggestedFilename()).toMatch(/\.png$/);
 });

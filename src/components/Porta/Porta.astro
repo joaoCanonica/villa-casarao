@@ -1,7 +1,8 @@
 ---
 /**
- * Abertura do site: a porta da capela abre no clique, no Enter ou na rolagem, e a câmera atravessa o arco.
- * Sem JS ou com movimento reduzido: porta já aberta, título e botão.
+ * Abertura do site: a porta da capela recebe entreaberta, com a baía à mostra. Abre de vez no clique, no Enter
+ * ou na rolagem, e a câmera atravessa o arco. Quem desenha é tela.ts. O HTML daqui é o primeiro quadro.
+ * Sem JS, sem WebGL ou com movimento reduzido: porta já aberta, título e botão.
  */
 import { Image } from 'astro:assets';
 import { foto } from '../../lib/midia';
@@ -29,22 +30,12 @@ const folhas = [
       <template class="modelo"><div class="foto-aberta"><Foto src={aberta.src} alt="" qualidade={40} /></div></template>
       <noscript><Foto src={aberta.src} alt="" qualidade={40} /></noscript>
       <div class="cena folhas">
-        {
-          folhas.map(({ lado, src }) => (
-            <div class={`folha ${lado}`}>
-              <Image src={src} alt="" width={476} height={1040} format="avif" quality={60} loading="eager" />
-              <Image src={src} alt="" width={476} height={1040} format="avif" quality={60} loading="eager" class="escura" />
-            </div>
-          ))
-        }
+        {folhas.map(({ lado, src }) => <Image src={src} alt="" width={476} height={1040} format="avif" quality={60} loading="eager" class={`folha ${lado}`} />)}
       </div>
-      <div class="cena bancos">
-        <Foto src={fechada.src} parada={aberta.src} alt="" qualidade={40} />
-        <div class="interior"></div>
-      </div>
-      <div class="cena fresta"></div>
-      <canvas class="cena poeira" width="560" height="1100" aria-hidden="true"></canvas>
+      <div class="cena bancos"><Foto src={fechada.src} parada={aberta.src} alt="" qualidade={40} /></div>
+      <div class="cena piso"></div>
     </div>
+    <canvas class="tela" aria-hidden="true"></canvas>
 
     <div class="clarao"></div>
 
@@ -55,9 +46,13 @@ const folhas = [
 
     <div class="chamada">
       <h1><span class="com-porta">Abra a porta.</span> <span class="sem-porta">A porta está aberta.</span></h1>
-      <p>Casamentos de frente para a baía, no Ribeirão da Ilha, em Florianópolis.</p>
-      <Botao class="entrar" href={destino}>Entrar na capela</Botao>
-      <button type="button" class="som">Ligar o som</button>
+      <div>
+        <p>Casamentos de frente para a baía, no Ribeirão da Ilha, em Florianópolis.</p>
+        <div class="botoes">
+          <Botao class="entrar" href={destino}>Entrar na capela</Botao>
+          <button type="button" class="som">Ligar o som</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -65,9 +60,8 @@ const folhas = [
 <noscript>
   <style is:inline>
     .porta { height: 100svh !important }
-    .porta :is(.cena, .dentro, .clarao, .som, .com-porta) { display: none !important }
+    .porta :is(.cena:not(.piso), .tela, .dentro, .clarao, .som, .com-porta) { display: none !important }
     .porta .sem-porta { display: inline !important }
-    .porta .chamada { background: var(--veu-aberta) !important }
   </style>
 </noscript>
 
@@ -75,23 +69,20 @@ const folhas = [
   import { iniciarPorta } from './porta';
 
   const secao = document.querySelector<HTMLElement>('.porta');
-  if (secao && !matchMedia('(prefers-reduced-motion: reduce)').matches) iniciarPorta(secao);
+  if (secao && !matchMedia('(prefers-reduced-motion: reduce)').matches) void iniciarPorta(secao);
 </script>
 
 <style>
   .porta {
     --texto: var(--cal);
     --foco: var(--cunhal);
-    /* Véu para ler sobre a foto clara quando a porta já nasce aberta. */
-    --veu-aberta: linear-gradient(
-      color-mix(in srgb, var(--penumbra) 15%, transparent),
-      color-mix(in srgb, var(--penumbra) 66%, transparent) 26% 74%,
-      color-mix(in srgb, var(--penumbra) 20%, transparent)
-    );
     position: relative;
     height: 330svh;
     background: var(--penumbra);
     color: var(--texto);
+  }
+  .porta[data-parada] {
+    height: 100svh;
   }
   .quadro {
     position: sticky;
@@ -104,7 +95,7 @@ const folhas = [
   .palco {
     /* tan(atan2()) divide comprimento por comprimento e devolve número. */
     --base: max(tan(atan2(100vw, 1410px)), tan(atan2(100svh, 1010px)));
-    --altura-foco: max(525px, 50svh / var(--base) + 118px);
+    --altura-foco: max(525px, 50svh / var(--base) + 85px);
     position: absolute;
     left: 0;
     top: 0;
@@ -112,91 +103,75 @@ const folhas = [
     height: 1440px;
     transform-origin: 0 0;
     transform: translate(50vw, 50svh) scale(var(--base)) translate(-735px, calc(-1 * var(--altura-foco)));
-    will-change: transform;
   }
-  @media (max-width: 899px) {
+  @media (max-aspect-ratio: 4/5) {
     .palco {
-      --altura-foco: 600px;
+      --base: tan(atan2(100vw, 960px));
+      --altura-foco: calc(50svh / var(--base));
     }
+  }
+  .tela {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  .porta[data-viva] .tela {
+    opacity: 1;
+  }
+  .porta[data-viva] .palco {
+    visibility: hidden;
   }
   .cena {
     position: absolute;
+    inset: 0;
     pointer-events: none;
   }
   .foto-aberta {
     position: absolute;
     inset: 0;
-    will-change: opacity;
   }
 
-  .interior {
-    position: absolute;
-    inset: 0;
-    background: var(--penumbra);
-    opacity: 0.8;
-    will-change: opacity;
-  }
   /* Escurece a capela, menos o vão da porta: lá fora continua dia. */
   .parede {
+    background: var(--penumbra);
+    opacity: 0.8;
     clip-path: path(
       evenodd,
       'M0 0H1440V1440H0ZM264 1222H1216V303L1182 288L1148 275L1114 262L1080 251L1046 240L1012 231L978 222L944 214L910 207L876 202L842 198L808 195L740 192L706 193L672 195L638 197L604 202L570 207L536 214L502 222L468 230L434 240L400 250L366 262L332 274L298 287L264 303Z'
     );
-  }
-
-  .folhas {
-    inset: 0;
-    perspective: 1357px;
-    perspective-origin: 735px 610px;
-    will-change: opacity;
   }
   .folha {
     position: absolute;
     top: 182px;
     width: 476px;
     height: 1040px;
-    will-change: transform;
+    max-width: none;
+    filter: brightness(0.5);
   }
   .folha.e {
     left: 264px;
-    transform-origin: 0 50%;
   }
   .folha.d {
     left: 740px;
-    transform-origin: 100% 50%;
   }
-  .folha img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .escura {
-    filter: brightness(0);
-    opacity: 0.5;
-    will-change: opacity;
-  }
-
   /* Os bancos ficam na frente das folhas, como na capela de verdade. */
   .bancos {
-    inset: 0;
     clip-path: path(
       'M0 922H361V942L355 955L345 967L338 970L337 980L330 992L320 1000L319 1440H0ZM1440 931H1082V950L1087 964L1104 977L1106 988L1113 1002L1123 1008L1118 1050L1117 1440H1440Z'
     );
+    filter: brightness(0.2);
   }
-
-  .fresta {
-    left: 739px;
-    top: 194px;
-    width: 2px;
-    height: 1028px;
-    background: var(--fresta);
-    box-shadow: 0 0 18px 5px color-mix(in srgb, var(--fresta) 75%, var(--cunhal));
-    will-change: transform, opacity;
+  /* Tela em pé: a foto acaba antes da tela, e o piso some na penumbra. */
+  .piso {
+    display: none;
+    background: linear-gradient(transparent 78.5%, var(--penumbra) 99%);
   }
-  .poeira {
-    left: 460px;
-    top: 194px;
+  @media (max-aspect-ratio: 4/5) {
+    .piso {
+      display: block;
+    }
   }
 
   .clarao {
@@ -205,42 +180,48 @@ const folhas = [
     background: var(--cal);
     opacity: 0;
     pointer-events: none;
-    will-change: opacity;
   }
 
+  /* O texto fica embaixo, e a porta e a baía ficam livres. */
+  .chamada,
+  .dentro {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--e2) var(--e4);
+    padding: 150px var(--margem) calc(clamp(22px, 4svh, 44px) + var(--faixa-dev, 0px));
+    background: linear-gradient(transparent, color-mix(in srgb, var(--penumbra) 62%, transparent) 42%, color-mix(in srgb, var(--penumbra) 90%, transparent));
+  }
   /* A chamada some da tela na travessia, mas o título da página continua para leitores de tela. */
   .chamada h1 {
     visibility: visible;
     pointer-events: none;
   }
-  .chamada {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    padding: 72px 24px;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--penumbra) 66%, transparent), transparent);
-    text-align: center;
-  }
   h1 {
-    font-size: clamp(3.4rem, 2.1rem + 6.4vw, 8.6rem);
+    font-size: min(13.6vw, clamp(3.3rem, 2rem + 6.2vw, 8.4rem));
+    line-height: 0.98;
   }
   .sem-porta {
     display: none;
   }
   .chamada p {
-    max-width: 26em;
-    margin: var(--e2) 0 var(--e3);
+    max-width: 21em;
+    margin-bottom: var(--e2);
     font-size: var(--t-abertura);
-    line-height: 1.4;
+    line-height: 1.35;
+  }
+  .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e1) var(--e3);
   }
   .som {
-    position: absolute;
-    right: calc(var(--margem) - 12px);
-    bottom: calc(12px + var(--faixa-dev, 0px));
     min-height: 48px;
-    padding: 0 12px;
+    padding: 0;
     border: 0;
     background: none;
     color: var(--texto);
@@ -251,16 +232,25 @@ const folhas = [
     cursor: pointer;
   }
 
+  /* Celular deitado: pouca altura, então o texto encolhe para a baía continuar à vista. */
+  @media (max-height: 500px) and (min-aspect-ratio: 4/5) {
+    .chamada,
+    .dentro {
+      flex-wrap: nowrap;
+      padding-top: 70px;
+      padding-bottom: 14px;
+    }
+    h1 {
+      font-size: 2.9rem;
+      white-space: nowrap;
+    }
+    .chamada p {
+      margin-bottom: var(--e1);
+      font-size: var(--t-apoio);
+    }
+  }
+
   .dentro {
-    position: absolute;
-    inset: auto 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--e3);
-    padding: 130px var(--margem) calc(38px + var(--faixa-dev, 0px));
-    background: linear-gradient(transparent, color-mix(in srgb, var(--penumbra) 84%, transparent) 55%);
     opacity: 0;
     visibility: hidden;
   }
@@ -268,12 +258,19 @@ const folhas = [
     max-width: 11em;
   }
 
-  /* Porta aberta e parada: a <picture> já traz a foto aberta. */
+  /* Porta aberta e parada. */
+  .porta[data-parada] :is(.cena:not(.piso), .tela, .dentro, .clarao, .som, .com-porta) {
+    display: none;
+  }
+  .porta[data-parada] .sem-porta {
+    display: inline;
+  }
   @media (prefers-reduced-motion: reduce) {
     .porta {
       height: 100svh;
     }
-    .cena,
+    .cena:not(.piso),
+    .tela,
     .dentro,
     .clarao,
     .som,
@@ -282,9 +279,6 @@ const folhas = [
     }
     .sem-porta {
       display: inline;
-    }
-    .chamada {
-      background: var(--veu-aberta);
     }
   }
 </style>

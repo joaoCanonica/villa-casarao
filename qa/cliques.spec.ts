@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, paginas, semWebGL, test } from './apoio';
+import { etapa, expect, paginas, semWebGL, test } from './apoio';
 
 /** Clique de verdade em tudo o que aparece: o Playwright falha se algo cobre o alvo. */
 const ALVOS = 'a[href], button, summary, label:has(input)';
@@ -107,7 +107,6 @@ for (const caminho of paginas) {
 }
 
 test('porta: entrar, atravessar e som', async ({ page }) => {
-  await semWebGL(page);
   await page.goto('/');
   await page.locator('.som').click();
   await expect(page.locator('.som')).toHaveText('Desligar o som');
@@ -120,6 +119,7 @@ test('o menu não apaga o que o casal montou', async ({ page }) => {
   await semWebGL(page);
   await page.goto('/');
   await page.fill('[name=a]', 'Ana');
+  await etapa(page, 'flores');
   await page.locator('.monte label:has([value=rosa])').click();
   await page.waitForURL(/f=rosa/);
   for (const secao of ['#visita', '#monte']) {
@@ -136,9 +136,12 @@ test('montador: as escolhas chegam ao WhatsApp', async ({ page }) => {
   await page.goto('/');
   await page.fill('[name=a]', 'Ana');
   await page.fill('[name=b]', 'Rui');
+  await etapa(page, 'data');
   await page.fill('[name=d]', '2028-10-14');
   await page.locator('.monte label:has([value=ocaso])').click();
+  await etapa(page, 'flores');
   await page.locator('.monte label:has([value=azulejo])').click();
+  await etapa(page, 'convidados');
   await page.locator('[name=g]').fill('80');
   const texto = new URL((await page.locator('.enviar').getAttribute('href'))!).searchParams.get('text')!;
   for (const parte of [/Ana/, /Rui/, /14 de outubro de 2028/, /pôr do sol/i, /azul/i, /80/, /#monte/]) expect(texto).toMatch(parte);

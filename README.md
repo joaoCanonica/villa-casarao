@@ -32,6 +32,12 @@ O `vercel.json` publica `build:apresentacao`, fora das buscas. As fotos aparecem
 
 Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/styles/tokens.css`: `pnpm test` falha se aparecer cor em outro arquivo ou buganvília fora do botão.
 
+## Porta (`src/components/Porta`)
+
+- `cena.ts` faz a conta (ângulo, câmera, opacidades), `tela.ts` desenha em WebGL puro e `porta.ts` liga rolagem, clique e som. O HTML e o CSS de `Porta.astro` são o primeiro quadro: se mudar a câmera em `cena.ts`, mude lá também.
+- Tela em pé (até 4/5) tem enquadramento próprio. O mesmo corte está em `Foto.astro` e `Monte.astro`.
+- Aparelho lento perde resolução e, por último, o vento e a poeira. Sem WebGL, a porta nasce aberta.
+
 ## Montador (`src/components/Monte`)
 
 - **Estado na URL:** `estado.ts` lê e escreve `a`, `b` (nomes), `d` (data), `h`, `f`, `c`, `x` (detalhes) e `g` (convidados). O formulário usa os mesmos nomes.

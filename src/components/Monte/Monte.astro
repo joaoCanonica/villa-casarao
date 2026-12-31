@@ -28,8 +28,15 @@ const texturas = {
 };
 // Mesmos arquivos da Porta aberta: já estão no cache quando a pessoa chega aqui.
 const capela = foto('porta/capela.webp');
-const estreita = await getImage({ src: capela.src, width: 640, height: 1440, fit: 'cover', format: 'avif', quality: 40 });
+const estreita = await getImage({ src: capela.src, width: 1010, height: 1440, fit: 'cover', format: 'avif', quality: 40 });
 const larga = await getImage({ src: capela.src, width: 1440, format: 'avif', quality: 40 });
+const passos = [
+  { valor: 'nomes', rotulo: 'Nomes' },
+  { valor: 'data', rotulo: 'Data' },
+  { valor: 'flores', rotulo: 'Flores' },
+  { valor: 'enfeites', rotulo: 'Enfeites' },
+  { valor: 'convidados', rotulo: 'Convidados' },
+];
 const vistas = [
   { valor: 'convidados', rotulo: 'Do corredor' },
   { valor: 'altar', rotulo: 'Do altar' },
@@ -41,7 +48,7 @@ const vistas = [
 <section class="monte" id={id} aria-labelledby="monte-titulo" data-numero={numero} data-texturas={JSON.stringify(texturas)}>
   <div class="lona">
     <picture class="foto">
-      <source type="image/avif" media="(max-aspect-ratio: 3/5)" srcset={estreita.src} />
+      <source type="image/avif" media="(max-aspect-ratio: 4/5)" srcset={estreita.src} />
       <img src={larga.src} alt={capela.alt} width="1440" height="1440" loading="lazy" />
     </picture>
     <div class="olhar" role="group" tabindex="0" aria-label="Cena da cerimônia em 3D. Usem as setas para olhar em volta.">
@@ -54,65 +61,78 @@ const vistas = [
 
   <form autocomplete="off">
     <h2 id="monte-titulo">Monte a cerimônia de vocês.</h2>
-    <fieldset>
-      <legend>Quem casa</legend>
-      <div class="dupla">
-        <input type="text" name="a" maxlength={NOME_MAX} placeholder="Seu nome" aria-label="Primeiro nome" />
-        <input type="text" name="b" maxlength={NOME_MAX} placeholder="Seu amor" aria-label="Segundo nome" />
-      </div>
-    </fieldset>
-    <div>
-      <label class="rotulo" for="monte-dia">Que dia</label>
-      <input type="date" name="d" id="monte-dia" aria-describedby="monte-passou" />
-      <p class="nota" id="monte-passou" aria-live="polite"><span class="passou" hidden>Esse dia já passou. Escolham outro.</span></p>
+    <div class="passos" role="group" aria-label="O que escolher">
+      {passos.map((p, i) => <button type="button" value={p.valor} aria-pressed={i === 0 ? 'true' : 'false'}>{p.rotulo}</button>)}
     </div>
-    <GrupoOpcoes
-      nome="h"
-      legenda="Que horas"
-      marcados={['tarde']}
-      opcoes={[{ valor: 'manha', rotulo: '11h' }, { valor: 'tarde', rotulo: '15h' }, { valor: 'ocaso', rotulo: 'Pôr do sol' }]}
-    />
-    <GrupoOpcoes
-      nome="f"
-      legenda="Flores"
-      colunas={2}
-      marcados={['coral']}
-      opcoes={[
-        { valor: 'coral', rotulo: 'Coral', amostra: 'coral' },
-        { valor: 'branco', rotulo: 'Branco', amostra: 'branco' },
-        { valor: 'rosa', rotulo: 'Rosa', amostra: 'rosa' },
-        { valor: 'azulejo', rotulo: 'Azulejo', amostra: 'azulejo' },
-      ]}
-    />
-    <GrupoOpcoes
-      nome="c"
-      legenda="Corredor"
-      marcados={['arranjos']}
-      opcoes={[{ valor: 'arranjos', rotulo: 'Arranjos' }, { valor: 'petalas', rotulo: 'Pétalas' }, { valor: 'tudo', rotulo: 'Os dois' }]}
-    />
-    <div>
-      <input type="hidden" name="x" value="" />
+    <div class="etapa atual" data-etapa="nomes">
+      <fieldset>
+        <legend>Quem casa</legend>
+        <div class="dupla">
+          <input type="text" name="a" maxlength={NOME_MAX} placeholder="Seu nome" aria-label="Primeiro nome" />
+          <input type="text" name="b" maxlength={NOME_MAX} placeholder="Seu amor" aria-label="Segundo nome" />
+        </div>
+      </fieldset>
+    </div>
+    <div class="etapa" data-etapa="data">
+      <div>
+        <label class="rotulo" for="monte-dia">Que dia</label>
+        <input type="date" name="d" id="monte-dia" aria-describedby="monte-passou" />
+        <p class="nota" id="monte-passou" aria-live="polite"><span class="passou" hidden>Esse dia já passou. Escolham outro.</span></p>
+      </div>
       <GrupoOpcoes
-        nome="x"
-        legenda="Detalhes"
-        escolha="varios"
+        nome="h"
+        legenda="Que horas"
+        marcados={['tarde']}
+        opcoes={[{ valor: 'manha', rotulo: '11h' }, { valor: 'tarde', rotulo: '15h' }, { valor: 'ocaso', rotulo: 'Pôr do sol' }]}
+      />
+    </div>
+    <div class="etapa" data-etapa="flores">
+      <GrupoOpcoes
+        nome="f"
+        legenda="Flores"
         colunas={2}
-        marcados={['tecido', 'luzes']}
+        marcados={['coral']}
         opcoes={[
-          { valor: 'arco', rotulo: 'Arco' },
-          { valor: 'tecido', rotulo: 'Tecidos' },
-          { valor: 'luzes', rotulo: 'Luzes' },
-          { valor: 'chuva', rotulo: 'E se chover?' },
+          { valor: 'coral', rotulo: 'Coral', amostra: 'coral' },
+          { valor: 'branco', rotulo: 'Branco', amostra: 'branco' },
+          { valor: 'rosa', rotulo: 'Rosa', amostra: 'rosa' },
+          { valor: 'azulejo', rotulo: 'Azulejo', amostra: 'azulejo' },
         ]}
       />
-      <p class="nota" aria-live="polite"><span class="chuva" hidden>O espaço é aberto. Na visita, combinem com a Villa o plano para dia de chuva.</span></p>
     </div>
-    <div>
-      <label class="rotulo" for="monte-gente">Convidados <output for="monte-gente">100</output></label>
-      <input type="range" name="g" id="monte-gente" min={GENTE_MIN} max={capacidade?.cerimonia ?? GENTE_MAX_PENDENTE} step="5" value="100" />
-      {!capacidade && <p class="nota">Máximo provisório de {GENTE_MAX_PENDENTE}. A Villa ainda vai confirmar.</p>}
+    <div class="etapa" data-etapa="enfeites">
+      <GrupoOpcoes
+        nome="c"
+        legenda="Corredor"
+        marcados={['arranjos']}
+        opcoes={[{ valor: 'arranjos', rotulo: 'Arranjos' }, { valor: 'petalas', rotulo: 'Pétalas' }, { valor: 'tudo', rotulo: 'Os dois' }]}
+      />
+      <div>
+        <input type="hidden" name="x" value="" />
+        <GrupoOpcoes
+          nome="x"
+          legenda="Detalhes"
+          escolha="varios"
+          colunas={2}
+          marcados={['tecido', 'luzes']}
+          opcoes={[
+            { valor: 'arco', rotulo: 'Arco' },
+            { valor: 'tecido', rotulo: 'Tecidos' },
+            { valor: 'luzes', rotulo: 'Luzes' },
+            { valor: 'chuva', rotulo: 'E se chover?' },
+          ]}
+        />
+        <p class="nota" aria-live="polite"><span class="chuva" hidden>O espaço é aberto. Na visita, combinem com a Villa o plano para dia de chuva.</span></p>
+      </div>
     </div>
-    <p class="nota">Imagem ilustrativa, inspirada no espaço real. Decoração e capacidade são confirmadas na visita.</p>
+    <div class="etapa" data-etapa="convidados">
+      <div>
+        <label class="rotulo" for="monte-gente">Convidados <output for="monte-gente">100</output></label>
+        <input type="range" name="g" id="monte-gente" min={GENTE_MIN} max={capacidade?.cerimonia ?? GENTE_MAX_PENDENTE} step="5" value="100" />
+        {!capacidade && <p class="nota">Máximo provisório de {GENTE_MAX_PENDENTE}. A Villa ainda vai confirmar.</p>}
+      </div>
+    </div>
+    <p class="nota ilustrativa">Imagem ilustrativa, inspirada no espaço real. Decoração e capacidade são confirmadas na visita.</p>
     <div class="acao">
       <Botao class="enviar" href={linkWhatsApp({ tipo: 'visita' })} target="_blank" rel="noopener">Enviar para a Villa no WhatsApp</Botao>
       <div class="extras">
@@ -126,7 +146,8 @@ const vistas = [
 
 <noscript>
   <style is:inline>
-    .monte :is(.olhar, .vistas, .extras) { display: none !important }
+    .monte :is(.olhar, .vistas, .extras, .passos) { display: none !important }
+    .monte .etapa { display: grid !important }
   </style>
 </noscript>
 
@@ -147,7 +168,7 @@ const vistas = [
     position: sticky;
     top: 0;
     z-index: 1;
-    height: 54svh;
+    height: 56svh;
     overflow: hidden;
     background: var(--cal2);
   }
@@ -216,7 +237,41 @@ const vistas = [
     background: var(--cal);
   }
   h2 {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+  .etapa {
+    display: none;
+    gap: 1.15rem;
+    align-content: start;
+  }
+  .etapa.atual {
+    display: grid;
+  }
+  .passos {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin: -10px -20px 0;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1.5px solid var(--linha);
+  }
+  .passos button {
+    flex: none;
+    min-height: 46px;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--apoio);
+    font-size: var(--t-apoio);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .passos button[aria-pressed='true'] {
+    border-color: var(--porta);
+    color: var(--texto);
   }
   fieldset {
     min-width: 0;
@@ -267,9 +322,14 @@ const vistas = [
     display: block;
     padding-top: var(--e1);
   }
+  /* No celular o botão vem antes da nota: fica à mostra junto com a cena. */
+  .ilustrativa {
+    order: 1;
+    padding-bottom: 28px;
+  }
   .acao {
     margin: 0 -20px;
-    padding: 16px 20px 28px;
+    padding: 16px 20px 0;
     border-top: 1.5px solid var(--linha);
     background: var(--cal);
   }
@@ -323,6 +383,20 @@ const vistas = [
       overscroll-behavior: auto;
       border-radius: 6px;
       scrollbar-width: thin;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    .etapa,
+    .etapa.atual {
+      display: contents;
+    }
+    .passos {
+      display: none;
+    }
+    .ilustrativa {
+      order: 0;
+      padding-bottom: 0;
     }
     .acao {
       position: sticky;

@@ -8,7 +8,7 @@ export const TENDA = { l: 7.4, z0: 0.9, z1: 22.5, beiral: 4.1, cume: 8.2 };
 const { l: L, z0, z1, beiral, cume } = TENDA;
 export const alturaDaTenda = (x: number) => cume - ((cume - beiral) * Math.abs(x)) / L;
 
-export function criarCobertura({ cena, tempo, brisa }: Contexto) {
+export function criarCobertura({ cena, celular, tempo, brisa }: Contexto) {
   const barras: T.BufferGeometry[] = [];
   const barra = (a: T.Vector3, b: T.Vector3, e = 0.035) => {
     const d = a.distanceTo(b);
@@ -82,8 +82,9 @@ export function criarCobertura({ cena, tempo, brisa }: Contexto) {
     }
   const mLampada = new T.MeshStandardMaterial({ color: COR.lampada, emissive: COR.brilho, emissiveIntensity: 0 });
   const lampadas = instancias(new T.SphereGeometry(1, 8, 6), mLampada, pontos, cena, { sombra: false });
-  const luzes = [[0, 5.4, 6], [0, 5.2, 13], [0, 5, 19]].map((p) => {
-    const l = new T.PointLight(COR.luzTenda, 0, 16, 1.5);
+  // Cada luz pesa em todos os pixels. No celular uma só, de alcance maior, faz o papel das três.
+  const luzes = (celular ? [[0, 5.3, 12]] : [[0, 5.4, 6], [0, 5.2, 13], [0, 5, 19]]).map((p) => {
+    const l = new T.PointLight(COR.luzTenda, 0, celular ? 26 : 16, celular ? 1.15 : 1.5);
     l.position.set(...(p as Terno));
     cena.add(l);
     return l;

@@ -1,4 +1,4 @@
-import { expect, paginas, semWebGL, test } from './apoio';
+import { etapa, expect, paginas, semWebGL, test } from './apoio';
 
 for (const caminho of paginas) {
   test(`${caminho} só com o teclado`, async ({ page }) => {
@@ -49,7 +49,8 @@ test('janela abre, foto fecha com Esc e o foco volta', async ({ page }) => {
   await page.goto('/');
   const botao = page.locator('.janela h3 button').nth(2);
   await botao.focus();
-  await page.keyboard.press('Enter');
+  // No celular a janela que chega ao centro abre sozinha. No computador, abre no Enter.
+  if (page.viewportSize()!.width >= 900) await page.keyboard.press('Enter');
   await expect(botao).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Enter');
   await expect(page.locator('dialog[open]')).toHaveCount(1);
@@ -61,6 +62,7 @@ test('janela abre, foto fecha com Esc e o foco volta', async ({ page }) => {
 test('setas trocam opção e festa', async ({ page }) => {
   await semWebGL(page);
   await page.goto('/');
+  await etapa(page, 'data');
   await page.locator('.monte [name=h][value=tarde]').focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.monte [name=h][value=ocaso]')).toBeChecked();

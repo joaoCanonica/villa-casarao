@@ -46,7 +46,7 @@ export function criarVegetacao({ cena, celular }: Contexto) {
 
   const quadrado = new T.PlaneGeometry(1, 1);
   const sombra = { sombra: !celular, recebe: false };
-  instancias(new T.IcosahedronGeometry(1, 2), fosco(COR.branco, { roughness: 1 }), nucleos, cena);
+  instancias(new T.IcosahedronGeometry(1, 2), new T.MeshLambertMaterial({ color: COR.branco }), nucleos, cena);
   instancias(quadrado, cartao(FOLHA.clara, 170, 15, 21, undefined, FOLHA.risco), claras, cena, sombra);
   instancias(quadrado, cartao(FOLHA.escura, 180, 14, 22, undefined, FOLHA.risco), escuras, cena, sombra);
 
@@ -67,8 +67,8 @@ export function criarVegetacao({ cena, celular }: Contexto) {
     p.setXYZ(i, x, y * 1.05 - y ** 2 * 0.36 - Math.abs(x) * 0.5, y * 0.86 - y ** 3 * 0.006);
   }
   fronde.computeVertexNormals();
-  const mFronde = new T.MeshStandardMaterial({
-    alphaTest: 0.3, side: T.DoubleSide, roughness: 0.9,
+  const mFronde = new T.MeshLambertMaterial({
+    alphaTest: 0.3, side: T.DoubleSide,
     map: desenho(128, 512, (x, w, h) => {
       x.strokeStyle = FOLHA.nervura;
       x.lineWidth = 5;

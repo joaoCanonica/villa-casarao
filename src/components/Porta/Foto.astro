@@ -1,6 +1,6 @@
 ---
 /**
- * Foto de 1440 x 1440 da cena. Em tela estreita baixa só a faixa central de 640 px, que é o que aparece.
+ * Foto de 1440 x 1440 da cena. Em tela estreita baixa só a faixa central de 1010 px, que é o que aparece.
  * Com movimento reduzido, `parada` troca a foto fechada pela aberta sem depender de JS.
  */
 import type { ImageMetadata } from 'astro';
@@ -9,10 +9,10 @@ import { getImage } from 'astro:assets';
 type Props = { src: ImageMetadata; parada?: ImageMetadata; alt: string; qualidade?: number; prioridade?: boolean };
 const { src, parada, alt, qualidade = 55, prioridade = false } = Astro.props;
 
-const ESTREITA = '(max-aspect-ratio: 3/5)';
+const ESTREITA = '(max-aspect-ratio: 4/5)';
 const REDUZIDO = '(prefers-reduced-motion: reduce)';
 const versoes = async (foto: ImageMetadata) => ({
-  estreita: await getImage({ src: foto, width: 640, height: 1440, fit: 'cover', format: 'avif', quality: qualidade }),
+  estreita: await getImage({ src: foto, width: 1010, height: 1440, fit: 'cover', format: 'avif', quality: qualidade }),
   larga: await getImage({ src: foto, width: 1440, format: 'avif', quality: qualidade }),
 });
 const normal = await versoes(src);
@@ -38,10 +38,10 @@ const reserva = await getImage({ src, width: 1440, format: 'webp', quality: 70 }
     max-width: none;
     object-fit: cover;
   }
-  @media (max-aspect-ratio: 3/5) {
+  @media (max-aspect-ratio: 4/5) {
     img {
-      left: 400px;
-      width: 640px;
+      left: 215px;
+      width: 1010px;
     }
   }
 </style>

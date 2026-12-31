@@ -81,7 +81,7 @@ export function criarFlores({ cena, celular, tempo, brisa }: Contexto) {
   const p = cheia.getAttribute('position') as T.BufferAttribute;
   for (let i = 0; i < p.count; i++) p.setZ(i, 0.42 - Math.hypot(p.getX(i), p.getY(i)) ** 2 * 0.42);
   cheia.computeVertexNormals();
-  const mFlor = new T.MeshStandardMaterial({ map: rosa(), alphaTest: 0.5, side: T.DoubleSide, roughness: 0.85 });
+  const mFlor = new T.MeshLambertMaterial({ map: rosa(), alphaTest: 0.5, side: T.DoubleSide });
   const mFolha = cartao(FOLHA.arranjo, 150, 16, 42, undefined, FOLHA.risco);
   const quadrado = new T.PlaneGeometry(1, 1);
 
@@ -99,7 +99,7 @@ export function criarFlores({ cena, celular, tempo, brisa }: Contexto) {
       return instancias(cheia, mFlor, brancas(flor[tag]), raiz);
     });
 
-  const mPetala = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 0.9 });
+  const mPetala = new T.MeshLambertMaterial({ side: T.DoubleSide });
   registrar('chao', (raiz) => {
     const l: Lugar[] = [];
     for (let i = 0; i < (celular ? 900 : 1700); i++) {

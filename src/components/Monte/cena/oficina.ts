@@ -126,8 +126,9 @@ export const ajustarShader = (
 /** Folhagem em cartão: um punhado de folhas ou flores pintado em um quadrado. */
 export const cartao = (cores: string[], n: number, tam: number, semente: number, flor?: { miolo: string }, risco = '') => {
   const { rnd } = sorteio(semente);
-  return new T.MeshStandardMaterial({
-    alphaTest: 0.45, side: T.DoubleSide, roughness: 0.9,
+  // Folha é fosca: a conta simples de luz dá o mesmo resultado, e são centenas de folhas umas sobre as outras.
+  return new T.MeshLambertMaterial({
+    alphaTest: 0.45, side: T.DoubleSide,
     map: desenho(256, 256, (x, w, h) => {
       for (let i = 0; i < n; i++) {
         const a = rnd() * 6.28;
