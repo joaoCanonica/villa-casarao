@@ -9,13 +9,20 @@ Site estático em Astro. As regras do projeto estão em `CLAUDE.md`, e a sequên
     pnpm check           # tipos
     pnpm build           # produção: falha enquanto houver bloqueante
     pnpm build:previa    # para mostrar antes da hora: noindex e faixa de pendências
+    pnpm build:apresentacao  # para mostrar ao cliente: noindex, sem a faixa, dado não confirmado marcado "A confirmar com a Villa"
 
 ## Onde mexer
 
-- `src/config/villa.ts`: todo dado da Villa, com status e fonte. Só `confirmado` aparece no site.
+- `src/config/villa.ts`: todo dado da Villa, com status e fonte. Só `confirmado` aparece no site. Na apresentação, o resto aparece marcado.
 - `media.manifest.json`: autor e autorização de cada foto e vídeo. `pnpm midia` inclui arquivos novos sem apagar o que já foi preenchido. Em `autorizacao`, escreva onde ela está ("e-mail de 05/01/2027"), sem subir o documento.
 - `src/content/`: avaliações, dúvidas, festas e fornecedores.
 - `src/lib/contato.ts`: único lugar que monta link de WhatsApp.
+
+## No ar, como apresentação
+
+O `vercel.json` publica `build:apresentacao`, fora das buscas. As fotos aparecem mesmo sem autorização registrada: é uma versão para mostrar, não para divulgar.
+
+**Para virar o site definitivo:** resolva os bloqueantes e, no `vercel.json`, troque o comando para `pnpm build` e apague `headers` (é o que esconde o site do Google).
 
 ## Pastas fora do site
 

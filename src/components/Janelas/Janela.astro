@@ -1,7 +1,7 @@
 ---
 /** Uma das cinco janelas do casarão. As folhas abrem e mostram a foto. Janela aberta, no segundo toque, mostra a foto inteira. */
 import { Image, getImage } from 'astro:assets';
-import { emProducao } from '../../lib/etapa';
+import { mostraPendencias } from '../../lib/etapa';
 import { foto } from '../../lib/midia';
 
 type Props = { id: string; titulo: string; imagem: string; aberta?: boolean };
@@ -12,7 +12,7 @@ const proporcao = src.width / src.height;
 const sizes = `(min-width: 900px) ${Math.round(48 * Math.max(1, proporcao / 1.35))}vw, ${Math.round(70 * Math.max(1, proporcao / 0.8))}vw`;
 const widths = [360, 640, 960].filter((w) => w < src.width).concat(Math.min(src.width, 1280));
 const inteira = await getImage({ src, format: 'avif', width: Math.min(src.width, 1920) });
-const legenda = credito ?? (emProducao ? '' : 'Crédito pendente');
+const legenda = credito ?? (mostraPendencias ? 'Crédito pendente' : '');
 ---
 
 <article class="janela" data-aberta={String(aberta)}>

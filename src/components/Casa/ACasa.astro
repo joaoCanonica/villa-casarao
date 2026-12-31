@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import { villa } from '../../config/villa';
 import { ambientesEm, daVillaEm, idiomaDe, textos } from '../../i18n/idiomas';
-import { publico } from '../../lib/campo';
+import { exibir } from '../../lib/exibir';
 import { linkDeVisita } from '../../lib/contato';
 import { foto } from '../../lib/midia';
+import AConfirmar from '../AConfirmar.astro';
 import Botao from '../Botao.astro';
 import Faixa from '../Faixa.astro';
 import Ambiente from './Ambiente.astro';
@@ -14,10 +15,10 @@ const geral = textos(idioma);
 const t = geral.casa;
 const ambientes = ambientesEm(idioma);
 const daVilla = daVillaEm(idioma);
-const hospedagem = daVilla.hospedagem ? publico(villa.hospedagem) : null;
-const fotoDaHospedagem = publico(villa.fotoDaHospedagem);
+const hospedagem = daVilla.hospedagem ? exibir(villa.hospedagem) : null;
+const fotoDaHospedagem = exibir(villa.fotoDaHospedagem);
 const quarto = fotoDaHospedagem ? foto(fotoDaHospedagem) : null;
-const capacidade = publico(villa.capacidade);
+const capacidade = exibir(villa.capacidade);
 const lado = (id: string) => (id === 'varanda' ? 'direita' : 'esquerda');
 ---
 
@@ -42,8 +43,9 @@ const lado = (id: string) => (id === 'varanda' ? 'direita' : 'esquerda');
       {quarto && <Image src={quarto.src} alt={quarto.alt} widths={[420, 720]} sizes="(min-width: 900px) 54vw, 92vw" format="avif" class="quarto" />}
       <ul class="fatos">
         <li>{daVilla.hospedagem}</li>
-        <li>{hospedagem.quartos} {t.quartos}. {t.dormem}: {hospedagem.pessoas}.</li>
+        <li>{hospedagem.quartos && `${hospedagem.quartos} ${t.quartos}. `}{t.dormem}: {hospedagem.pessoas}.</li>
       </ul>
+      <AConfirmar campo={villa.hospedagem} />
     </Faixa>
   )
 }
@@ -61,6 +63,7 @@ const lado = (id: string) => (id === 'varanda' ? 'direita' : 'esquerda');
         <li>{t.cerimonia}: {capacidade.cerimonia}</li>
         <li>{t.festa}: {capacidade.festa}</li>
       </ul>
+      <AConfirmar campo={villa.capacidade} />
     </Faixa>
   )
 }
@@ -72,6 +75,7 @@ const lado = (id: string) => (id === 'varanda' ? 'direita' : 'esquerda');
           <li>{x}</li>
         ))}
       </ul>
+      <AConfirmar campo={villa.incluso} />
     </Faixa>
   )
 }

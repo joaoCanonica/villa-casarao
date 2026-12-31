@@ -1,12 +1,13 @@
 ---
 import { villa } from '../../config/villa';
-import { publico } from '../../lib/campo';
+import { exibir } from '../../lib/exibir';
+import AConfirmar from '../AConfirmar.astro';
 import FotoInteira from './FotoInteira.astro';
 import Janela from './Janela.astro';
 
 type Props = { id?: string };
 const { id } = Astro.props;
-const preparar = publico(villa.prepararNaCasa);
+const preparar = exibir(villa.prepararNaCasa);
 ---
 
 <section id={id} class="casa">
@@ -18,7 +19,7 @@ const preparar = publico(villa.prepararNaCasa);
     <div class="beiral"></div>
     <div class="fila">
       <Janela id="janela-1" titulo={preparar ? 'Acordar na casa' : 'Chegar na casa'} imagem="lugar/casarao.webp" aberta>
-        <p>{preparar ?? 'O casarão aparece entre as árvores, branco, de porta azul.'}</p>
+        <p>{preparar ?? 'O casarão aparece entre as árvores, branco, de porta azul.'}<AConfirmar campo={villa.prepararNaCasa} /></p>
       </Janela>
       <Janela id="janela-2" titulo="O sim" imagem="lugar/silhueta-capela.webp">
         <p>Em frente à capela de pedra, embaixo da buganvília.</p>
@@ -152,6 +153,10 @@ const preparar = publico(villa.prepararNaCasa);
         --legenda: 10.5rem;
         height: clamp(34rem, 86svh, 51rem);
       }
+      /* Com "A confirmar com a Villa", uma linha a mais. */
+      .fila:has(small) {
+        --legenda: 12.5rem;
+      }
       .fila :global(.janela) {
         display: flex;
         flex-direction: column;
@@ -186,6 +191,9 @@ const preparar = publico(villa.prepararNaCasa);
   @media (min-width: 1200px) and (scripting: enabled) {
     .fila {
       --legenda: 8.2rem;
+    }
+    .fila:has(small) {
+      --legenda: 10.5rem;
     }
   }
 </style>

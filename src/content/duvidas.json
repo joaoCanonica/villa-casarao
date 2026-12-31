@@ -38,9 +38,9 @@
     "ordem": 4,
     "pergunta": "Dá para dormir aí?",
     "resposta": {
-      "v": null,
+      "v": "Sim. Um guia de casamentos fala em até 12 pessoas no fim de semana.",
       "s": "aviso",
-      "fonte": "Depende do campo hospedagem"
+      "fonte": "Provisório, do mesmo guia do campo hospedagem. Depende do campo hospedagem"
     }
   },
   {
@@ -68,9 +68,9 @@
     "ordem": 7,
     "pergunta": "Podemos levar nossos fornecedores?",
     "resposta": {
-      "v": null,
+      "v": "Sim. A Villa aluga o espaço, e vocês escolhem quem cuida da comida, da decoração, do som e do resto.",
       "s": "aviso",
-      "fonte": "Perguntar à Villa"
+      "fonte": "Provisório, de um resumo de busca trazido em 31/12/2026. Perguntar à Villa"
     }
   },
   {

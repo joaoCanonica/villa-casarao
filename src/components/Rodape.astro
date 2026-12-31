@@ -1,4 +1,5 @@
 ---
+import { emApresentacao } from '../lib/etapa';
 import { villa } from '../config/villa';
 import { publico } from '../lib/campo';
 import { caminho, daVillaEm, idiomaDe, idiomas, idiomasNoAr, textos } from '../i18n/idiomas';
@@ -73,6 +74,7 @@ const fixo = telefone(villa.telefoneFixo);
       <p>
         {atendimento && <>{t.atendimento} {atendimento}.<br /></>}
         {t.feito}
+        {emApresentacao && <><br />Versão de apresentação. Dados e fotos ainda dependem da Villa.</>}
       </p>
     </div>
   </div>

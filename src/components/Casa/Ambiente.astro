@@ -2,7 +2,7 @@
 /** Uma foto grande e dois fatos. Foto deitada vai de borda a borda; em pé ou quadrada, fica ao lado do texto. */
 import { Image } from 'astro:assets';
 import { idiomaDe, textos, type AmbientePublico } from '../../i18n/idiomas';
-import { emProducao } from '../../lib/etapa';
+import { mostraPendencias } from '../../lib/etapa';
 import { foto } from '../../lib/midia';
 
 type Props = { ambiente: AmbientePublico; lado?: 'esquerda' | 'direita'; primeiro?: boolean };
@@ -10,7 +10,7 @@ const { ambiente: a, lado = 'esquerda', primeiro = false } = Astro.props;
 const { src, alt, autor, deFilme } = foto(a.foto);
 const t = textos(idiomaDe(Astro.url));
 const deitada = src.width / src.height > 1.4;
-const credito = autor ? `${deFilme ? t.credito.filme : t.credito.foto} ${autor}` : emProducao ? '' : 'Crédito pendente';
+const credito = autor ? `${deFilme ? t.credito.filme : t.credito.foto} ${autor}` : mostraPendencias ? 'Crédito pendente' : '';
 // No celular, pede menos do que a tela em 3x: a diferença não aparece e a foto chega antes.
 const widths = [420, 640, 860, 1080].filter((w) => w < src.width).concat(src.width);
 ---

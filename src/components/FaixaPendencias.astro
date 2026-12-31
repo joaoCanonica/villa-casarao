@@ -30,10 +30,11 @@ const grupos = [
 </details>
 
 <style>
-  :global(:root) {
+  /* Só com a faixa na página: este CSS vai junto mesmo quando ela não é usada. */
+  :global(:root:has(.pendencias)) {
     --faixa-dev: 50px;
   }
-  :global(body) {
+  :global(body:has(.pendencias)) {
     padding-bottom: 50px;
   }
   .pendencias {

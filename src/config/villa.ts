@@ -2,7 +2,7 @@ import type { Campo } from '../lib/campo.ts';
 
 type Endereco = { rua: string; numero: string; bairro: string; cidade: string; uf: string; cep: string };
 type Google = { nota: number; total: number; lidoEm: string; link: string };
-type Hospedagem = { descricao: string; quartos: number; pessoas: number };
+type Hospedagem = { descricao: string; quartos: number | null; pessoas: number };
 
 const campo = <T>(c: Campo<T>): Campo<T> => c;
 
@@ -43,20 +43,26 @@ export const villa = {
   }),
 
   // Bloqueantes: sem resposta da Villa o site não vai ao ar.
+  // O valor preenchido aqui é provisório: só aparece na apresentação, marcado "A confirmar com a Villa".
   capacidade: campo<{ cerimonia: number; festa: number }>({
-    v: null,
+    v: { cerimonia: 150, festa: 150 },
     s: 'bloqueante',
     fonte: 'Quantos convidados cabem sentados, na cerimônia e na festa. Um guia de 2026 fala em 150, a Villa não confirmou',
   }),
   incluso: campo<string[]>({
-    v: null,
+    v: [
+      'Capela de pedra, casarão e jardim',
+      'Salão interno e área externa para a tenda',
+      'Estacionamento',
+      'Por conta de vocês: comida, bar, decoração, som, luz e cerimonial',
+    ],
     s: 'bloqueante',
-    fonte: 'O que está incluso no espaço e o que o casal contrata por fora',
+    fonte: 'O que está incluso no espaço e o que o casal contrata por fora. Lista provisória, de um resumo de busca trazido em 31/12/2026, sem conferir na fonte',
   }),
   hospedagem: campo<Hospedagem>({
-    v: null,
+    v: { descricao: 'Dá para passar o fim de semana do casamento na Villa.', quartos: null, pessoas: 12 },
     s: 'bloqueante',
-    fonte: 'Fontes em conflito: casa de apoio, pousada, cabanas, chalés. Pedir descrição, quartos e quantas pessoas dormem',
+    fonte: 'As 12 pessoas vêm de um guia de cerca de oito anos atrás (mariee.com.br), lido só pelo resumo da busca. Fontes em conflito: casa de apoio, pousada, cabanas, chalés. Pedir descrição, quartos e quantas pessoas dormem',
   }),
 
   // Avisos: ficam fora da página até a resposta chegar.

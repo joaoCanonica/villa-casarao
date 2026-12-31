@@ -8,7 +8,7 @@ import { villa } from '../config/villa';
 import { caminho, idiomaDe, idiomas, idiomasNoAr, textos } from '../i18n/idiomas';
 import { publico } from '../lib/campo';
 import { emScript, migalhas } from '../lib/dados-estruturados';
-import { emProducao } from '../lib/etapa';
+import { emProducao, mostraPendencias } from '../lib/etapa';
 import { foto } from '../lib/midia';
 import { cor } from '../lib/tokens';
 
@@ -76,6 +76,6 @@ const nos = [...dados, trilha.length ? migalhas(Astro.site, [{ nome: 'Villa Casa
     </main>
     <Rodape traduzida={traduzida} />
     {medicao && <Medicao {...medicao} />}
-    {!emProducao && <FaixaPendencias />}
+    {mostraPendencias && <FaixaPendencias />}
   </body>
 </html>

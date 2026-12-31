@@ -1,0 +1,18 @@
+---
+/** Marca o dado que a Villa ainda não confirmou. Só aparece na versão de apresentação. */
+import type { Campo } from '../lib/campo';
+import { aConfirmar } from '../lib/exibir';
+
+type Props = { campo: Campo<unknown> };
+---
+
+{aConfirmar(Astro.props.campo) && <small>A confirmar com a Villa.</small>}
+
+<style>
+  small {
+    display: block;
+    margin-top: var(--e1);
+    font-size: 1rem;
+    color: var(--texto2);
+  }
+</style>

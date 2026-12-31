@@ -1,11 +1,11 @@
 ---
-import { emProducao } from '../../lib/etapa';
+import { mostraPendencias } from '../../lib/etapa';
 import { faltaNaFesta, type Festa } from '../../lib/festas';
 
 type Props = { festa: Pick<Festa, 'creditos' | 'autorizacao'> };
 const { festa } = Astro.props;
 const FUNCAO: Record<string, string> = { decoração: 'Decoração', flores: 'Flores', foto: 'Foto', filme: 'Filme' };
-const falta = emProducao ? [] : faltaNaFesta(festa);
+const falta = mostraPendencias ? faltaNaFesta(festa) : [];
 ---
 
 {

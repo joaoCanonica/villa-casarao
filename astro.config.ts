@@ -5,7 +5,10 @@ import { villa } from './src/config/villa.ts';
 import { publico } from './src/lib/campo.ts';
 import { formatar, lerPendencias } from './src/lib/pendencias.ts';
 
-/** Produção não sai com bloqueante. `pnpm build:previa` gera uma versão com noindex e a faixa de pendências. */
+const etapa = process.env.PUBLIC_ETAPA;
+const naoFinal = etapa === 'previa' || etapa === 'apresentacao';
+
+/** Produção não sai com bloqueante. `build:previa` e `build:apresentacao` geram versões com noindex. */
 const travaDeProducao: AstroIntegration = {
   name: 'trava-de-producao',
   hooks: {
@@ -13,8 +16,8 @@ const travaDeProducao: AstroIntegration = {
       if (command !== 'build') return;
       const pendencias = lerPendencias();
       const bloqueantes = pendencias.filter((p) => p.nivel === 'bloqueante');
-      if (process.env.PUBLIC_ETAPA === 'previa') {
-        logger.warn(`Prévia com ${bloqueantes.length} bloqueantes. Não publicar no domínio da Villa.`);
+      if (naoFinal) {
+        logger.warn(`Versão não final, com ${bloqueantes.length} bloqueantes. Não publicar no domínio da Villa.`);
         return;
       }
       if (bloqueantes.length) {
@@ -44,13 +47,15 @@ const painel: AstroIntegration = {
   },
 };
 
-const dominio = publico(villa.dominio);
+// Na apresentação, o endereço da Vercel: sem ele não há imagem ao compartilhar o link.
+const daVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const dominio = publico(villa.dominio) ?? (etapa === 'apresentacao' && daVercel ? `https://${daVercel}` : null);
 
 export default defineConfig({
   output: 'static',
   ...(dominio ? { site: dominio } : {}),
   // Sitemap precisa de domínio, e a prévia não deve ser encontrada.
-  integrations: [travaDeProducao, paginaDoSistema, painel, ...(dominio && process.env.PUBLIC_ETAPA !== 'previa' ? [sitemap({ filter: (p) => !p.endsWith('/painel/') })] : [])],
+  integrations: [travaDeProducao, paginaDoSistema, painel, ...(dominio && !naoFinal ? [sitemap({ filter: (p) => !p.endsWith('/painel/') })] : [])],
   fonts: [
     {
       provider: fontProviders.local(),

@@ -1,6 +1,7 @@
 import { ambientes, idsDosAmbientes, type Ambiente, type IdAmbiente } from '../config/ambientes.ts';
 import { villa } from '../config/villa.ts';
 import { publico } from '../lib/campo.ts';
+import { exibir } from '../lib/exibir.ts';
 import { en } from './en.ts';
 import { es } from './es.ts';
 import { pt, type Dicionario } from './pt.ts';
@@ -51,15 +52,15 @@ export function ambientesEm(idioma: Idioma, fonte: Record<IdAmbiente, Ambiente> 
   });
 }
 
-/** Textos livres da Villa, só confirmados e, fora do português, só traduzidos. */
+/** Textos livres da Villa, só confirmados (na apresentação, também os marcados "a confirmar") e, fora do português, só traduzidos. */
 export function daVillaEm(idioma: Idioma) {
   const t = idioma === 'pt' ? null : traducoes[idioma].daVilla;
   const em = <T, R>(valor: T | null, original: (v: T) => R, traduzido: R | null | undefined): R | null =>
     valor === null ? null : t ? (traduzido ?? null) : original(valor);
   return {
-    atendimento: em(publico(villa.atendimento), (v) => v, t?.atendimento),
-    hospedagem: em(publico(villa.hospedagem), (v) => v.descricao, t?.hospedagem),
-    historia: em(publico(villa.historia), (v) => v.texto, t?.historia),
-    incluso: em(publico(villa.incluso), (v) => v, t?.incluso),
+    atendimento: em(exibir(villa.atendimento), (v) => v, t?.atendimento),
+    hospedagem: em(exibir(villa.hospedagem), (v) => v.descricao, t?.hospedagem),
+    historia: em(exibir(villa.historia), (v) => v.texto, t?.historia),
+    incluso: em(exibir(villa.incluso), (v) => v, t?.incluso),
   };
 }
