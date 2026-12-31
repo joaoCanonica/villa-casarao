@@ -70,6 +70,12 @@ export const villa = {
     s: 'aviso',
     fonte: 'Só com documento e com o aval da Villa',
   }),
+  planoDeChuva: campo<string>({
+    v: 'A área da cerimônia tem cobertura transparente. Se o tempo fechar de vez, o salão ao lado do casarão é o plano B.',
+    s: 'aviso',
+    fonte: 'Texto do protótipo. Confirmar com a Villa: cobertura fixa ou contratada, se a tenda fecha, onde fica o salão',
+  }),
+  protecaoDoVento: campo<string>({ v: null, s: 'aviso', fonte: 'Perguntar à Villa sobre fechamento lateral e aquecedor' }),
   distanciaAeroporto: campo<string>({
     v: null,
     s: 'aviso',

@@ -1,11 +1,14 @@
 ---
 import Aerea from '../components/Aerea.astro';
 import Anfitrioes from '../components/Anfitrioes.astro';
+import Avaliacoes from '../components/Avaliacoes.astro';
+import Duvidas from '../components/Duvidas.astro';
 import Festa from '../components/Festa/Festa.astro';
 import CincoJanelas from '../components/Janelas/CincoJanelas.astro';
 import Monte from '../components/Monte/Monte.astro';
 import Porta from '../components/Porta/Porta.astro';
 import Topo from '../components/Topo.astro';
+import Visita from '../components/Visita/Visita.astro';
 import Base from '../layouts/Base.astro';
 import { festasNoAr } from '../lib/festas-no-ar';
 import { navegacao } from '../lib/navegacao';
@@ -24,4 +27,7 @@ const festas = await festasNoAr();
   {festas.length > 0 && <Festa id="festa" festas={festas} />}
   <Aerea />
   <Anfitrioes />
+  <Avaliacoes />
+  <Duvidas id="duvidas" />
+  <Visita id="visita" />
 </Base>

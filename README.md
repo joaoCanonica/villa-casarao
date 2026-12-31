@@ -38,3 +38,8 @@ Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/s
 - **Casamento no ar:** `src/content/festas.json`. Em produção, só aparece o que tem quem fez a decoração, as flores e a foto (ou o filme) e a `autorizacao` do casal. Sem nenhum, a seção, o link do topo e `/festas` não são gerados.
 - **Crédito de foto:** sai de `autor` no `media.manifest.json`. Em produção, usar mídia sem autor ou autorização derruba o build.
 - **Clipes:** `public/video/<nome>.mp4` e o primeiro quadro em `src/assets/clipe/<nome>.webp`. Trocou o vídeo, troque o quadro.
+
+## Dúvidas e visita
+
+- **Dúvida no ar:** `src/content/duvidas.json`, só com `resposta.s` em `confirmado`. As outras ficam na lista de pendências.
+- **Visita:** as três escolhas entram na mensagem por `src/lib/mensagem.ts`. Sem JavaScript, fica o link direto.

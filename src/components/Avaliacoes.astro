@@ -1,0 +1,79 @@
+---
+/** Nota do Google só em texto, com data e link. Nunca em dado estruturado. */
+import { getCollection } from 'astro:content';
+import { villa } from '../config/villa';
+import { publico } from '../lib/campo';
+import Botao from './Botao.astro';
+import Citacao from './Citacao.astro';
+
+const avaliacoes = (await getCollection('avaliacoes')).sort((a, b) => a.data.ordem - b.data.ordem);
+const google = publico(villa.google);
+const nota = google?.nota.toLocaleString('pt-BR', { minimumFractionDigits: 1 });
+const lidoEm = google && new Date(google.lidoEm).toLocaleDateString('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+{
+  google && (
+    <section>
+      <header>
+        <h2>
+          <span class="nota">{nota}</span> é a nota da Villa no Google.
+        </h2>
+        <p>
+          São {google.total} avaliações, contadas em <time datetime={google.lidoEm}>{lidoEm}</time>.
+        </p>
+        <Botao tipo="contorno" href={google.link}>
+          Ler no Google
+        </Botao>
+      </header>
+      <div>
+        {avaliacoes.map((a) => (
+          <Citacao avaliacao={a} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  section {
+    --texto: var(--mata);
+    --foco: var(--mata);
+    --linha: color-mix(in srgb, var(--mata) 30%, transparent);
+    display: grid;
+    gap: var(--e4) clamp(30px, 6vw, 100px);
+    padding: var(--e5) var(--margem);
+    background: var(--cunhal);
+    color: var(--texto);
+  }
+  header {
+    display: grid;
+    gap: var(--e3);
+    align-content: start;
+    justify-items: start;
+  }
+  h2 {
+    max-width: 11em;
+    font-size: var(--t-h3);
+  }
+  .nota {
+    display: block;
+    /* O 4 da Rosarivo desce abaixo da linha. */
+    margin-bottom: 0.3em;
+    font-size: clamp(6rem, 13vw, 12.5rem);
+    line-height: 0.82;
+  }
+  p {
+    max-width: 22em;
+  }
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+    header {
+      position: sticky;
+      top: 110px;
+      align-self: start;
+    }
+  }
+</style>

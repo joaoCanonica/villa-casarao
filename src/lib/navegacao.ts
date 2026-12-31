@@ -6,5 +6,6 @@ export async function navegacao() {
     { href: '/#monte', rotulo: 'Montar a cerimônia' },
     { href: '/#casa', rotulo: 'A casa' },
     ...((await festasNoAr()).length ? [{ href: '/festas/', rotulo: 'Festas' }] : []),
+    { href: '/#duvidas', rotulo: 'Dúvidas' },
   ];
 }

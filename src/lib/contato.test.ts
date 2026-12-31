@@ -15,6 +15,11 @@ test('visita: mensagem do protótipo no número principal', () => {
   assert.equal(texto(url), 'Olá! Vim pelo site da Villa Casarão e quero marcar uma visita.');
 });
 
+test('visita: só entra na mensagem o que foi escolhido', () => {
+  const t = texto(linkWhatsApp({ tipo: 'visita', dia: 'sábado', periodo: '', pessoas: '3 ou 4' }));
+  assert.equal(t, 'Olá! Vim pelo site da Villa Casarão e quero marcar uma visita.\n• Dia: sábado\n• Quantas pessoas vêm: 3 ou 4');
+});
+
 test('montador sem nada preenchido: mensagem do protótipo', () => {
   assert.equal(
     texto(linkWhatsApp({ tipo: 'montador', montagem: base })),

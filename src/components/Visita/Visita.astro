@@ -1,0 +1,120 @@
+---
+/** Três toques e o WhatsApp abre com a mensagem pronta. Sem JS some a escolha e fica o link direto. */
+import { Image } from 'astro:assets';
+import { villa } from '../../config/villa';
+import { publico } from '../../lib/campo';
+import { linkWhatsApp, telefone } from '../../lib/contato';
+import { foto } from '../../lib/midia';
+import Botao from '../Botao.astro';
+import GrupoOpcoes from '../GrupoOpcoes.astro';
+
+type Props = { id?: string };
+const { id } = Astro.props;
+const { src, alt } = foto('lugar/baia.webp');
+const atendimento = publico(villa.atendimento);
+const outro = telefone(villa.whatsappAlternativo);
+const fixo = telefone(villa.telefoneFixo);
+const visita = { tipo: 'visita' } as const;
+const opcoes = (...valores: string[]) => valores.map((v) => ({ valor: v, rotulo: v[0]!.toUpperCase() + v.slice(1) }));
+---
+
+<section id={id}>
+  <div class="texto">
+    <h2>Falta ver de perto.</h2>
+    <p>Digam quando fica bom e a mensagem sai pronta. Venham no fim da tarde, se puderem.</p>
+    <Image src={src} alt={alt} widths={[360, 677]} sizes="(min-width: 900px) 46vw, 92vw" format="avif" />
+  </div>
+  <form>
+    <div class="escolhas">
+      <GrupoOpcoes nome="dia" legenda="Que dia da semana" opcoes={opcoes('segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo')} />
+      <GrupoOpcoes nome="periodo" legenda="Que período" opcoes={opcoes('manhã', 'começo da tarde', 'fim da tarde')} />
+      <GrupoOpcoes nome="pessoas" legenda="Quantas pessoas vêm" opcoes={opcoes('1 ou 2', '3 ou 4', '5 ou mais')} />
+    </div>
+    <Botao href={linkWhatsApp(visita)} data-visita>Marcar visita pelo WhatsApp</Botao>
+    <div class="avisos">
+      {atendimento && <p>Atendimento {atendimento}. O horário vocês combinam na conversa.</p>}
+      <ul>
+        {outro && <li>Outro WhatsApp: <a href={linkWhatsApp(visita, 'alternativa')} data-visita>{outro.texto}</a></li>}
+        {fixo && <li>Telefone: <a href={fixo.link}>{fixo.texto}</a></li>}
+      </ul>
+    </div>
+  </form>
+</section>
+
+<script>
+  import { linkParaNumero } from '../../lib/mensagem';
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-visita]')) {
+    const form = link.closest('form')!;
+    const numero = new URL(link.href).pathname.slice(1);
+    const atualizar = () => {
+      const f = new FormData(form);
+      const ler = (nome: string) => String(f.get(nome) ?? '');
+      link.href = linkParaNumero(numero, { tipo: 'visita', dia: ler('dia'), periodo: ler('periodo'), pessoas: ler('pessoas') });
+    };
+    form.addEventListener('change', atualizar);
+    // Ao voltar para a página, o navegador pode devolver as escolhas já marcadas.
+    addEventListener('pageshow', atualizar);
+  }
+</script>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--e4) clamp(30px, 5vw, 84px);
+    padding: var(--e5) var(--margem);
+    background: var(--cal2);
+  }
+  .texto {
+    display: grid;
+    gap: var(--e3);
+    align-content: start;
+  }
+  .texto p {
+    max-width: 30em;
+  }
+  .texto :global(img) {
+    width: 100%;
+    margin-top: var(--e1);
+  }
+  form,
+  .escolhas {
+    display: grid;
+    gap: var(--e3);
+    align-content: start;
+  }
+  /* Sem esticar: sete dias não fecham a linha, e o domingo ocupava uma inteira. */
+  .escolhas :global(label) {
+    flex-grow: 0;
+  }
+  .avisos {
+    color: var(--texto2);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e3);
+    margin-top: var(--e1);
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-block;
+    padding: 10px 0;
+    color: var(--texto);
+    font-weight: 650;
+  }
+  @media (scripting: none) {
+    .escolhas {
+      display: none;
+    }
+  }
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: 1fr 1fr;
+    }
+    form {
+      align-content: end;
+    }
+  }
+</style>

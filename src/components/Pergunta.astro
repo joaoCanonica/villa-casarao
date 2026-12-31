@@ -15,7 +15,10 @@ const resposta = publico(duvida.data.resposta);
         <span>{duvida.data.pergunta}</span>
         <i class="portinha" aria-hidden="true" />
       </summary>
-      <p>{resposta}</p>
+      <p>
+        {resposta}
+        {duvida.data.link && <a href={duvida.data.link.href}>{duvida.data.link.rotulo}</a>}
+      </p>
     </details>
   )
 }
@@ -54,6 +57,11 @@ const resposta = publico(duvida.data.resposta);
   p {
     max-width: 38em;
     padding-bottom: var(--e3);
+  }
+  a {
+    display: table;
+    padding: 10px 0;
+    font-weight: 650;
   }
   /* A porta da capela no lugar do sinal de mais. */
   .portinha {

@@ -41,7 +41,7 @@ const festas = defineCollection({
 
 const duvidas = defineCollection({
   loader: file('src/content/duvidas.json'),
-  schema: z.object({ ordem: z.number(), pergunta: z.string(), resposta: campoTexto }),
+  schema: z.object({ ordem: z.number(), pergunta: z.string(), resposta: campoTexto, link: z.object({ href: z.string(), rotulo: z.string() }).optional() }),
 });
 
 const fornecedores = defineCollection({

@@ -82,6 +82,17 @@ export function iniciarMonte(secao: HTMLElement): void {
     if (campo.name === 'c' || (estado.arco && !tinhaArco)) ver('convidados');
   });
   form.addEventListener('submit', (ev) => ev.preventDefault());
+  // "Ver a cena com chuva", nas dúvidas: liga a chuva aqui mesmo, sem recarregar e sem perder o que o casal já escolheu.
+  document.addEventListener('click', (ev) => {
+    const link = ev.target instanceof Element && ev.target.closest('a[href*="x=chuva"]');
+    if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const chuva = el<HTMLInputElement>('input[name=x][value=chuva]');
+    secao.scrollIntoView();
+    if (!chuva.checked) chuva.click();
+    chuva.focus({ preventScroll: true });
+    ver('convidados');
+  });
   for (const b of vistas)
     b.addEventListener('click', () => {
       mexeu = true;

@@ -1,6 +1,5 @@
 ---
 import Botao from './Botao.astro';
-import { linkWhatsApp } from '../lib/contato';
 
 type Props = {
   links?: { href: string; rotulo: string }[];
@@ -32,7 +31,7 @@ const { links = [], sobreFoto = false } = Astro.props;
         </>
       )
     }
-    <Botao tipo="contorno" href={linkWhatsApp({ tipo: 'visita' })}>Marcar visita</Botao>
+    <Botao tipo="contorno" href="/#visita">Marcar visita</Botao>
   </nav>
 </header>
 

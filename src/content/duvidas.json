@@ -4,9 +4,13 @@
     "ordem": 1,
     "pergunta": "E se chover?",
     "resposta": {
-      "v": "A área da cerimônia tem cobertura transparente. Se o tempo fechar de vez, o salão ao lado do casarão é o plano B.",
-      "s": "aviso",
-      "fonte": "Texto do protótipo. Confirmar com a Villa: cobertura fixa ou contratada, se a tenda fecha, onde fica o salão"
+      "v": "O espaço é aberto, então a chuva conta. Na visita, combinem com a Villa o plano para tempo fechado. No montador dá para ver a cena com chuva.",
+      "s": "confirmado",
+      "fonte": "Briefing: o espaço é aberto e não se promete que não molha. O plano B está em villa.planoDeChuva, sem confirmação"
+    },
+    "link": {
+      "href": "/?x=tecido&x=luzes&x=chuva#monte",
+      "rotulo": "Ver a cena com chuva"
     }
   },
   {
@@ -24,9 +28,9 @@
     "ordem": 3,
     "pergunta": "E o vento?",
     "resposta": {
-      "v": null,
-      "s": "aviso",
-      "fonte": "Perguntar à Villa sobre fechamento lateral e aquecedor"
+      "v": "É um lugar aberto, de frente para a baía, então pode ventar. Na visita, perguntem como fechar as laterais. E prendam bem os cardápios.",
+      "s": "confirmado",
+      "fonte": "Briefing: o espaço é aberto. Uma avaliação no Google cita vento e frio. O que a Villa oferece está em villa.protecaoDoVento, sem confirmação"
     }
   },
   {
@@ -87,6 +91,10 @@
       "v": "Pelo WhatsApp. O atendimento é só com hora marcada.",
       "s": "confirmado",
       "fonte": "Pacote de prompts, prompt 5"
+    },
+    "link": {
+      "href": "/#visita",
+      "rotulo": "Escolher o dia"
     }
   }
 ]
