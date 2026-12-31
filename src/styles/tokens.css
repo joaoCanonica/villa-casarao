@@ -16,6 +16,10 @@
   --flor-rosa: #ee8bb0;
   --flor-azulejo: #3a6fc6;
 
+  /* Luz da cena da Porta. Nunca em interface. */
+  --penumbra: #0d0b09;
+  --fresta: #fff4d2;
+
   /* Tipo: do celular de 390 à tela de 1440, em rem para respeitar o zoom. */
   --t-apoio: 1rem;
   --t-corpo: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);

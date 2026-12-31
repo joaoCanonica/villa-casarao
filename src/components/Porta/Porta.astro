@@ -1,0 +1,285 @@
+---
+/**
+ * Abertura do site: a porta da capela abre no clique, no Enter ou na rolagem, e a câmera atravessa o arco.
+ * Sem JS ou com movimento reduzido: porta já aberta, título e botão.
+ */
+import { Image } from 'astro:assets';
+import { foto } from '../../lib/midia';
+import Botao from '../Botao.astro';
+import Foto from './Foto.astro';
+
+type Props = {
+  /** Âncora da seção seguinte, onde a câmera chega. */
+  destino: string;
+};
+const { destino } = Astro.props;
+const fechada = foto('porta/capela-fechada.webp');
+const aberta = foto('porta/capela.webp');
+const folhas = [
+  { lado: 'e', src: foto('porta/porta-e.webp').src },
+  { lado: 'd', src: foto('porta/porta-d.webp').src },
+];
+---
+
+<section class="porta" id="porta" data-abertura aria-label="Abertura">
+  <div class="quadro">
+    <div class="palco">
+      <Foto src={fechada.src} parada={aberta.src} alt="Porta verde da capela de pedra, de frente para a baía" qualidade={45} prioridade />
+      <div class="cena interior parede"></div>
+      <template class="modelo"><div class="foto-aberta"><Foto src={aberta.src} alt="" qualidade={50} /></div></template>
+      <noscript><Foto src={aberta.src} alt="" qualidade={50} /></noscript>
+      <div class="cena folhas">
+        {
+          folhas.map(({ lado, src }) => (
+            <div class={`folha ${lado}`}>
+              <Image src={src} alt="" width={476} height={1040} format="avif" quality={60} loading="eager" />
+              <Image src={src} alt="" width={476} height={1040} format="avif" quality={60} loading="eager" class="escura" />
+            </div>
+          ))
+        }
+      </div>
+      <div class="cena bancos">
+        <Foto src={fechada.src} parada={aberta.src} alt="" qualidade={45} />
+        <div class="interior"></div>
+      </div>
+      <div class="cena fresta"></div>
+      <canvas class="cena poeira" width="560" height="1100" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="clarao"></div>
+
+    <div class="dentro">
+      <h2>É daqui que vocês vão dizer sim.</h2>
+      <Botao tipo="contorno" class="atravessar" href={destino}>Atravessar a porta</Botao>
+    </div>
+
+    <div class="chamada">
+      <h1><span class="com-porta">Abra a porta.</span> <span class="sem-porta">A porta está aberta.</span></h1>
+      <p>Casamentos de frente para a baía, no Ribeirão da Ilha, em Florianópolis.</p>
+      <Botao class="entrar" href={destino}>Entrar na capela</Botao>
+      <button type="button" class="som">Ligar o som</button>
+    </div>
+  </div>
+</section>
+
+<noscript>
+  <style is:inline>
+    .porta { height: 100svh !important }
+    .porta :is(.cena, .dentro, .clarao, .som, .com-porta) { display: none !important }
+    .porta .sem-porta { display: inline !important }
+    .porta .chamada { background: var(--veu-aberta) !important }
+  </style>
+</noscript>
+
+<script>
+  import { iniciarPorta } from './porta';
+
+  const secao = document.querySelector<HTMLElement>('.porta');
+  if (secao && !matchMedia('(prefers-reduced-motion: reduce)').matches) iniciarPorta(secao);
+</script>
+
+<style>
+  .porta {
+    --texto: var(--cal);
+    --foco: var(--cunhal);
+    /* Véu para ler sobre a foto clara quando a porta já nasce aberta. */
+    --veu-aberta: linear-gradient(
+      color-mix(in srgb, var(--penumbra) 15%, transparent),
+      color-mix(in srgb, var(--penumbra) 66%, transparent) 26% 74%,
+      color-mix(in srgb, var(--penumbra) 20%, transparent)
+    );
+    position: relative;
+    height: 330svh;
+    background: var(--penumbra);
+    color: var(--texto);
+  }
+  .quadro {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  /* A mesma conta de cena.ts com a porta fechada, para o primeiro quadro não depender do JS. */
+  .palco {
+    /* tan(atan2()) divide comprimento por comprimento e devolve número. */
+    --base: max(tan(atan2(100vw, 1410px)), tan(atan2(100svh, 1010px)));
+    --altura-foco: max(525px, 50svh / var(--base) + 118px);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    height: 1440px;
+    transform-origin: 0 0;
+    transform: translate(50vw, 50svh) scale(var(--base)) translate(-735px, calc(-1 * var(--altura-foco)));
+    will-change: transform;
+  }
+  @media (max-width: 899px) {
+    .palco {
+      --altura-foco: 600px;
+    }
+  }
+  .cena {
+    position: absolute;
+    pointer-events: none;
+  }
+  .foto-aberta {
+    position: absolute;
+    inset: 0;
+    will-change: opacity;
+  }
+
+  .interior {
+    position: absolute;
+    inset: 0;
+    background: var(--penumbra);
+    opacity: 0.8;
+    will-change: opacity;
+  }
+  /* Escurece a capela, menos o vão da porta: lá fora continua dia. */
+  .parede {
+    clip-path: path(
+      evenodd,
+      'M0 0H1440V1440H0ZM264 1222H1216V303L1182 288L1148 275L1114 262L1080 251L1046 240L1012 231L978 222L944 214L910 207L876 202L842 198L808 195L740 192L706 193L672 195L638 197L604 202L570 207L536 214L502 222L468 230L434 240L400 250L366 262L332 274L298 287L264 303Z'
+    );
+  }
+
+  .folhas {
+    inset: 0;
+    perspective: 1357px;
+    perspective-origin: 735px 610px;
+    will-change: opacity;
+  }
+  .folha {
+    position: absolute;
+    top: 182px;
+    width: 476px;
+    height: 1040px;
+    will-change: transform;
+  }
+  .folha.e {
+    left: 264px;
+    transform-origin: 0 50%;
+  }
+  .folha.d {
+    left: 740px;
+    transform-origin: 100% 50%;
+  }
+  .folha img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .escura {
+    filter: brightness(0);
+    opacity: 0.5;
+    will-change: opacity;
+  }
+
+  /* Os bancos ficam na frente das folhas, como na capela de verdade. */
+  .bancos {
+    inset: 0;
+    clip-path: path(
+      'M0 922H361V942L355 955L345 967L338 970L337 980L330 992L320 1000L319 1440H0ZM1440 931H1082V950L1087 964L1104 977L1106 988L1113 1002L1123 1008L1118 1050L1117 1440H1440Z'
+    );
+  }
+
+  .fresta {
+    left: 739px;
+    top: 194px;
+    width: 2px;
+    height: 1028px;
+    background: var(--fresta);
+    box-shadow: 0 0 18px 5px color-mix(in srgb, var(--fresta) 75%, var(--cunhal));
+    will-change: transform, opacity;
+  }
+  .poeira {
+    left: 460px;
+    top: 194px;
+  }
+
+  .clarao {
+    position: absolute;
+    inset: 0;
+    background: var(--cal);
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  .chamada {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    padding: 72px 24px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--penumbra) 66%, transparent), transparent);
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(3.4rem, 2.1rem + 6.4vw, 8.6rem);
+  }
+  .sem-porta {
+    display: none;
+  }
+  .chamada p {
+    max-width: 26em;
+    margin: var(--e2) 0 var(--e3);
+    font-size: var(--t-abertura);
+    line-height: 1.4;
+  }
+  .som {
+    position: absolute;
+    right: calc(var(--margem) - 12px);
+    bottom: calc(12px + var(--faixa-dev, 0px));
+    min-height: 48px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    font-size: var(--t-apoio);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+
+  .dentro {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--e3);
+    padding: 130px var(--margem) calc(38px + var(--faixa-dev, 0px));
+    background: linear-gradient(transparent, color-mix(in srgb, var(--penumbra) 84%, transparent) 55%);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .dentro h2 {
+    max-width: 11em;
+  }
+
+  /* Porta aberta e parada: a <picture> já traz a foto aberta. */
+  @media (prefers-reduced-motion: reduce) {
+    .porta {
+      height: 100svh;
+    }
+    .cena,
+    .dentro,
+    .clarao,
+    .som,
+    .com-porta {
+      display: none;
+    }
+    .sem-porta {
+      display: inline;
+    }
+    .chamada {
+      background: var(--veu-aberta);
+    }
+  }
+</style>

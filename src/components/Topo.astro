@@ -4,7 +4,7 @@ import { linkWhatsApp } from '../lib/contato';
 
 type Props = {
   links?: { href: string; rotulo: string }[];
-  /** Transparente sobre a foto de abertura até ela passar. */
+  /** Transparente sobre a abertura até ela passar. Com [data-abertura] na página, mede por ela. */
   sobreFoto?: boolean;
 };
 const { links = [], sobreFoto = false } = Astro.props;
@@ -40,15 +40,19 @@ const { links = [], sobreFoto = false } = Astro.props;
   const topo = document.querySelector<HTMLElement>('.topo')!;
   const menu = topo.querySelector<HTMLDetailsElement>('.menu');
   const sobreFoto = topo.classList.contains('sobre-foto');
+  const abertura = document.querySelector<HTMLElement>('[data-abertura]');
   let antes = scrollY;
   let marcado = false;
 
   const atualizar = () => {
     marcado = false;
     const y = Math.max(0, scrollY);
-    if (sobreFoto) topo.dataset.solido = String(y > innerHeight * 0.75);
+    // Na Porta, só depois da travessia. Na abertura de uma tela só, perto do fim da foto.
+    const longa = abertura && abertura.offsetHeight > innerHeight * 2;
+    const fim = longa ? abertura.offsetTop + abertura.offsetHeight - innerHeight * 1.3 : innerHeight * 0.75;
+    if (sobreFoto) topo.dataset.solido = String(y > fim);
     if (Math.abs(y - antes) < 6) return;
-    topo.classList.toggle('some', y > antes && y > 120 && !menu?.open);
+    topo.classList.toggle('some', y > antes && y > (sobreFoto ? fim : 120) && !menu?.open);
     antes = y;
   };
   addEventListener(

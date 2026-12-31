@@ -1,0 +1,47 @@
+---
+/**
+ * Foto de 1440 x 1440 da cena. Em tela estreita baixa só a faixa central de 640 px, que é o que aparece.
+ * Com movimento reduzido, `parada` troca a foto fechada pela aberta sem depender de JS.
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+type Props = { src: ImageMetadata; parada?: ImageMetadata; alt: string; qualidade?: number; prioridade?: boolean };
+const { src, parada, alt, qualidade = 55, prioridade = false } = Astro.props;
+
+const ESTREITA = '(max-aspect-ratio: 3/5)';
+const REDUZIDO = '(prefers-reduced-motion: reduce)';
+const versoes = async (foto: ImageMetadata) => ({
+  estreita: await getImage({ src: foto, width: 640, height: 1440, fit: 'cover', format: 'avif', quality: qualidade }),
+  larga: await getImage({ src: foto, width: 1440, format: 'avif', quality: qualidade }),
+});
+const normal = await versoes(src);
+const reduzida = parada && (await versoes(parada));
+const reserva = await getImage({ src, width: 1440, format: 'webp', quality: 70 });
+---
+
+<picture>
+  {reduzida && <source type="image/avif" media={`${REDUZIDO} and ${ESTREITA}`} srcset={reduzida.estreita.src} />}
+  {reduzida && <source type="image/avif" media={REDUZIDO} srcset={reduzida.larga.src} />}
+  <source type="image/avif" media={ESTREITA} srcset={normal.estreita.src} />
+  <source type="image/avif" srcset={normal.larga.src} />
+  <img src={reserva.src} alt={alt} width="1440" height="1440" fetchpriority={prioridade ? 'high' : undefined} />
+</picture>
+
+<style>
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+    height: 1440px;
+    max-width: none;
+    object-fit: cover;
+  }
+  @media (max-aspect-ratio: 3/5) {
+    img {
+      left: 400px;
+      width: 640px;
+    }
+  }
+</style>

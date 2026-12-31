@@ -56,3 +56,4 @@
 - `texturas/`: pedra, lajota e grama geradas em código, sem direito de terceiro.
 - `public/video/aerea.mp4`: cortado em 3,4 s. A versão anterior terminava com o rosto de uma pessoa em close.
 - Origem de cada arquivo conferida por comparação de imagem e registrada em `media.manifest.json`. `festa/branco-rosa` é do V2 (Dream Films), outro casamento, e por isso ficou fora da festa "Branco", que é do V5.
+- `porta/porta-e` e `porta-d`: emenda horizontal na altura de 620 px desfeita. Os bancos voltam para a frente das folhas por recorte em `Porta.astro`.

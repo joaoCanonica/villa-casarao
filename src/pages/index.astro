@@ -1,68 +1,21 @@
 ---
-// Provisória: a abertura definitiva é a Porta (prompt 2).
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Botao from '../components/Botao.astro';
+import Faixa from '../components/Faixa.astro';
+import Porta from '../components/Porta/Porta.astro';
 import Topo from '../components/Topo.astro';
 import { linkWhatsApp } from '../lib/contato';
-import { foto } from '../lib/midia';
-
-const capela = foto('porta/capela.webp');
 ---
 
 <Base
   titulo="Villa Casarão, casamentos no Ribeirão da Ilha, Florianópolis"
   descricao="Casamentos de frente para a baía, no Ribeirão da Ilha, em Florianópolis. Conversem com a Villa pelo WhatsApp e marquem a visita."
 >
-  <Topo slot="topo" />
-  <div class="abertura">
-    <Image
-      src={capela.src}
-      alt={capela.alt}
-      widths={[480, 800, 1200]}
-      sizes="(min-width: 900px) 50vw, 100vw"
-      format="avif"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="texto">
-      <h1>Casamentos de frente para a baía.</h1>
-      <p>No Ribeirão da Ilha, em Florianópolis. A porta da capela já está aberta, falta só combinar o dia.</p>
-      <Botao href={linkWhatsApp({ tipo: 'visita' })}>Marcar visita pelo WhatsApp</Botao>
-    </div>
-  </div>
+  <Topo slot="topo" sobreFoto />
+  <Porta destino="#monte" />
+  {/* Provisória: aqui entra o montador (prompt 3), já na vista do altar. */}
+  <Faixa id="monte" titulo="Falta só combinar o dia.">
+    <p slot="abertura">Contem para a Villa que casamento vocês imaginam e venham ver a capela de perto.</p>
+    <Botao href={linkWhatsApp({ tipo: 'visita' })}>Marcar visita pelo WhatsApp</Botao>
+  </Faixa>
 </Base>
-
-<style>
-  .abertura {
-    display: grid;
-  }
-  .abertura img {
-    width: 100%;
-    height: 56svh;
-    object-fit: cover;
-  }
-  .texto {
-    display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: var(--e3);
-    padding: var(--e4) var(--margem);
-  }
-  h1 {
-    font-size: var(--t-h2);
-  }
-  p {
-    max-width: 30em;
-    font-size: var(--t-abertura);
-    line-height: 1.4;
-  }
-  @media (min-width: 900px) {
-    .abertura {
-      grid-template-columns: 1fr 1fr;
-    }
-    .abertura img {
-      height: calc(100svh - 76px);
-    }
-  }
-</style>
