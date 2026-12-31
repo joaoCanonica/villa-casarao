@@ -1,3 +1,5 @@
+import { avisar } from '../../lib/avisar';
+import { escolhasDe, type Evento } from '../../lib/funil';
 import { linkParaNumero } from '../../lib/mensagem';
 import type { Cena } from './cena/cena';
 import type { Vista } from './cena/camera';
@@ -58,6 +60,34 @@ export function iniciarMonte(secao: HTMLElement): void {
     cena?.ver(v);
   };
 
+  /** Conta a opção quando ela para de mudar. Do nome, só que foi preenchido; da data, só o mês. */
+  const esperas = new Map<string, number>();
+  const contarMudanca = (campo: HTMLInputElement) => {
+    if (!iniciado) avisar({ tipo: 'montador_iniciado' });
+    iniciado = true;
+    const nomes = campo.name === 'a' || campo.name === 'b';
+    clearTimeout(esperas.get(nomes ? 'nomes' : campo.name));
+    esperas.set(
+      nomes ? 'nomes' : campo.name,
+      window.setTimeout(() => {
+        const { mes, hora, flor, caminho, gente } = escolhasDe(estado);
+        const mudou: Record<string, Omit<Extract<Evento, { tipo: 'montador_mudou' }>, 'tipo'> | false | undefined> = {
+          a: estado.a !== '' && estado.b !== '' && { opcao: 'nomes' },
+          d: mes && { opcao: 'mes', mes },
+          h: { opcao: 'hora', hora: hora! },
+          f: { opcao: 'flor', flor: flor! },
+          c: { opcao: 'caminho', caminho: caminho! },
+          g: { opcao: 'gente', gente: gente! },
+          x: campo.checked && { opcao: campo.value as 'arco' | 'tecido' | 'luzes' | 'chuva' },
+        };
+        const m = mudou[nomes ? 'a' : campo.name];
+        if (m) avisar({ tipo: 'montador_mudou', ...m });
+      }, 1200),
+    );
+  };
+  let iniciado = false;
+  enviar.addEventListener('click', () => avisar({ tipo: 'whatsapp', origem: 'montador', ...escolhasDe(estado) }));
+
   let espera = 0;
   let esperaUrl = 0;
   form.addEventListener('input', (ev) => {
@@ -67,6 +97,7 @@ export function iniciarMonte(secao: HTMLElement): void {
     aviso.textContent = '';
     estado = lerForm();
     mostrar();
+    contarMudanca(campo);
     clearTimeout(esperaUrl);
     esperaUrl = window.setTimeout(() => history.replaceState(history.state, '', endereco()), 300);
 
@@ -140,6 +171,7 @@ export function iniciarMonte(secao: HTMLElement): void {
       if (celular && navigator.canShare({ files: [arquivo] })) {
         try {
           await navigator.share({ files: [arquivo] });
+          avisar({ tipo: 'convite_baixado', forma: 'compartilhar' });
           return;
         } catch (erro) {
           if ((erro as DOMException).name === 'AbortError') return;
@@ -151,6 +183,7 @@ export function iniciarMonte(secao: HTMLElement): void {
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
       aviso.textContent = 'Imagem salva.';
+      avisar({ tipo: 'convite_baixado', forma: 'baixar' });
     } catch (erro) {
       console.error(erro);
       aviso.textContent = 'A imagem não saiu. Tentem de novo.';

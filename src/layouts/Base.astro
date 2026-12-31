@@ -1,9 +1,12 @@
 ---
 import { Font, getImage } from 'astro:assets';
 import '../styles/base.css';
+import Medicao from '../components/Medicao.astro';
 import FaixaPendencias from '../components/FaixaPendencias.astro';
 import Rodape from '../components/Rodape.astro';
+import { villa } from '../config/villa';
 import { caminho, idiomaDe, idiomas, idiomasNoAr, textos } from '../i18n/idiomas';
+import { publico } from '../lib/campo';
 import { emScript, migalhas } from '../lib/dados-estruturados';
 import { emProducao } from '../lib/etapa';
 import { foto } from '../lib/midia';
@@ -18,13 +21,16 @@ type Props = {
   trilha?: { nome: string; caminho: string }[];
   /** Nós de JSON-LD próprios da página. */
   dados?: Record<string, unknown>[];
+  /** Página da equipe: fora das buscas e da contagem. */
+  interna?: boolean;
 };
-const { titulo, descricao, traduzida, trilha = [], dados = [] } = Astro.props;
+const { titulo, descricao, traduzida, trilha = [], dados = [], interna = false } = Astro.props;
 const idioma = idiomaDe(Astro.url);
 const versoes = traduzida && Astro.site ? idiomasNoAr(import.meta.env.DEV).map((i) => ({ lang: idiomas[i].lang, href: new URL(caminho(i, traduzida), Astro.site) })) : [];
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const porta = foto('og/porta.webp');
 const og = await getImage({ src: porta.src, format: 'jpeg', width: 1200, height: 630, quality: 84 });
+const medicao = emProducao && !interna ? publico(villa.medicao) : null;
 const nos = [...dados, trilha.length ? migalhas(Astro.site, [{ nome: 'Villa Casarão', caminho: '/' }, ...trilha]) : null].filter((n) => n !== null);
 ---
 
@@ -58,7 +64,7 @@ const nos = [...dados, trilha.length ? migalhas(Astro.site, [{ nome: 'Villa Casa
     }
     {versoes.length > 1 && versoes.map((v) => <link rel="alternate" hreflang={v.lang} href={v.href} />)}
     {versoes.length > 1 && <link rel="alternate" hreflang="x-default" href={versoes[0]!.href} />}
-    {!emProducao && <meta name="robots" content="noindex, nofollow" />}
+    {(!emProducao || interna) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {nos.length > 0 && <script is:inline type="application/ld+json" set:html={emScript(nos)} />}
   </head>
@@ -69,6 +75,7 @@ const nos = [...dados, trilha.length ? migalhas(Astro.site, [{ nome: 'Villa Casa
       <slot />
     </main>
     <Rodape traduzida={traduzida} />
+    {medicao && <Medicao {...medicao} />}
     {!emProducao && <FaixaPendencias />}
   </body>
 </html>

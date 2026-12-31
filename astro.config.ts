@@ -34,13 +34,23 @@ const paginaDoSistema: AstroIntegration = {
   },
 };
 
+/** /painel existe no dev, para ver com ?exemplo, e no site quando a medição está ligada. */
+const painel: AstroIntegration = {
+  name: 'painel-do-funil',
+  hooks: {
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command === 'dev' || publico(villa.medicao)) injectRoute({ pattern: '/painel', entrypoint: './src/painel/Painel.astro' });
+    },
+  },
+};
+
 const dominio = publico(villa.dominio);
 
 export default defineConfig({
   output: 'static',
   ...(dominio ? { site: dominio } : {}),
   // Sitemap precisa de domínio, e a prévia não deve ser encontrada.
-  integrations: [travaDeProducao, paginaDoSistema, ...(dominio && process.env.PUBLIC_ETAPA !== 'previa' ? [sitemap()] : [])],
+  integrations: [travaDeProducao, paginaDoSistema, painel, ...(dominio && process.env.PUBLIC_ETAPA !== 'previa' ? [sitemap({ filter: (p) => !p.endsWith('/painel/') })] : [])],
   fonts: [
     {
       provider: fontProviders.local(),

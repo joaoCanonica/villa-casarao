@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dataPorExtenso, escreverEstado, lerEstado, semNomes } from './estado.ts';
+import { dataPorExtenso, escreverEstado, lerEstado } from './estado.ts';
 
 const L = { min: 30, max: 150, hoje: '2027-01-10' };
 const ler = (q: string) => lerEstado(new URLSearchParams(q), L);
@@ -32,7 +32,7 @@ test('URL mexida não quebra nada', () => {
   assert.equal(ler('d=2027-01-09').dia, '', 'data passada');
 });
 
-test('data por extenso e endereço sem nomes', () => {
+
+test('data por extenso', () => {
   assert.equal(dataPorExtenso('2027-09-18'), 'sábado, 18 de setembro de 2027');
-  assert.equal(semNomes('https://x.test/?a=Ana&b=Rui&h=tarde#monte'), 'https://x.test/?h=tarde#monte');
 });

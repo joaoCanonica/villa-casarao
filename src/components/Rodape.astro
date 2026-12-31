@@ -52,6 +52,7 @@ const fixo = telefone(villa.telefoneFixo);
       <nav aria-label={t.paginas}>
         <ul>
           {(await paginas(idioma)).map((p) => <li><a href={p.href}>{p.rotulo}</a></li>)}
+          <li><a href="/privacidade/">{t.privacidade}</a></li>
         </ul>
       </nav>
       {

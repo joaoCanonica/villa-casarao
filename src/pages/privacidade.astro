@@ -1,0 +1,138 @@
+---
+import Botao from '../components/Botao.astro';
+import Topo from '../components/Topo.astro';
+import { villa } from '../config/villa';
+import Base from '../layouts/Base.astro';
+import { publico } from '../lib/campo';
+import { linkWhatsApp, telefone } from '../lib/contato';
+import { emProducao } from '../lib/etapa';
+import { navegacao } from '../lib/navegacao';
+
+const responsavel = publico(villa.responsavelPelosDados);
+// Na prévia, a seção aparece para dar para revisar o texto antes de ligar.
+const mede = publico(villa.medicao) !== null || !emProducao;
+---
+
+<Base
+  titulo="Privacidade | Villa Casarão"
+  descricao="O que acontece com os nomes, a data e as escolhas de vocês no site da Villa Casarão."
+  trilha={[{ nome: 'Privacidade', caminho: '/privacidade/' }]}
+>
+  <Topo slot="topo" links={await navegacao()} />
+  <article>
+    <h1>O que é de vocês fica com vocês.</h1>
+    <section>
+      <h2>Os nomes e a data do montador</h2>
+      <p>O que vocês escrevem fica no aparelho e no endereço da página. A Villa só recebe quando vocês tocam em enviar no WhatsApp e mandam a mensagem.</p>
+      <p>O link que vocês copiam leva os nomes e a data dentro dele. Quem abrir vê os dois, e o endereço completo passa pelo servidor que guarda o site. O mesmo link vai no fim da mensagem para a Villa.</p>
+      <p>A imagem com os nomes é feita no próprio aparelho.</p>
+    </section>
+    {
+      mede && (
+        <section>
+          <h2>O que o site conta</h2>
+          <p>
+            Contamos quantas vezes a porta foi aberta, o montador usado, a imagem baixada e o WhatsApp chamado. Do montador, contamos as escolhas: mês, horário,
+            flores, caminho, detalhes e faixa de convidados.
+          </p>
+          <p>
+            Não usamos cookies nem dado que identifique vocês. Nome, dia e ano do casamento não entram na conta. Guardamos os números por até 13 meses, e só servem para a
+            Villa saber o que ajuda.
+          </p>
+          <p>Se o navegador de vocês pede para não ser rastreado, não contamos nada. Também dá para sair por aqui:</p>
+          <div class="sair" hidden>
+            <Botao tipo="contorno">Não contar minhas visitas</Botao>
+            <p aria-live="polite" />
+          </div>
+          <noscript>
+            <p>Sem JavaScript, como agora, o site não conta nada.</p>
+          </noscript>
+        </section>
+      )
+    }
+    <section>
+      <h2>Quem mais recebe alguma coisa</h2>
+      <p>
+        O servidor que guarda o site{mede && ' e o que guarda a contagem recebem'}{!mede && ' recebe'} o endereço de internet do aparelho, como acontece em todo site. A Villa não junta
+        esse endereço com a contagem.
+      </p>
+      <p>WhatsApp, Instagram e Google só entram quando vocês tocam no link deles. Daí valem as regras de cada um.</p>
+    </section>
+    <section>
+      <h2>Com quem falar</h2>
+      <p>
+        {responsavel ? `${responsavel.nome}, CNPJ ${responsavel.cnpj}, responde` : 'A Villa Casarão responde'} por este site. Para perguntar, corrigir ou apagar o que vocês mandaram,{' '}
+        <a href={linkWhatsApp({ tipo: 'duvida', pergunta: 'privacidade' })}>chamem no WhatsApp {telefone(villa.whatsapp)?.texto}</a>.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<script>
+  import { navegadorRecusa, recusar, recusou } from '../lib/recusa';
+
+  const area = document.querySelector<HTMLElement>('.sair');
+  if (area) {
+    const botao = area.querySelector('button')!;
+    const aviso = area.querySelector('p')!;
+    const mostrar = () => (botao.textContent = recusou() ? 'Voltar a contar' : 'Não contar minhas visitas');
+    area.hidden = false;
+    if (navegadorRecusa()) {
+      botao.hidden = true;
+      aviso.textContent = 'O navegador de vocês já pediu, e nós não contamos.';
+    }
+    mostrar();
+    botao.addEventListener('click', () => {
+      const guardou = recusar(!recusou());
+      mostrar();
+      aviso.textContent = !guardou
+        ? 'O navegador não deixou guardar a escolha.'
+        : recusou()
+          ? 'Feito. Neste aparelho, nada mais é contado.'
+          : 'Feito. As visitas voltam a contar.';
+    });
+  }
+</script>
+
+<style>
+  article {
+    display: grid;
+    gap: var(--e4);
+    padding: var(--e4) var(--margem) var(--e5);
+  }
+  h1 {
+    max-width: 10em;
+    font-size: var(--t-h2);
+  }
+  h2 {
+    font-size: var(--t-h3);
+    line-height: 1.25;
+  }
+  section {
+    display: grid;
+    gap: var(--e2);
+    align-content: start;
+    max-width: 38em;
+  }
+  .sair:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e2) var(--e3);
+  }
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: 1fr 2fr;
+      max-width: 62rem;
+      column-gap: var(--e4);
+      padding-top: var(--e3);
+      border-top: 1.5px solid var(--linha);
+    }
+    section > :not(h2) {
+      grid-column: 2;
+    }
+    h2 {
+      grid-row: 1 / span 5;
+    }
+  }
+</style>

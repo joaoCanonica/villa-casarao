@@ -8,6 +8,8 @@
 - [ ] Domínio registrado em nome da Villa e preenchido em `src/config/villa.ts`
 - [ ] Endereço sem www e com www levando ao mesmo lugar, sempre em https
 - [ ] Endereço de prévia fora do Google (a prévia já sai com noindex)
+- [ ] Medição ligada (README, "Medir o funil") e código do painel entregue à Villa
+- [ ] Razão social e CNPJ em `responsavelPelosDados`, e a página `/privacidade/` lida pela Villa
 
 ## No dia
 

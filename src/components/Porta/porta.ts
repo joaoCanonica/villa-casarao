@@ -1,3 +1,4 @@
+import { avisar } from '../../lib/avisar';
 import { aberturaPelaRolagem, calcularCena, ESPIA, limitar, PARADA, suave } from './cena';
 import { criarPoeira } from './poeira';
 
@@ -75,6 +76,7 @@ export function iniciarPorta(secao: HTMLElement): void {
     if (ab > 0.16 && !rangeu && destino > ESPIA) {
       rangeu = true;
       rangido?.tocar();
+      avisar({ tipo: 'porta_aberta' });
     } else if (ab < 0.05) rangeu = false;
 
     desenhar(p);

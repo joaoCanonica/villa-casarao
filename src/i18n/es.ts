@@ -20,6 +20,7 @@ export const es: Traducao = {
       atendimento: 'Atención',
       paginas: 'Páginas',
       idiomas: 'Idiomas',
+      privacidade: 'Privacidad (en portugués)',
       feito: 'Sitio hecho por WAXLO.',
     },
     credito: { foto: 'Foto de', filme: 'Imagen de la película de' },

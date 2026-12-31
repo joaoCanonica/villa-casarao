@@ -1,0 +1,50 @@
+---
+/** Só entra na página com a medição ligada em villa.ts e em produção. Sem cookie, sem identificador. */
+type Props = { url: string; chave: string };
+const { url, chave } = Astro.props;
+---
+
+<template id="medicao" data-url={url} data-chave={chave}></template>
+<script>
+  import { limpar, paginaDe, type Evento } from '../lib/funil';
+  import { navegadorRecusa, recusou } from '../lib/recusa';
+
+  const { url, chave } = document.querySelector<HTMLElement>('#medicao')!.dataset;
+  const pagina = paginaDe(location.pathname);
+  const contados = new Set<string>();
+
+  const contar = (evento: Evento) => {
+    if (!pagina || navegadorRecusa() || recusou()) return;
+    const corpo = JSON.stringify({ evento: limpar({ ...evento, pagina }) });
+    // Cada coisa conta uma vez por visita à página: clicar três vezes não vira três.
+    const uma = evento.tipo === 'whatsapp' ? `whatsapp ${evento.origem}` : corpo;
+    if (contados.has(uma)) return;
+    contados.add(uma);
+    // keepalive: o clique no WhatsApp pode tirar a pessoa da página. Sem referrer: o endereço leva os nomes do casal.
+    void fetch(`${url}/rest/v1/rpc/registrar_evento`, {
+      method: 'POST',
+      keepalive: true,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json', apikey: chave! },
+      body: corpo,
+    }).catch(() => {});
+  };
+
+  document.addEventListener('villa:evento', (e) => contar((e as CustomEvent<Evento>).detail));
+  document.addEventListener('click', (e) => {
+    const link = e.target instanceof Element && e.target.closest('a[href^="https://wa.me/"]');
+    // O montador avisa por conta própria, porque leva as escolhas junto.
+    if (!link || link.closest('.monte')) return;
+    const origem = link.closest('#visita')
+      ? 'visita'
+      : link.closest('#duvidas')
+        ? 'duvidas'
+        : link.closest('.topo')
+          ? 'topo'
+          : link.closest('footer')
+            ? 'rodape'
+            : 'outra';
+    contar({ tipo: 'whatsapp', origem });
+  });
+</script>

@@ -28,7 +28,7 @@ Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/s
 ## Montador (`src/components/Monte`)
 
 - **Estado na URL:** `estado.ts` lê e escreve `a`, `b` (nomes), `d` (data), `h`, `f`, `c`, `x` (detalhes) e `g` (convidados). O formulário usa os mesmos nomes.
-- **Analytics:** nunca enviar o endereço cru, porque ele leva os nomes do casal. Usar `semNomes()`.
+- **Medição:** nunca enviar o endereço da página, porque ele leva os nomes do casal. Só passa o que está em `src/lib/funil.ts`.
 - **Cena 3D:** `cena/` só é baixada perto da seção. As cores dos materiais ficam em `cena/paleta.ts`; as da interface, em `tokens.css`.
 - **Convidados:** o teto vem de `villa.capacidade`. Enquanto ela não for confirmada, vale 150 com aviso na página.
 - **Conferência:** no `pnpm dev`, `cenaDoMonte.medidas()` no console mostra desenhos por quadro e resolução, e `cenaDoMonte.ganso(7)` chama o ganso.
@@ -67,3 +67,20 @@ Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/s
 ## Fontes
 
 A Ysabeau Office foi cortada para os pesos de 500 a 650, os únicos usados. Peso fora disso exige refazer o arquivo a partir do pacote `@fontsource-variable/ysabeau-office`.
+
+## Medir o funil
+
+O site conta porta aberta, montador iniciado, opção mudada, imagem baixada e clique no WhatsApp (de onde e com quais escolhas). Sem cookie, sem identificador, sem nome e sem data completa. A lista fechada fica em `src/lib/funil.ts`, e o banco recusa qualquer valor fora dela.
+
+Para ligar:
+
+1. Criar um projeto no Supabase, de preferência em São Paulo, e rodar `supabase/migrations/20261231000000_funil.sql` no editor SQL.
+2. No mesmo editor, rodar `select funil.novo_codigo();`. O código aparece uma vez só.
+3. Preencher `medicao` em `villa.ts` com a url e a chave **publicável**. Nunca a `service_role`.
+4. Publicar e abrir `/painel/#CODIGO`. Guardar nos favoritos. Quem tem o endereço vê os números.
+
+- **Trocar o código:** `delete from funil.acesso;` e gerar outro.
+- **Ver sem banco:** `pnpm dev` e `/painel?exemplo`, com dados inventados.
+- **Prévia e dev não contam**, mesmo com a medição ligada. Quem usa sinal de não rastrear ou recusa em `/privacidade` também não.
+- **Limites:** 5.000 eventos por dia e 13 meses guardados. O endereço de envio é público, então alguém pode inflar os números: servem para comparar, não para cobrar.
+- **Plano gratuito do Supabase:** pausa o projeto sem uso. O site continua funcionando, só não conta.

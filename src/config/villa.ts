@@ -88,5 +88,15 @@ export const villa = {
   }),
   musicaAte: campo<string>({ v: null, s: 'aviso', fonte: 'Até que horas pode ter música' }),
   cachorro: campo<boolean>({ v: null, s: 'aviso', fonte: 'Pode levar cachorro?' }),
+  medicao: campo<{ url: string; chave: string }>({
+    v: null,
+    s: 'aviso',
+    fonte: 'Projeto no Supabase com supabase/migrations aplicado: url (https://...supabase.co) e chave publicável. Sem isso o site não conta nada',
+  }),
+  responsavelPelosDados: campo<{ nome: string; cnpj: string }>({
+    v: null,
+    s: 'aviso',
+    fonte: 'Razão social e CNPJ da Villa, para a página de privacidade',
+  }),
   dominio: campo<string>({ v: null, s: 'aviso', fonte: 'Endereço do site. Sem ele não há canonical nem sitemap' }),
 };

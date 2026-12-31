@@ -71,11 +71,3 @@ export function dataPorExtenso(dia: string): string {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   });
 }
-
-/** Endereço para analytics: sem os nomes do casal. */
-export function semNomes(endereco: string): string {
-  const u = new URL(endereco);
-  u.searchParams.delete('a');
-  u.searchParams.delete('b');
-  return u.href;
-}

@@ -1,0 +1,248 @@
+---
+/** Painel da Villa. O código vai depois do # do endereço, parte que o navegador não envia a servidor nenhum. */
+import Botao from '../components/Botao.astro';
+import Campo from '../components/Campo.astro';
+import GrupoOpcoes from '../components/GrupoOpcoes.astro';
+import { villa } from '../config/villa';
+import Base from '../layouts/Base.astro';
+import { publico } from '../lib/campo';
+import { QUADROS } from './dados';
+
+const medicao = publico(villa.medicao);
+---
+
+<Base titulo="Painel | Villa Casarão" descricao="Números do site, para a equipe da Villa." interna>
+  <div class="painel" data-url={medicao?.url} data-chave={medicao?.chave}>
+    <h1>Como o site está indo</h1>
+    <form class="entrar" hidden>
+      <Campo id="codigo" rotulo="Código do painel" autocomplete="off" required />
+      <Botao tipo="contorno" class="abrir">Abrir o painel</Botao>
+    </form>
+    <p class="aviso" aria-live="polite">Buscando os números.</p>
+    <div class="numeros" hidden>
+      <form class="periodo">
+        <GrupoOpcoes
+          nome="dias"
+          legenda="Período"
+          marcados={['90']}
+          opcoes={[
+            { valor: '30', rotulo: '30 dias' },
+            { valor: '90', rotulo: '90 dias' },
+            { valor: '365', rotulo: '1 ano' },
+          ]}
+        />
+      </form>
+      <p class="frase"></p>
+      <div class="quadros">
+        {
+          QUADROS.map((q) => (
+            <table data-campo={q.campo}>
+              <caption>
+                {q.titulo}
+              </caption>
+              <thead class="so-leitor">
+                <tr>
+                  <th scope="col">{q.titulo}</th>
+                  <th scope="col">Vezes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(q.nomes).map(([valor, nome]) => (
+                  <tr data-valor={valor}>
+                    <th scope="row">{nome}</th>
+                    <td>
+                      <i />
+                      <span>0</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))
+        }
+      </div>
+      <p class="nota">
+        Mês, horário, flores e convidados são de quem tocou em enviar a cerimônia montada. Contamos visitas, não pessoas: quem volta conta de novo. Tocar no WhatsApp não garante
+        que a mensagem foi enviada.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import type { Resumo } from './dados';
+
+  const painel = document.querySelector<HTMLElement>('.painel')!;
+  const el = <T extends HTMLElement>(s: string) => painel.querySelector<T>(s)!;
+  const [entrar, aviso, numeros, periodo] = [el<HTMLFormElement>('.entrar'), el('.aviso'), el('.numeros'), el<HTMLFormElement>('.periodo')];
+  const campo = el<HTMLInputElement>('#codigo');
+  const { url, chave } = painel.dataset;
+  const numero = new Intl.NumberFormat('pt-BR');
+  const dia = (d: string) => new Date(d).toLocaleDateString('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+  let pedido = 0;
+
+  const mostrar = (r: Resumo) => {
+    for (const tabela of painel.querySelectorAll<HTMLElement>('table')) {
+      const contagem = r[tabela.dataset.campo as 'mes'];
+      const linhas = [...tabela.querySelectorAll<HTMLElement>('tbody tr')];
+      const valores = linhas.map((l) => contagem[l.dataset.valor!] ?? 0);
+      const maior = Math.max(1, ...valores);
+      linhas.forEach((l, i) => {
+        l.style.setProperty('--parte', String(valores[i]! / maior));
+        l.querySelector('span')!.textContent = numero.format(valores[i]!);
+      });
+    }
+    const chamaram = r.etapas.whatsapp ?? 0;
+    const montaram = r.etapas.montador_iniciado ?? 0;
+    el('.frase').textContent = `De ${dia(r.desde)} a ${dia(r.ate)}, ${numero.format(montaram)} ${montaram === 1 ? 'visita montou' : 'visitas montaram'} a cerimônia e o WhatsApp foi chamado ${numero.format(chamaram)} ${chamaram === 1 ? 'vez' : 'vezes'}.`;
+    aviso.textContent = '';
+    numeros.hidden = false;
+    entrar.hidden = true;
+  };
+  const pedirCodigo = (texto: string) => {
+    numeros.hidden = true;
+    entrar.hidden = false;
+    aviso.textContent = texto;
+  };
+
+  const buscar = async () => {
+    const meu = ++pedido;
+    if (import.meta.env.DEV && location.search.includes('exemplo')) {
+      mostrar((await import('./dados')).EXEMPLO);
+      aviso.textContent = 'Dados de exemplo, inventados para ver o painel.';
+      return;
+    }
+    const codigo = location.hash.slice(1);
+    if (!url || !chave) return void (aviso.textContent = 'A contagem ainda não está ligada.');
+    if (!codigo) return pedirCodigo('');
+    aviso.textContent = 'Buscando os números.';
+    try {
+      const resposta = await fetch(`${url}/rest/v1/rpc/painel_do_funil`, {
+        method: 'POST',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json', apikey: chave },
+        body: JSON.stringify({ codigo, dias: Number(new FormData(periodo).get('dias')) }),
+      });
+      if (meu !== pedido) return;
+      if (resposta.status === 401 || resposta.status === 403) return pedirCodigo('Esse código não abriu. Confiram e tentem de novo.');
+      if (!resposta.ok) throw new Error(String(resposta.status));
+      const resumo = (await resposta.json()) as Resumo;
+      if (meu === pedido) mostrar(resumo);
+    } catch {
+      if (meu === pedido) aviso.textContent = 'Os números não chegaram. Recarreguem a página daqui a pouco.';
+    }
+  };
+  const abrir = (e: Event) => {
+    e.preventDefault();
+    const novo = campo.value.trim();
+    if (!novo) return campo.focus();
+    if (location.hash === `#${novo}`) void buscar();
+    else location.hash = novo;
+  };
+  entrar.addEventListener('submit', abrir);
+  el('.abrir').addEventListener('click', abrir);
+  periodo.addEventListener('change', () => void buscar());
+  addEventListener('hashchange', () => void buscar());
+  void buscar();
+</script>
+
+<style>
+  .painel {
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e4) var(--margem) var(--e5);
+  }
+  h1 {
+    font-size: var(--t-h2);
+  }
+  .entrar:not([hidden]) {
+    display: grid;
+    gap: var(--e3);
+    justify-items: start;
+    max-width: 30em;
+  }
+  .entrar :global(.campo) {
+    width: 100%;
+  }
+  .aviso:empty {
+    display: none;
+  }
+  .numeros:not([hidden]) {
+    display: grid;
+    gap: var(--e4);
+  }
+  .periodo {
+    max-width: 26em;
+  }
+  .frase {
+    max-width: 34em;
+    font-size: var(--t-abertura);
+    line-height: 1.4;
+  }
+  .quadros {
+    display: grid;
+    gap: var(--e4) clamp(30px, 6vw, 100px);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    align-self: start;
+  }
+  caption {
+    padding-bottom: var(--e1);
+    font: 400 var(--t-h3) / 1.25 var(--fonte-titulo);
+    text-align: left;
+  }
+  .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tbody th {
+    width: 11.5rem;
+    padding: 5px var(--e2) 5px 0;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: left;
+  }
+  /* Barra e número na mesma linha: o número anda na ponta dela. */
+  tbody td {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-left: 1px solid var(--linha);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  i {
+    flex: none;
+    width: calc((100% - 4.5rem) * var(--parte, 0));
+    height: 18px;
+    border-radius: 0 4px 4px 0;
+    background: var(--porta);
+  }
+  .nota {
+    max-width: 44em;
+    color: var(--texto2);
+  }
+  @media (max-width: 480px) {
+    tbody th {
+      width: 8.8rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .quadros {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (forced-colors: active) {
+    i {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+</style>

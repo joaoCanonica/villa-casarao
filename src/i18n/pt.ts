@@ -17,6 +17,7 @@ export const pt = {
     atendimento: 'Atendimento',
     paginas: 'Páginas',
     idiomas: 'Idiomas',
+    privacidade: 'Privacidade',
     feito: 'Site feito pela WAXLO.',
   },
   credito: { foto: 'Foto de', filme: 'Imagem do filme de' },
