@@ -1,0 +1,380 @@
+[
+  {
+    "arquivo": "public/video/aerea.mp4",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Vista aérea da propriedade entre a mata e a baía"
+  },
+  {
+    "arquivo": "public/video/gansos.mp4",
+    "origem": "videos/SaveClip.App_AQOPprVEnRWPeGTQzHQETlfZkfcAoNG38b1fTWdHMqf1IpagzQn1x3c3jUiUH-JCw9tOKnao0dHBxZr8HozvYVhiG3XSpcDOvwav40U.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Gansos andando no pátio da capela"
+  },
+  {
+    "arquivo": "public/video/lago.mp4",
+    "origem": "videos/SaveClip.App_AQMGXpvSMp2-q3avyjlXgQTQpAr_pHLd7MDmXsdDy_AAasLMvM_8JXHrEjXzAAYI5wPN-BJ8ujNhGSQOpAdQDzX4UR0tKIlljGHs9zM.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Lago com reflexo das árvores e o casarão ao fundo"
+  },
+  {
+    "arquivo": "public/video/ovelhas.mp4",
+    "origem": "videos/snapinsta-1798684045814.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Ovelha pastando no jardim"
+  },
+  {
+    "arquivo": "src/assets/festa/branco-cardapio.webp",
+    "origem": "videos/SaveClip.App_AQO4vbQLsvKiECg1mlnY8cU3VNYtaYjPfHgPIGQlVr2OjC2e2L_kjawgkQf3t4CwqtHyUeJ0lbrdZ6bl8bU0PpkaLnBWf1jvRJTnn6E.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Cardápio em pedra entre flores miúdas"
+  },
+  {
+    "arquivo": "src/assets/festa/branco-doces.webp",
+    "origem": "videos/SaveClip.App_AQO4vbQLsvKiECg1mlnY8cU3VNYtaYjPfHgPIGQlVr2OjC2e2L_kjawgkQf3t4CwqtHyUeJ0lbrdZ6bl8bU0PpkaLnBWf1jvRJTnn6E.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa de doces branca com a água brilhando atrás"
+  },
+  {
+    "arquivo": "src/assets/festa/branco-jardim.webp",
+    "origem": "videos/SaveClip.App_AQO4vbQLsvKiECg1mlnY8cU3VNYtaYjPfHgPIGQlVr2OjC2e2L_kjawgkQf3t4CwqtHyUeJ0lbrdZ6bl8bU0PpkaLnBWf1jvRJTnn6E.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Painel de tecido branco no jardim"
+  },
+  {
+    "arquivo": "src/assets/festa/branco-rosa.webp",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Flor gigante de tecido branco no teto da tenda"
+  },
+  {
+    "arquivo": "src/assets/festa/coral-doces.webp",
+    "origem": "assets/SaveClip.App_942328720_18082083101748299_2005330173726767285_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa de doces com bolo branco e flores rosa e laranja"
+  },
+  {
+    "arquivo": "src/assets/festa/coral-luz.webp",
+    "origem": "assets/SaveClip.App_945454895_18082083020748299_5354518247568337947_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa longa com flores coral e luminárias de palha"
+  },
+  {
+    "arquivo": "src/assets/festa/coral-mesa.webp",
+    "origem": "assets/SaveClip.App_944738191_18082082879748299_2589912237825501342_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa longa com flores coral sob a cobertura, com vista para a água"
+  },
+  {
+    "arquivo": "src/assets/festa/coral-prato.webp",
+    "origem": "assets/SaveClip.App_943680191_18082083005748299_1825290666212017952_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa posta com velas e flores do campo"
+  },
+  {
+    "arquivo": "src/assets/festa/coral-redonda.webp",
+    "origem": "assets/SaveClip.App_946297929_18082082888748299_7994215465790980122_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa redonda com arranjo coral sob tecidos brancos"
+  },
+  {
+    "arquivo": "src/assets/festa/jardim-cadeiras.webp",
+    "origem": "videos/SaveClip.App_AQNUGkMSk0Lo0cGT5A5GjNE4cwPj-knhj8fDDyipzaOjETiM2Z0WWjODCtrITLynJMxPZHDkHCQRbpHyTmFot8jqj_s8M7s78b_QrOY.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Cadeiras de madeira com folhagem diante da mesa posta"
+  },
+  {
+    "arquivo": "src/assets/festa/jardim-doces.webp",
+    "origem": "videos/SaveClip.App_AQNUGkMSk0Lo0cGT5A5GjNE4cwPj-knhj8fDDyipzaOjETiM2Z0WWjODCtrITLynJMxPZHDkHCQRbpHyTmFot8jqj_s8M7s78b_QrOY.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa de doces diante das janelas azuis do casarão"
+  },
+  {
+    "arquivo": "src/assets/festa/jardim-longa.webp",
+    "origem": "videos/SaveClip.App_AQNUGkMSk0Lo0cGT5A5GjNE4cwPj-knhj8fDDyipzaOjETiM2Z0WWjODCtrITLynJMxPZHDkHCQRbpHyTmFot8jqj_s8M7s78b_QrOY.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa longa com vasos de barro"
+  },
+  {
+    "arquivo": "src/assets/festa/jardim-mesa.webp",
+    "origem": "videos/SaveClip.App_AQNUGkMSk0Lo0cGT5A5GjNE4cwPj-knhj8fDDyipzaOjETiM2Z0WWjODCtrITLynJMxPZHDkHCQRbpHyTmFot8jqj_s8M7s78b_QrOY.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Mesa com arranjos claros e lanternas suspensas"
+  },
+  {
+    "arquivo": "src/assets/festa/jardim-prato.webp",
+    "origem": "videos/SaveClip.App_AQNUGkMSk0Lo0cGT5A5GjNE4cwPj-knhj8fDDyipzaOjETiM2Z0WWjODCtrITLynJMxPZHDkHCQRbpHyTmFot8jqj_s8M7s78b_QrOY.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Lugares postos vistos de cima"
+  },
+  {
+    "arquivo": "src/assets/festa/lirio.webp",
+    "origem": "assets/SaveClip.App_943551090_18082082954748299_1701766031431179912_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Lírios rosa e rosas laranja"
+  },
+  {
+    "arquivo": "src/assets/lugar/aerea.webp",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Vista aérea da propriedade entre a mata e a baía"
+  },
+  {
+    "arquivo": "src/assets/lugar/baia.webp",
+    "origem": "assets/unnamed (7).jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Vista da baía a partir do jardim da Villa"
+  },
+  {
+    "arquivo": "src/assets/lugar/buganvilia.webp",
+    "origem": "videos/snapinsta-1798684045814.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Buganvília florida na frente da capela, com a cruz ao fundo"
+  },
+  {
+    "arquivo": "src/assets/lugar/caminho.webp",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Pessoa de vestido branco, de costas, no caminho de pedra entre os jardins"
+  },
+  {
+    "arquivo": "src/assets/lugar/casarao.webp",
+    "origem": "videos/SaveClip.App_AQM6UkfudesEOMXN8LRU8Ui7vW9he2rtpmb9uGVBZdmkkud7uT3Y8cDJ5FiUw4M1Dl82JEPWeoP27SHC8iL3ErRUSWGA90UFkJWSzrk.mp4",
+    "autor": "Matheus Mombach",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Casarão branco de porta azul entre as árvores"
+  },
+  {
+    "arquivo": "src/assets/lugar/cerimonia.webp",
+    "origem": "assets/unnamed (6).jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Cerimônia em frente à capela, sob a cobertura transparente, com convidados de costas"
+  },
+  {
+    "arquivo": "src/assets/lugar/ceu.webp",
+    "origem": "videos/SaveClip.App_AQM6UkfudesEOMXN8LRU8Ui7vW9he2rtpmb9uGVBZdmkkud7uT3Y8cDJ5FiUw4M1Dl82JEPWeoP27SHC8iL3ErRUSWGA90UFkJWSzrk.mp4",
+    "autor": "Matheus Mombach",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Nuvens no céu do fim de tarde"
+  },
+  {
+    "arquivo": "src/assets/lugar/coreto.webp",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Escadaria de pedra que sobe até o coreto branco"
+  },
+  {
+    "arquivo": "src/assets/lugar/fachada.webp",
+    "origem": "assets/unnamed.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Fachada do casarão com cinco janelas em arco acima do gramado"
+  },
+  {
+    "arquivo": "src/assets/lugar/lago.webp",
+    "origem": "assets/SaveClip.App_747409164_18383716513167165_6721779463264738359_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Lago com o casarão ao fundo, entre as árvores"
+  },
+  {
+    "arquivo": "src/assets/lugar/ovelhas.webp",
+    "origem": "videos/snapinsta-1798684045814.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Duas ovelhas pastando no gramado em frente à buganvília"
+  },
+  {
+    "arquivo": "src/assets/lugar/ponte.webp",
+    "origem": "videos/SaveClip.App_AQM6UkfudesEOMXN8LRU8Ui7vW9he2rtpmb9uGVBZdmkkud7uT3Y8cDJ5FiUw4M1Dl82JEPWeoP27SHC8iL3ErRUSWGA90UFkJWSzrk.mp4",
+    "autor": "Matheus Mombach",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Ponte de tijolos com balaústres brancos entre as árvores"
+  },
+  {
+    "arquivo": "src/assets/lugar/por-do-sol.webp",
+    "origem": "assets/unnamed (1).jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Sol se pondo na baía entre as palmeiras"
+  },
+  {
+    "arquivo": "src/assets/lugar/silhueta-capela.webp",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Casal em silhueta sob a trepadeira da capela, com a baía ao fundo"
+  },
+  {
+    "arquivo": "src/assets/lugar/silhueta.webp",
+    "origem": "videos/SaveClip.App_AQMBVm0ifohQ4TgxnUrhdwPaFOkRISqMkaUXNG4QJcsQ2Zhg-ynx7cIXDK6htGTM3l1yestyIzt3loxxAfdWuJyoYPr3lr8ZguHB6nw.mp4",
+    "autor": "Dream Films",
+    "autorizacao": null,
+    "pessoaIdentificavel": true,
+    "autorizacaoImagem": null,
+    "alt": "Casal de mãos dadas, em contraluz, com a baía ao fundo"
+  },
+  {
+    "arquivo": "src/assets/lugar/varanda.webp",
+    "origem": "videos/SaveClip.App_AQMGXpvSMp2-q3avyjlXgQTQpAr_pHLd7MDmXsdDy_AAasLMvM_8JXHrEjXzAAYI5wPN-BJ8ujNhGSQOpAdQDzX4UR0tKIlljGHs9zM.mp4",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Passagem de pedra ao lado da parede laranja e das janelas do casarão"
+  },
+  {
+    "arquivo": "src/assets/porta/capela-fechada.webp",
+    "origem": "assets/SaveClip.App_619671754_18103355794801703_6062991330499758316_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": ""
+  },
+  {
+    "arquivo": "src/assets/porta/capela.webp",
+    "origem": "assets/SaveClip.App_619671754_18103355794801703_6062991330499758316_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Porta verde da capela de pedra aberta para os bancos, o jardim e a baía"
+  },
+  {
+    "arquivo": "src/assets/porta/porta-d.webp",
+    "origem": "assets/SaveClip.App_619671754_18103355794801703_6062991330499758316_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": ""
+  },
+  {
+    "arquivo": "src/assets/porta/porta-e.webp",
+    "origem": "assets/SaveClip.App_619671754_18103355794801703_6062991330499758316_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": ""
+  },
+  {
+    "arquivo": "src/assets/texturas/t-grama.webp",
+    "origem": "Textura gerada em código",
+    "autor": "WAXLO",
+    "autorizacao": "Arte própria, sem direito de terceiro (docs/VILLA_MAPA_MIDIA.md)",
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": ""
+  },
+  {
+    "arquivo": "src/assets/texturas/t-lajota.webp",
+    "origem": "Textura gerada em código",
+    "autor": "WAXLO",
+    "autorizacao": "Arte própria, sem direito de terceiro (docs/VILLA_MAPA_MIDIA.md)",
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": ""
+  },
+  {
+    "arquivo": "src/assets/texturas/t-pedra.webp",
+    "origem": "Textura gerada em código",
+    "autor": "WAXLO",
+    "autorizacao": "Arte própria, sem direito de terceiro (docs/VILLA_MAPA_MIDIA.md)",
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": ""
+  }
+]

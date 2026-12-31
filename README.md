@@ -1,0 +1,22 @@
+# Villa Casarão
+
+Site estático em Astro. As regras do projeto estão em `CLAUDE.md`, e a sequência de trabalho em `docs/VILLA_PACOTE_PROMPTS_CODE.md`.
+
+    pnpm install
+    pnpm dev             # site com a faixa de pendências
+    pnpm pendencias      # o que falta, no terminal
+    pnpm test
+    pnpm check           # tipos
+    pnpm build           # produção: falha enquanto houver bloqueante
+    pnpm build:previa    # para mostrar antes da hora: noindex e faixa de pendências
+
+## Onde mexer
+
+- `src/config/villa.ts`: todo dado da Villa, com status e fonte. Só `confirmado` aparece no site.
+- `media.manifest.json`: autor e autorização de cada foto e vídeo. `pnpm midia` inclui arquivos novos sem apagar o que já foi preenchido. Em `autorizacao`, escreva onde ela está ("e-mail de 05/01/2027"), sem subir o documento.
+- `src/content/`: avaliações, dúvidas, festas e fornecedores.
+- `src/lib/contato.ts`: único lugar que monta link de WhatsApp.
+
+## Pastas fora do site
+
+`docs/` e `prototipo/` são referência. `assets/` e `videos/` são os originais, e o site usa só `src/assets/` e `public/`.

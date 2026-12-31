@@ -1,0 +1,34 @@
+[
+  {
+    "id": "coral",
+    "nome": "Coral e buganvília",
+    "fotos": [
+      "festa/coral-redonda.webp",
+      "festa/coral-doces.webp",
+      "festa/coral-prato.webp",
+      "festa/lirio.webp"
+    ],
+    "creditos": []
+  },
+  {
+    "id": "jardim",
+    "nome": "Jardim claro",
+    "fotos": [
+      "festa/jardim-mesa.webp",
+      "festa/jardim-doces.webp",
+      "festa/jardim-prato.webp",
+      "festa/jardim-longa.webp"
+    ],
+    "creditos": []
+  },
+  {
+    "id": "branco",
+    "nome": "Branco",
+    "fotos": [
+      "festa/branco-doces.webp",
+      "festa/branco-cardapio.webp",
+      "festa/branco-jardim.webp"
+    ],
+    "creditos": []
+  }
+]

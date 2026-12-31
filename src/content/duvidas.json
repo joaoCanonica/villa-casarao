@@ -1,0 +1,92 @@
+[
+  {
+    "id": "chuva",
+    "ordem": 1,
+    "pergunta": "E se chover?",
+    "resposta": {
+      "v": "A área da cerimônia tem cobertura transparente. Se o tempo fechar de vez, o salão ao lado do casarão é o plano B.",
+      "s": "aviso",
+      "fonte": "Texto do protótipo. Confirmar com a Villa: cobertura fixa ou contratada, se a tenda fecha, onde fica o salão"
+    }
+  },
+  {
+    "id": "calor",
+    "ordem": 2,
+    "pergunta": "Faz muito calor?",
+    "resposta": {
+      "v": "É um lugar aberto, então no verão faz. Escolher o fim da tarde ajuda bastante. Na visita, combinem horário, sombra e ventilação.",
+      "s": "confirmado",
+      "fonte": "Briefing: o espaço é aberto. Avaliações no Google citam calor"
+    }
+  },
+  {
+    "id": "vento",
+    "ordem": 3,
+    "pergunta": "E o vento?",
+    "resposta": {
+      "v": null,
+      "s": "aviso",
+      "fonte": "Perguntar à Villa sobre fechamento lateral e aquecedor"
+    }
+  },
+  {
+    "id": "dormir",
+    "ordem": 4,
+    "pergunta": "Dá para dormir aí?",
+    "resposta": {
+      "v": null,
+      "s": "aviso",
+      "fonte": "Depende do campo hospedagem"
+    }
+  },
+  {
+    "id": "estacionamento",
+    "ordem": 5,
+    "pergunta": "Meus convidados conseguem estacionar?",
+    "resposta": {
+      "v": "Sim. O estacionamento é próprio e gratuito, com vaga e entrada acessíveis para cadeira de rodas.",
+      "s": "aviso",
+      "fonte": "Texto do protótipo sem fonte na investigação, que só registra elogio ao estacionamento amplo. Confirmar gratuidade e acessibilidade"
+    }
+  },
+  {
+    "id": "musica",
+    "ordem": 6,
+    "pergunta": "Até que horas pode ter música?",
+    "resposta": {
+      "v": null,
+      "s": "aviso",
+      "fonte": "Depende do campo musicaAte"
+    }
+  },
+  {
+    "id": "fornecedores",
+    "ordem": 7,
+    "pergunta": "Podemos levar nossos fornecedores?",
+    "resposta": {
+      "v": null,
+      "s": "aviso",
+      "fonte": "Perguntar à Villa"
+    }
+  },
+  {
+    "id": "cachorro",
+    "ordem": 8,
+    "pergunta": "O cachorro pode ir?",
+    "resposta": {
+      "v": null,
+      "s": "aviso",
+      "fonte": "Depende do campo cachorro"
+    }
+  },
+  {
+    "id": "visita",
+    "ordem": 9,
+    "pergunta": "Como marco a visita?",
+    "resposta": {
+      "v": "Pelo WhatsApp. O atendimento é só com hora marcada.",
+      "s": "confirmado",
+      "fonte": "Pacote de prompts, prompt 5"
+    }
+  }
+]

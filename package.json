@@ -1,0 +1,28 @@
+{
+  "name": "villa-casarao",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:previa": "PUBLIC_ETAPA=previa astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "midia": "node scripts/manifesto.ts",
+    "pendencias": "node scripts/pendencias.ts"
+  },
+  "dependencies": {
+    "astro": "^7.5.5",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3"
+  }
+}

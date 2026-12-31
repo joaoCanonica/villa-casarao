@@ -1,0 +1,67 @@
+---
+import { lerPendencias } from '../lib/pendencias';
+
+const pendencias = lerPendencias();
+const grupos = [
+  { titulo: 'Bloqueiam a publicação', itens: pendencias.filter((p) => p.nivel === 'bloqueante') },
+  { titulo: 'Ficam fora da página', itens: pendencias.filter((p) => p.nivel === 'aviso') },
+];
+---
+
+<details class="pendencias">
+  <summary>Pendências: {grupos[0]!.itens.length} bloqueantes, {grupos[1]!.itens.length} avisos</summary>
+  <div class="lista" tabindex="0" role="region" aria-label="Lista de pendências">
+    {
+      grupos.map((g) => (
+        <>
+          <h2>{g.titulo}</h2>
+          <ul>
+            {g.itens.map((p) => (
+              <li>
+                <strong>{p.item}</strong>
+                <span>{p.detalhe}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+  </div>
+</details>
+
+<style>
+  .pendencias {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 9;
+    background: var(--mata);
+    color: var(--cal);
+    font-size: 1rem;
+  }
+  summary {
+    padding: 12px var(--margem);
+    cursor: pointer;
+  }
+  .lista {
+    max-height: 60vh;
+    overflow: auto;
+    padding: 0 var(--margem) 24px;
+  }
+  h2 {
+    margin: 16px 0 8px;
+    font-size: 1.125rem;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 10px 0;
+    border-top: 1px solid var(--porta);
+    overflow-wrap: anywhere;
+  }
+  li span {
+    display: block;
+    color: var(--cal2);
+  }
+</style>
