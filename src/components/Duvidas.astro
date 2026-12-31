@@ -1,20 +1,19 @@
 ---
-import { getCollection } from 'astro:content';
-import { publico } from '../lib/campo';
 import { linkWhatsApp } from '../lib/contato';
+import { duvidasNoAr } from '../lib/duvidas';
 import Faixa from './Faixa.astro';
 import Pergunta from './Pergunta.astro';
 
 type Props = { id?: string };
 const { id } = Astro.props;
-const duvidas = (await getCollection('duvidas')).filter((d) => publico(d.data.resposta)).sort((a, b) => a.data.ordem - b.data.ordem);
+const duvidas = await duvidasNoAr();
 ---
 
 <Faixa id={id} titulo="O que todo casal pergunta" arranjo="lado">
   <p slot="abertura">
     A de vocês não está aqui? <a href={linkWhatsApp({ tipo: 'duvida' })}>Perguntem no WhatsApp</a>.
   </p>
-  {duvidas.map((d, i) => <Pergunta duvida={d} aberta={i === 0} />)}
+  {duvidas.map((d, i) => <Pergunta duvida={d.duvida} aberta={i === 0} />)}
 </Faixa>
 
 <style>

@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import Aerea from '../components/Aerea.astro';
 import Anfitrioes from '../components/Anfitrioes.astro';
 import Avaliacoes from '../components/Avaliacoes.astro';
@@ -10,15 +11,23 @@ import Porta from '../components/Porta/Porta.astro';
 import Topo from '../components/Topo.astro';
 import Visita from '../components/Visita/Visita.astro';
 import Base from '../layouts/Base.astro';
+import { local, perguntas } from '../lib/dados-estruturados';
+import { duvidasNoAr } from '../lib/duvidas';
 import { festasNoAr } from '../lib/festas-no-ar';
+import { foto } from '../lib/midia';
 import { navegacao } from '../lib/navegacao';
 
 const festas = await festasNoAr();
+const descricao = 'Casamento ao ar livre no Ribeirão da Ilha, com capela de pedra e vista para o mar. Montem a cerimônia no site e marquem a visita pelo WhatsApp.';
+const imagens = await Promise.all(
+  ['porta/capela.webp', 'lugar/casarao.webp', 'lugar/coreto.webp'].map(async (f) => (await getImage({ src: foto(f).src, format: 'jpeg', width: 1200 })).src),
+);
 ---
 
 <Base
-  titulo="Villa Casarão, casamentos no Ribeirão da Ilha, Florianópolis"
-  descricao="Casamentos de frente para a baía, no Ribeirão da Ilha, em Florianópolis. Conversem com a Villa pelo WhatsApp e marquem a visita."
+  titulo="Casamento em Florianópolis, de frente para a baía | Villa Casarão"
+  descricao={descricao}
+  dados={[local(Astro.site, imagens), perguntas(await duvidasNoAr())]}
 >
   <Topo slot="topo" links={await navegacao()} sobreFoto />
   <Porta destino="#monte" />

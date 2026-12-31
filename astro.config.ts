@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import { villa } from './src/config/villa.ts';
 import { publico } from './src/lib/campo.ts';
@@ -38,7 +39,8 @@ const dominio = publico(villa.dominio);
 export default defineConfig({
   output: 'static',
   ...(dominio ? { site: dominio } : {}),
-  integrations: [travaDeProducao, paginaDoSistema],
+  // Sitemap precisa de domínio, e a prévia não deve ser encontrada.
+  integrations: [travaDeProducao, paginaDoSistema, ...(dominio && process.env.PUBLIC_ETAPA !== 'previa' ? [sitemap()] : [])],
   fonts: [
     {
       provider: fontProviders.local(),
@@ -53,7 +55,7 @@ export default defineConfig({
       cssVariable: '--fonte-texto',
       fallbacks: ['sans-serif'],
       options: {
-        variants: [{ src: ['./src/assets/fontes/ysabeau-office-latin-wght-normal.woff2'], weight: '100 1000', style: 'normal' }],
+        variants: [{ src: ['./src/assets/fontes/ysabeau-office-latin-wght-normal.woff2'], weight: '500 650', style: 'normal' }],
       },
     },
   ],

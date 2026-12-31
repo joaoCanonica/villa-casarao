@@ -17,11 +17,12 @@ export async function getStaticPaths() {
 }
 
 const { festa, festas } = Astro.props;
-const titulo = festa ? `${festa.data.nome}, casamento na Villa Casarão` : 'Festas de casamento na Villa Casarão, Florianópolis';
+const titulo = festa ? `${festa.data.nome}: decoração de casamento | Villa Casarão` : 'Decoração de casamento em Florianópolis | Villa Casarão';
 const descricao = festa ? festa.data.texto : 'Decorações reais, feitas na Villa Casarão, no Ribeirão da Ilha. Cada uma com o nome de quem fez.';
+const trilha = [{ nome: 'Festas', caminho: '/festas/' }, ...(festa ? [{ nome: festa.data.nome, caminho: `/festas/${festa.id}/` }] : [])];
 ---
 
-<Base titulo={titulo} descricao={descricao}>
+<Base titulo={titulo} descricao={descricao} trilha={trilha}>
   <Topo slot="topo" links={await navegacao()} />
   {festa ? <UmaFesta festa={festa} outras={festas.filter((f) => f.id !== festa.id)} /> : <TodasAsFestas festas={festas} />}
 </Base>

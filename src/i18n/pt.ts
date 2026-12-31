@@ -22,7 +22,7 @@ export const pt = {
   credito: { foto: 'Foto de', filme: 'Imagem do filme de' },
   mensagemVisita: 'Olá! Vim pelo site da Villa Casarão e quero marcar uma visita.',
   casa: {
-    titulo: 'A casa: capela, casarão, coreto e lago na Villa Casarão',
+    titulo: 'Capela para casamento em Florianópolis: a casa | Villa Casarão',
     descricao: 'A capela de pedra, o casarão, a varanda, o coreto, o lago e a ponte da Villa Casarão, no Ribeirão da Ilha, em Florianópolis.',
     h1: 'A casa, canto por canto.',
     abertura: 'Para quem está longe e quer saber onde vai pisar. O espaço é aberto, então o tempo também é convidado.',

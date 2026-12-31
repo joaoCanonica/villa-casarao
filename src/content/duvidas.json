@@ -84,6 +84,16 @@
     }
   },
   {
+    "id": "onde",
+    "ordem": 8.5,
+    "pergunta": "Onde fica a Villa?",
+    "resposta": {
+      "v": "Na Rod. Baldicero Filomeno, 11789, no Ribeirão da Ilha, em Florianópolis. O espaço é ao ar livre, com vista para o mar.",
+      "s": "confirmado",
+      "fonte": "Briefing: endereço e espaço aberto. A água aparece na foto da capela"
+    }
+  },
+  {
     "id": "visita",
     "ordem": 9,
     "pergunta": "Como marco a visita?",

@@ -1,10 +1,12 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import '../styles/base.css';
 import FaixaPendencias from '../components/FaixaPendencias.astro';
 import Rodape from '../components/Rodape.astro';
 import { caminho, idiomaDe, idiomas, idiomasNoAr, textos } from '../i18n/idiomas';
+import { emScript, migalhas } from '../lib/dados-estruturados';
 import { emProducao } from '../lib/etapa';
+import { foto } from '../lib/midia';
 import { cor } from '../lib/tokens';
 
 type Props = {
@@ -12,11 +14,18 @@ type Props = {
   descricao: string;
   /** Caminho em português, quando a página existe nos outros idiomas. */
   traduzida?: string;
+  /** Caminho até aqui, sem a página inicial. */
+  trilha?: { nome: string; caminho: string }[];
+  /** Nós de JSON-LD próprios da página. */
+  dados?: Record<string, unknown>[];
 };
-const { titulo, descricao, traduzida } = Astro.props;
+const { titulo, descricao, traduzida, trilha = [], dados = [] } = Astro.props;
 const idioma = idiomaDe(Astro.url);
 const versoes = traduzida && Astro.site ? idiomasNoAr(import.meta.env.DEV).map((i) => ({ lang: idiomas[i].lang, href: new URL(caminho(i, traduzida), Astro.site) })) : [];
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const porta = foto('og/porta.webp');
+const og = await getImage({ src: porta.src, format: 'jpeg', width: 1200, height: 630, quality: 84 });
+const nos = [...dados, trilha.length ? migalhas(Astro.site, [{ nome: 'Villa Casarão', caminho: '/' }, ...trilha]) : null].filter((n) => n !== null);
 ---
 
 <!doctype html>
@@ -25,7 +34,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Font cssVariable="--fonte-titulo" preload />
-    <Font cssVariable="--fonte-texto" />
+    <Font cssVariable="--fonte-texto" preload />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     <meta name="theme-color" content={cor('mata')} />
@@ -36,10 +45,22 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descricao} />
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
+    {
+      Astro.site && (
+        <>
+          <meta property="og:image" content={new URL(og.src, Astro.site)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={porta.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
     {versoes.length > 1 && versoes.map((v) => <link rel="alternate" hreflang={v.lang} href={v.href} />)}
     {versoes.length > 1 && <link rel="alternate" hreflang="x-default" href={versoes[0]!.href} />}
     {!emProducao && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {nos.length > 0 && <script is:inline type="application/ld+json" set:html={emScript(nos)} />}
   </head>
   <body>
     <a class="pular" href="#conteudo">{textos(idioma).pular}</a>

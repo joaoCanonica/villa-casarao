@@ -55,3 +55,15 @@ Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/s
 - **Publicar:** preencher `revisao` em `idiomas.ts` com o nome de quem revisou e a data. Sem isso, `/en` e `/es` só abrem no `pnpm dev`.
 - **O que já tem tradução:** topo, rodapé, `/a-casa` e `/fornecedores`, em rascunho. A página inicial e as festas só existem em português.
 - **Texto vindo da Villa:** confirmado em português e com `daVilla` em `null` na tradução, não aparece naquele idioma.
+
+## Busca e IAs
+
+- **Domínio:** preencher `dominio` em `villa.ts` (com https) liga canonical, sitemap, imagem de compartilhamento e migalhas. Sem ele, nada disso sai.
+- **JSON-LD:** `src/lib/dados-estruturados.ts`, só com dado confirmado. Nota do Google fica em texto: um teste barra marcação de avaliação.
+- **Dúvidas, FAQ e `/llms.txt`:** leem a mesma lista confirmada.
+- **Imagem de compartilhamento:** `src/assets/og/porta.webp`, 1200 x 630.
+- **Depois de publicar:** `docs/VILLA_CHECKLIST_LANCAMENTO.md`.
+
+## Fontes
+
+A Ysabeau Office foi cortada para os pesos de 500 a 650, os únicos usados. Peso fora disso exige refazer o arquivo a partir do pacote `@fontsource-variable/ysabeau-office`.

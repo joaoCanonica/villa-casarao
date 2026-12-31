@@ -342,6 +342,15 @@
     "alt": "Passagem de pedra ao lado da parede laranja e das janelas do casarão"
   },
   {
+    "arquivo": "src/assets/og/porta.webp",
+    "origem": "assets/SaveClip.App_619671754_18103355794801703_6062991330499758316_n.jpg",
+    "autor": null,
+    "autorizacao": null,
+    "pessoaIdentificavel": false,
+    "autorizacaoImagem": null,
+    "alt": "Porta verde da capela, fechada, com luz passando pela fresta. Texto: Abra a porta."
+  },
+  {
     "arquivo": "src/assets/porta/capela-fechada.webp",
     "origem": "assets/SaveClip.App_619671754_18103355794801703_6062991330499758316_n.jpg",
     "autor": null,

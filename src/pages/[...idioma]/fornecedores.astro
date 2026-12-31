@@ -16,7 +16,7 @@ const idioma = idiomaDe(Astro.url);
 const t = textos(idioma).fornecedores;
 ---
 
-<Base titulo={t.titulo} descricao={t.descricao} traduzida="/fornecedores/">
+<Base titulo={t.titulo} descricao={t.descricao} traduzida="/fornecedores/" trilha={[{ nome: textos(idioma).topo.fornecedores, caminho: Astro.url.pathname }]}>
   <Topo slot="topo" links={await navegacao(idioma)} />
   <Fornecedores fornecedores={await fornecedoresNoAr()} />
 </Base>
