@@ -3,16 +3,24 @@ import { Font } from 'astro:assets';
 import '../styles/base.css';
 import FaixaPendencias from '../components/FaixaPendencias.astro';
 import Rodape from '../components/Rodape.astro';
+import { caminho, idiomaDe, idiomas, idiomasNoAr, textos } from '../i18n/idiomas';
 import { emProducao } from '../lib/etapa';
 import { cor } from '../lib/tokens';
 
-type Props = { titulo: string; descricao: string };
-const { titulo, descricao } = Astro.props;
+type Props = {
+  titulo: string;
+  descricao: string;
+  /** Caminho em português, quando a página existe nos outros idiomas. */
+  traduzida?: string;
+};
+const { titulo, descricao, traduzida } = Astro.props;
+const idioma = idiomaDe(Astro.url);
+const versoes = traduzida && Astro.site ? idiomasNoAr(import.meta.env.DEV).map((i) => ({ lang: idiomas[i].lang, href: new URL(caminho(i, traduzida), Astro.site) })) : [];
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={idiomas[idioma].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,22 +30,24 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={descricao} />
     <meta name="theme-color" content={cor('mata')} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={idiomas[idioma].og} />
     <meta property="og:site_name" content="Villa Casarão" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
+    {versoes.length > 1 && versoes.map((v) => <link rel="alternate" hreflang={v.lang} href={v.href} />)}
+    {versoes.length > 1 && <link rel="alternate" hreflang="x-default" href={versoes[0]!.href} />}
     {!emProducao && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular" href="#conteudo">{textos(idioma).pular}</a>
     <slot name="topo" />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
-    <Rodape />
+    <Rodape traduzida={traduzida} />
     {!emProducao && <FaixaPendencias />}
   </body>
 </html>

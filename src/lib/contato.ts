@@ -1,4 +1,5 @@
 import { villa } from '../config/villa.ts';
+import { textos, type Idioma } from '../i18n/idiomas.ts';
 import { publico, type Campo } from './campo.ts';
 import { linkParaNumero, type Contexto } from './mensagem.ts';
 
@@ -7,6 +8,11 @@ export function linkWhatsApp(contexto: Contexto, linha: 'principal' | 'alternati
   const numero = publico(linha === 'principal' ? villa.whatsapp : villa.whatsappAlternativo);
   if (!numero) throw new Error(`WhatsApp (${linha}) sem número confirmado em src/config/villa.ts`);
   return linkParaNumero(numero, contexto);
+}
+
+/** Em português, a visita é escolhida na página inicial. Nos outros idiomas, direto no WhatsApp, na língua de quem escreve. */
+export function linkDeVisita(idioma: Idioma): string {
+  return idioma === 'pt' ? '/#visita' : linkWhatsApp({ tipo: 'visita', abertura: textos(idioma).mensagemVisita });
 }
 
 /** Número só com dígitos e DDI vira texto brasileiro e link de ligação. */

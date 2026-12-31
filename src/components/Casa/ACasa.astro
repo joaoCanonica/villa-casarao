@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import { villa } from '../../config/villa';
+import { ambientesEm, daVillaEm, idiomaDe, textos } from '../../i18n/idiomas';
+import { publico } from '../../lib/campo';
+import { linkDeVisita } from '../../lib/contato';
+import { foto } from '../../lib/midia';
+import Botao from '../Botao.astro';
+import Faixa from '../Faixa.astro';
+import Ambiente from './Ambiente.astro';
+
+const idioma = idiomaDe(Astro.url);
+const geral = textos(idioma);
+const t = geral.casa;
+const ambientes = ambientesEm(idioma);
+const daVilla = daVillaEm(idioma);
+const hospedagem = daVilla.hospedagem ? publico(villa.hospedagem) : null;
+const fotoDaHospedagem = publico(villa.fotoDaHospedagem);
+const quarto = fotoDaHospedagem ? foto(fotoDaHospedagem) : null;
+const capacidade = publico(villa.capacidade);
+const lado = (id: string) => (id === 'varanda' ? 'direita' : 'esquerda');
+---
+
+<header>
+  <h1>{t.h1}</h1>
+  <div>
+    <p>{t.abertura}</p>
+    <nav aria-label={t.cantos}>
+      <ul>
+        {ambientes.map((a) => <li><a href={`#${a.id}`}>{a.nome}</a></li>)}
+        {hospedagem && <li><a href="#hospedagem">{t.hospedagem}</a></li>}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+{ambientes.map((a, i) => <Ambiente ambiente={a} lado={lado(a.id)} primeiro={i === 0} />)}
+
+{
+  hospedagem && (
+    <Faixa id="hospedagem" titulo={t.hospedagem} arranjo="lado" tom="cal2">
+      {quarto && <Image src={quarto.src} alt={quarto.alt} widths={[420, 720]} sizes="(min-width: 900px) 54vw, 92vw" format="avif" class="quarto" />}
+      <ul class="fatos">
+        <li>{daVilla.hospedagem}</li>
+        <li>{hospedagem.quartos} {t.quartos}. {t.dormem}: {hospedagem.pessoas}.</li>
+      </ul>
+    </Faixa>
+  )
+}
+{
+  daVilla.historia && (
+    <Faixa titulo={t.historia} arranjo="lado">
+      <p>{daVilla.historia}</p>
+    </Faixa>
+  )
+}
+{
+  capacidade && (
+    <Faixa titulo={t.capacidade} arranjo="lado">
+      <ul class="fatos">
+        <li>{t.cerimonia}: {capacidade.cerimonia}</li>
+        <li>{t.festa}: {capacidade.festa}</li>
+      </ul>
+    </Faixa>
+  )
+}
+{
+  daVilla.incluso && (
+    <Faixa titulo={t.incluso} arranjo="lado" tom="cal2">
+      <ul class="fatos">
+        {daVilla.incluso.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+    </Faixa>
+  )
+}
+
+<Faixa titulo={t.fim} tom="mata">
+  <p slot="abertura">{t.fimTexto}</p>
+  <Botao href={linkDeVisita(idioma)}>{geral.topo.marcarVisita}</Botao>
+</Faixa>
+
+<style>
+  header {
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e4) var(--margem);
+  }
+  h1 {
+    max-width: 8em;
+  }
+  header div {
+    display: grid;
+    gap: var(--e3);
+    align-content: end;
+    max-width: 34em;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e3);
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: block;
+    padding: 9px 0;
+    font-weight: 650;
+  }
+  .fatos {
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-abertura);
+    line-height: 1.4;
+  }
+  .fatos li {
+    padding: var(--e2) 0;
+    border-top: 1.5px solid var(--linha);
+  }
+  .quarto {
+    width: 100%;
+    margin-bottom: var(--e3);
+  }
+  @media (min-width: 900px) {
+    header {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--e4);
+    }
+  }
+</style>

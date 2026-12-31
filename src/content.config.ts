@@ -49,6 +49,8 @@ const fornecedores = defineCollection({
   schema: z.object({
     nome: z.string(),
     servico: z.string(),
+    /** O serviço nos outros idiomas. Sem isso, aparece em português. */
+    servicoEm: z.object({ en: z.string(), es: z.string() }).partial().optional(),
     link: z.url(),
     /** Onde está o ok do fornecedor para aparecer no site. */
     autorizacao: z.string(),

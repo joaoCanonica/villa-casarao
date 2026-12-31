@@ -1,0 +1,115 @@
+---
+/** Uma foto grande e dois fatos. Foto deitada vai de borda a borda; em pé ou quadrada, fica ao lado do texto. */
+import { Image } from 'astro:assets';
+import { idiomaDe, textos, type AmbientePublico } from '../../i18n/idiomas';
+import { emProducao } from '../../lib/etapa';
+import { foto } from '../../lib/midia';
+
+type Props = { ambiente: AmbientePublico; lado?: 'esquerda' | 'direita'; primeiro?: boolean };
+const { ambiente: a, lado = 'esquerda', primeiro = false } = Astro.props;
+const { src, alt, autor, deFilme } = foto(a.foto);
+const t = textos(idiomaDe(Astro.url));
+const deitada = src.width / src.height > 1.4;
+const credito = autor ? `${deFilme ? t.credito.filme : t.credito.foto} ${autor}` : emProducao ? '' : 'Crédito pendente';
+// No celular, pede menos do que a tela em 3x: a diferença não aparece e a foto chega antes.
+const widths = [420, 640, 860, 1080].filter((w) => w < src.width).concat(src.width);
+---
+
+<section id={a.id} class:list={[deitada ? 'deitada' : 'em-pe', lado]}>
+  <figure>
+    <Image
+      src={src}
+      alt={a.alt ?? alt}
+      widths={widths}
+      sizes={deitada ? '(max-width: 899px) 115vw, 100vw' : '(min-width: 900px) 54vw, 72vw'}
+      format="avif"
+      quality={45}
+      style={a.corte && `object-position:${a.corte}`}
+      loading={primeiro ? 'eager' : 'lazy'}
+      fetchpriority={primeiro ? 'high' : 'auto'}
+    />
+    {credito && <figcaption>{credito}</figcaption>}
+  </figure>
+  <div class="texto">
+    <h2>{a.nome}</h2>
+    <ul>
+      {a.fatos.map((f) => <li>{f}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--e3);
+    padding-bottom: var(--e5);
+  }
+  figure {
+    min-width: 0;
+  }
+  figure :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .deitada figure :global(img) {
+    aspect-ratio: 5 / 4;
+  }
+  figcaption {
+    padding: var(--e1) var(--margem) 0;
+    color: var(--texto2);
+    font-size: var(--t-apoio);
+  }
+  .texto {
+    display: grid;
+    gap: var(--e3);
+    padding-inline: var(--margem);
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-abertura);
+    line-height: 1.4;
+  }
+  li {
+    max-width: 30em;
+    padding: var(--e2) 0;
+    border-top: 1.5px solid var(--linha);
+  }
+  @media (min-width: 900px) {
+    .em-pe {
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(30px, 5vw, 84px);
+      align-items: end;
+    }
+    .em-pe .texto {
+      padding: 0 var(--margem) calc(var(--t-apoio) * 1.55 + var(--e1)) 0;
+    }
+    .em-pe figure :global(img) {
+      max-height: 92svh;
+    }
+    .em-pe.direita {
+      grid-template-columns: 1fr 1.2fr;
+    }
+    .direita figure {
+      order: 2;
+    }
+    .em-pe.direita .texto {
+      padding: 0 0 calc(var(--t-apoio) * 1.55 + var(--e1)) var(--margem);
+    }
+    .direita figcaption {
+      padding-left: 0;
+    }
+    .esquerda.em-pe figcaption {
+      padding-right: 0;
+    }
+    .deitada figure :global(img) {
+      aspect-ratio: 2 / 1;
+      max-height: 86svh;
+    }
+    .deitada .texto {
+      grid-template-columns: 0.8fr 1.2fr;
+      column-gap: clamp(30px, 6vw, 100px);
+    }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import ACasa from '../../components/Casa/ACasa.astro';
+import Topo from '../../components/Topo.astro';
+import { idiomaDe, idiomasNoAr, textos } from '../../i18n/idiomas';
+import Base from '../../layouts/Base.astro';
+import { navegacao } from '../../lib/navegacao';
+
+export const getStaticPaths = () =>
+  idiomasNoAr(import.meta.env.DEV).map((i) => ({ params: { idioma: i === 'pt' ? undefined : i } }));
+
+const idioma = idiomaDe(Astro.url);
+const t = textos(idioma).casa;
+---
+
+<Base titulo={t.titulo} descricao={t.descricao} traduzida="/a-casa/">
+  <Topo slot="topo" links={await navegacao(idioma)} />
+  <ACasa />
+</Base>

@@ -65,6 +65,11 @@ export const villa = {
     s: 'aviso',
     fonte: 'Texto do protótipo para a primeira janela, sem fonte. Confirmar se o casal se arruma na Villa e em quantos espaços',
   }),
+  fotoDaHospedagem: campo<string>({
+    v: null,
+    s: 'aviso',
+    fonte: 'Não há foto boa dos quartos nem dos chalés. Pedir em alta, vazios, com o nome de quem fotografou',
+  }),
   historia: campo<{ ano: string; texto: string }>({
     v: null,
     s: 'aviso',

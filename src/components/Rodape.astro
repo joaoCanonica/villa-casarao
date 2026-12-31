@@ -1,12 +1,23 @@
 ---
 import { villa } from '../config/villa';
 import { publico } from '../lib/campo';
+import { caminho, daVillaEm, idiomaDe, idiomas, idiomasNoAr, textos } from '../i18n/idiomas';
 import { linkWhatsApp, telefone } from '../lib/contato';
+import { paginas } from '../lib/navegacao';
+
+/** Caminho da página em português, quando ela existe nos outros idiomas. */
+type Props = { traduzida?: string | undefined };
+const { traduzida } = Astro.props;
+const idioma = idiomaDe(Astro.url);
+const textosDaPagina = textos(idioma);
+const t = textosDaPagina.rodape;
+const visita = { tipo: 'visita', abertura: textosDaPagina.mensagemVisita } as const;
+const outros = traduzida ? idiomasNoAr(import.meta.env.DEV).filter((i) => i !== idioma) : [];
 
 const e = publico(villa.endereco);
 const google = publico(villa.google);
 const instagram = publico(villa.instagram);
-const atendimento = publico(villa.atendimento);
+const { atendimento } = daVillaEm(idioma);
 const principal = telefone(villa.whatsapp);
 const alternativo = telefone(villa.whatsappAlternativo);
 const fixo = telefone(villa.telefoneFixo);
@@ -25,22 +36,44 @@ const fixo = telefone(villa.telefoneFixo);
           {e.cep}
           {google && (
             <a class="mapa" href={google.link}>
-              Ver no mapa
+              {t.mapa}
             </a>
           )}
         </address>
       )
     }
     <ul>
-      {principal && <li>WhatsApp <a href={linkWhatsApp({ tipo: 'visita' })}>{principal.texto}</a></li>}
-      {alternativo && <li>WhatsApp <a href={linkWhatsApp({ tipo: 'visita' }, 'alternativa')}>{alternativo.texto}</a></li>}
-      {fixo && <li>Telefone <a href={fixo.link}>{fixo.texto}</a></li>}
+      {principal && <li>WhatsApp <a href={linkWhatsApp(visita)}>{principal.texto}</a></li>}
+      {alternativo && <li>WhatsApp <a href={linkWhatsApp(visita, 'alternativa')}>{alternativo.texto}</a></li>}
+      {fixo && <li>{t.telefone} <a href={fixo.link}>{fixo.texto}</a></li>}
       {instagram && <li>Instagram <a href={instagram}>@villa_casarao</a></li>}
     </ul>
-    <p>
-      {atendimento && <>Atendimento {atendimento}.<br /></>}
-      Site feito pela WAXLO.
-    </p>
+    <div>
+      <nav aria-label={t.paginas}>
+        <ul>
+          {(await paginas(idioma)).map((p) => <li><a href={p.href}>{p.rotulo}</a></li>)}
+        </ul>
+      </nav>
+      {
+        traduzida && outros.length > 0 && (
+          <nav aria-label={t.idiomas}>
+            <ul class="idiomas">
+              {outros.map((i) => (
+                <li>
+                  <a href={caminho(i, traduzida)} lang={idiomas[i].lang} hreflang={idiomas[i].lang}>
+                    {idiomas[i].nome}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <p>
+        {atendimento && <>{t.atendimento} {atendimento}.<br /></>}
+        {t.feito}
+      </p>
+    </div>
   </div>
 </footer>
 
@@ -75,6 +108,10 @@ const fixo = telefone(villa.telefoneFixo);
     padding: 5px 0;
     color: var(--cal);
     font-weight: 600;
+  }
+  .idiomas {
+    display: flex;
+    gap: 0 var(--e3);
   }
   .mapa {
     display: table;

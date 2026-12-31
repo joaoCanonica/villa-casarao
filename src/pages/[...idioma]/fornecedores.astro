@@ -1,0 +1,22 @@
+---
+/** Sem ninguém autorizado em src/content/fornecedores.json, a página não é gerada. */
+import Fornecedores from '../../components/Fornecedores.astro';
+import Topo from '../../components/Topo.astro';
+import { idiomaDe, idiomasNoAr, textos } from '../../i18n/idiomas';
+import Base from '../../layouts/Base.astro';
+import { fornecedoresNoAr } from '../../lib/fornecedores';
+import { navegacao } from '../../lib/navegacao';
+
+export async function getStaticPaths() {
+  if (!(await fornecedoresNoAr()).length) return [];
+  return idiomasNoAr(import.meta.env.DEV).map((i) => ({ params: { idioma: i === 'pt' ? undefined : i } }));
+}
+
+const idioma = idiomaDe(Astro.url);
+const t = textos(idioma).fornecedores;
+---
+
+<Base titulo={t.titulo} descricao={t.descricao} traduzida="/fornecedores/">
+  <Topo slot="topo" links={await navegacao(idioma)} />
+  <Fornecedores fornecedores={await fornecedoresNoAr()} />
+</Base>

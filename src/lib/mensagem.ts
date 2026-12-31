@@ -14,7 +14,7 @@ export type Montagem = {
 };
 
 export type Contexto =
-  | { tipo: 'visita'; dia?: string; periodo?: string; pessoas?: string }
+  | { tipo: 'visita'; abertura?: string; dia?: string; periodo?: string; pessoas?: string }
   | { tipo: 'montador'; montagem: Montagem; link?: string }
   | { tipo: 'duvida'; pergunta?: string };
 
@@ -29,7 +29,7 @@ function mensagem(c: Contexto): string {
       c.periodo && `• Período: ${c.periodo}`,
       c.pessoas && `• Quantas pessoas vêm: ${c.pessoas}`,
     ].filter(Boolean);
-    return ['Olá! Vim pelo site da Villa Casarão e quero marcar uma visita.', ...linhas].join('\n');
+    return [c.abertura ?? 'Olá! Vim pelo site da Villa Casarão e quero marcar uma visita.', ...linhas].join('\n');
   }
   if (c.tipo === 'duvida') {
     return `Olá! Vim pelo site da Villa Casarão e tenho uma dúvida${c.pergunta ? `: ${c.pergunta}` : '.'}`;

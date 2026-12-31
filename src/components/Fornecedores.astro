@@ -1,0 +1,73 @@
+---
+/** Agrupado por serviço, em ordem alfabética: a ordem não é recomendação. */
+import type { CollectionEntry } from 'astro:content';
+import { idiomaDe, textos } from '../i18n/idiomas';
+
+type Props = { fornecedores: CollectionEntry<'fornecedores'>[] };
+const idioma = idiomaDe(Astro.url);
+const t = textos(idioma).fornecedores;
+const servicoDe = ({ data: d }: CollectionEntry<'fornecedores'>) => (idioma === 'pt' ? undefined : d.servicoEm?.[idioma]) ?? d.servico;
+const alfabetica = (a: string, b: string) => a.localeCompare(b, 'pt-BR');
+const servicos = [...Map.groupBy(Astro.props.fornecedores, servicoDe)]
+  .sort(([a], [b]) => alfabetica(a, b))
+  .map(([servico, lista]) => ({ servico, lista: lista.sort((a, b) => alfabetica(a.data.nome, b.data.nome)) }));
+---
+
+<header>
+  <h1>{t.h1}</h1>
+  <p>{t.abertura}</p>
+</header>
+<div class="servicos">
+  {
+    servicos.map(({ servico, lista }) => (
+      <section>
+        <h2>{servico}</h2>
+        <ul>
+          {lista.map((f) => (
+            <li>
+              <a href={f.data.link}>{f.data.nome}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  header {
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e4) var(--margem);
+  }
+  h1 {
+    max-width: 9em;
+  }
+  .servicos {
+    padding: 0 var(--margem) var(--e5);
+  }
+  section {
+    display: grid;
+    gap: var(--e1) var(--e4);
+    padding: var(--e3) 0;
+    border-top: 1.5px solid var(--linha);
+  }
+  h2 {
+    font: 650 var(--t-corpo) / 1.55 var(--fonte-texto);
+    letter-spacing: 0;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-block;
+    padding: 6px 0;
+    font: 400 var(--t-h3) / 1.25 var(--fonte-titulo);
+  }
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+</style>

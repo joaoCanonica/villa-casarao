@@ -43,3 +43,15 @@ Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/s
 
 - **Dúvida no ar:** `src/content/duvidas.json`, só com `resposta.s` em `confirmado`. As outras ficam na lista de pendências.
 - **Visita:** as três escolhas entram na mensagem por `src/lib/mensagem.ts`. Sem JavaScript, fica o link direto.
+
+## A casa e fornecedores
+
+- **Ambientes:** `src/config/ambientes.ts`, uma foto e dois fatos cada, com fonte. Os de hoje são só o que se vê na foto.
+- **Hospedagem, história, capacidade e o que está incluso:** entram em `/a-casa` sozinhos quando ficam `confirmado` em `villa.ts`.
+- **Fornecedores:** `src/content/fornecedores.json` (`id`, `nome`, `servico`, `link`, `autorizacao` e, se houver, `servicoEm`). Vazio, a página não é gerada.
+
+## Idiomas (`src/i18n`)
+
+- **Publicar:** preencher `revisao` em `idiomas.ts` com o nome de quem revisou e a data. Sem isso, `/en` e `/es` só abrem no `pnpm dev`.
+- **O que já tem tradução:** topo, rodapé, `/a-casa` e `/fornecedores`, em rascunho. A página inicial e as festas só existem em português.
+- **Texto vindo da Villa:** confirmado em português e com `daVilla` em `null` na tradução, não aparece naquele idioma.

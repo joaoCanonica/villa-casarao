@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { ambientes } from '../config/ambientes.ts';
 import { villa } from '../config/villa.ts';
 import type { Campo, Status } from './campo.ts';
 import { faltaNaFesta, type Festa } from './festas.ts';
@@ -81,8 +82,10 @@ type Duvida = { id: string; pergunta: string; resposta: Campo<string> };
 export function lerPendencias(): Pendencia[] {
   const duvidas = lerJson<Duvida[]>('src/content/duvidas.json');
   const festas = lerJson<Festa[]>('src/content/festas.json');
+  const fornecedores = lerJson<unknown[]>('src/content/fornecedores.json');
   const todas = [
     ...pendenciasDeCampos(villa),
+    ...Object.values(ambientes).flatMap((a) => pendenciasDeCampos(Object.fromEntries(a.fatos.map((f, i) => [`${a.nome}, fato ${i + 1}`, f])))),
     ...pendenciasDeMidia(lerJson<Midia[]>(MANIFESTO), listarMidia()),
     ...pendenciasDeCampos(Object.fromEntries(duvidas.map((d) => [`Dúvida: ${d.pergunta}`, d.resposta]))),
     ...festas.flatMap((f): Pendencia[] => {
@@ -90,6 +93,8 @@ export function lerPendencias(): Pendencia[] {
       return falta.length ? [{ nivel: 'aviso', item: `Festa: ${f.nome}`, detalhe: `Fora do ar até ter ${falta.join(', ')}` }] : [];
     }),
   ];
+  if (!fornecedores.length)
+    todas.push({ nivel: 'aviso', item: 'Fornecedores', detalhe: 'A página só existe com alguém indicado pela Villa, com link e autorização' });
   return todas.sort((a, b) => Number(b.nivel === 'bloqueante') - Number(a.nivel === 'bloqueante'));
 }
 

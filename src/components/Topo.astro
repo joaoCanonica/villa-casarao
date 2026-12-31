@@ -1,4 +1,6 @@
 ---
+import { caminho, idiomaDe, textos } from '../i18n/idiomas';
+import { linkDeVisita } from '../lib/contato';
 import Botao from './Botao.astro';
 
 type Props = {
@@ -7,11 +9,13 @@ type Props = {
   sobreFoto?: boolean;
 };
 const { links = [], sobreFoto = false } = Astro.props;
+const idioma = idiomaDe(Astro.url);
+const t = textos(idioma).topo;
 ---
 
 <header class:list={['topo', { 'sobre-foto': sobreFoto }]} data-solido={String(!sobreFoto)}>
-  <a class="nome" href="/">Villa Casarão</a>
-  <nav aria-label="Principal">
+  <a class="nome" href={idioma === 'pt' ? '/' : caminho(idioma, '/a-casa/')}>Villa Casarão</a>
+  <nav aria-label={t.principal}>
     {
       links.length > 0 && (
         <>
@@ -21,7 +25,7 @@ const { links = [], sobreFoto = false } = Astro.props;
             ))}
           </ul>
           <details class="menu">
-            <summary>Menu</summary>
+            <summary>{t.menu}</summary>
             <ul>
               {links.map((l) => (
                 <li><a href={l.href}>{l.rotulo}</a></li>
@@ -31,7 +35,7 @@ const { links = [], sobreFoto = false } = Astro.props;
         </>
       )
     }
-    <Botao tipo="contorno" href="/#visita">Marcar visita</Botao>
+    <Botao tipo="contorno" href={linkDeVisita(idioma)}>{t.marcarVisita}</Botao>
   </nav>
 </header>
 

@@ -5,7 +5,7 @@ import { emProducao } from './etapa';
 const imagens = import.meta.glob<ImageMetadata>('/src/assets/**/*.webp', { eager: true, import: 'default' });
 
 /** Foto pelo caminho dentro de src/assets, com alt e autor vindos do manifesto. */
-export function foto(caminho: string): { src: ImageMetadata; alt: string; credito: string | null } {
+export function foto(caminho: string): { src: ImageMetadata; alt: string; credito: string | null; autor: string | null; deFilme: boolean } {
   const arquivo = `src/assets/${caminho}`;
   const src = imagens[`/${arquivo}`];
   if (!src) throw new Error(`Foto fora do disco: ${arquivo}`);
@@ -23,6 +23,6 @@ function registro(arquivo: string) {
   if (!m) throw new Error(`Fora do media.manifest.json: ${arquivo}`);
   if (m.alt === null) throw new Error(`Sem alt no media.manifest.json: ${arquivo}`);
   if (emProducao && !(m.autor && m.autorizacao)) throw new Error(`Sem autor ou autorização: ${arquivo}`);
-  const deFilme = m.origem?.endsWith('.mp4');
-  return { alt: m.alt, credito: m.autor && `${deFilme ? 'Imagem do filme de' : 'Foto de'} ${m.autor}` };
+  const deFilme = m.origem?.endsWith('.mp4') ?? false;
+  return { alt: m.alt, autor: m.autor, deFilme, credito: m.autor && `${deFilme ? 'Imagem do filme de' : 'Foto de'} ${m.autor}` };
 }
