@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { linkWhatsApp, telefone, type Montagem } from './contato.ts';
+import { linkWhatsApp, telefone } from './contato.ts';
+import type { Montagem } from './mensagem.ts';
 
 const texto = (url: string) => new URL(url).searchParams.get('text');
 const base: Montagem = {

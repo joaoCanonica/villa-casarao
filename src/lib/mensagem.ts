@@ -1,0 +1,55 @@
+/** Textos do WhatsApp. Não importa a configuração, para poder ir ao navegador sem levar as pendências junto. */
+export type Montagem = {
+  a: string;
+  b: string;
+  /** Data por extenso. Vazia enquanto o casal não escolher. */
+  data: string;
+  hora: 'manha' | 'tarde' | 'ocaso';
+  flor: 'coral' | 'branco' | 'rosa' | 'azulejo';
+  caminho: 'arranjos' | 'petalas' | 'tudo';
+  arco: boolean;
+  tecido: boolean;
+  luzes: boolean;
+  gente: number;
+};
+
+export type Contexto =
+  | { tipo: 'visita'; dia?: string; periodo?: string; pessoas?: string }
+  | { tipo: 'montador'; montagem: Montagem; link?: string }
+  | { tipo: 'duvida'; pergunta?: string };
+
+const HORA = { manha: '11h', tarde: '15h', ocaso: 'pôr do sol' } as const;
+const FLOR = { coral: 'coral', branco: 'brancas', rosa: 'rosa', azulejo: 'azul e branco' } as const;
+const CAMINHO = { arranjos: 'arranjos', petalas: 'pétalas', tudo: 'arranjos e pétalas' } as const;
+
+function mensagem(c: Contexto): string {
+  if (c.tipo === 'visita') {
+    const linhas = [
+      c.dia && `• Dia: ${c.dia}`,
+      c.periodo && `• Período: ${c.periodo}`,
+      c.pessoas && `• Quantas pessoas vêm: ${c.pessoas}`,
+    ].filter(Boolean);
+    return ['Olá! Vim pelo site da Villa Casarão e quero marcar uma visita.', ...linhas].join('\n');
+  }
+  if (c.tipo === 'duvida') {
+    return `Olá! Vim pelo site da Villa Casarão e tenho uma dúvida${c.pergunta ? `: ${c.pergunta}` : '.'}`;
+  }
+  const m = c.montagem;
+  const nomes = m.a && m.b ? `Somos ${m.a} e ${m.b}. ` : '';
+  const detalhes = [m.arco && 'arco de flores', m.tecido && 'tecidos', m.luzes && 'luzes'].filter(Boolean);
+  return [
+    `Olá! ${nomes}Montamos nossa cerimônia no site da Villa Casarão:`,
+    `• Data: ${m.data || 'a escolher'}`,
+    `• Horário: ${HORA[m.hora]}`,
+    `• Flores: ${FLOR[m.flor]}`,
+    `• Corredor: ${CAMINHO[m.caminho]}`,
+    `• Detalhes: ${detalhes.join(', ') || 'nenhum'}`,
+    `• Convidados: ${m.gente}`,
+    'Queremos marcar uma visita.',
+    ...(c.link ? [c.link] : []),
+  ].join('\n');
+}
+
+export function linkParaNumero(numero: string, contexto: Contexto): string {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem(contexto))}`;
+}

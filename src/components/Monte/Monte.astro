@@ -1,0 +1,347 @@
+---
+/**
+ * Montador da cerimônia. O formulário é HTML nativo e funciona sem a cena 3D.
+ * Os nomes dos campos são os mesmos da URL: ver estado.ts.
+ */
+import { getImage } from 'astro:assets';
+import grama from '../../assets/texturas/t-grama.webp';
+import lajota from '../../assets/texturas/t-lajota.webp';
+import pedra from '../../assets/texturas/t-pedra.webp';
+import { villa } from '../../config/villa';
+import { publico } from '../../lib/campo';
+import { linkWhatsApp } from '../../lib/contato';
+import { foto } from '../../lib/midia';
+import Botao from '../Botao.astro';
+import GrupoOpcoes from '../GrupoOpcoes.astro';
+import { GENTE_MAX_PENDENTE, GENTE_MIN, NOME_MAX } from './estado';
+
+type Props = { id: string };
+const { id } = Astro.props;
+
+const capacidade = publico(villa.capacidade);
+const numero = publico(villa.whatsapp);
+const texturas = {
+  grama: grama.src,
+  lajota: lajota.src,
+  pedra: pedra.src,
+  porta: (await getImage({ src: foto('porta/porta-e.webp').src, width: 256, format: 'webp' })).src,
+};
+// Mesmos arquivos da Porta aberta: já estão no cache quando a pessoa chega aqui.
+const capela = foto('porta/capela.webp');
+const estreita = await getImage({ src: capela.src, width: 640, height: 1440, fit: 'cover', format: 'avif', quality: 50 });
+const larga = await getImage({ src: capela.src, width: 1440, format: 'avif', quality: 50 });
+const vistas = [
+  { valor: 'convidados', rotulo: 'Do corredor' },
+  { valor: 'altar', rotulo: 'Do altar' },
+  { valor: 'alto', rotulo: 'Do alto' },
+  { valor: 'nomes', rotulo: 'A placa' },
+];
+---
+
+<section class="monte" id={id} aria-labelledby="monte-titulo" data-numero={numero} data-texturas={JSON.stringify(texturas)}>
+  <div class="lona">
+    <picture class="foto">
+      <source type="image/avif" media="(max-aspect-ratio: 3/5)" srcset={estreita.src} />
+      <img src={larga.src} alt={capela.alt} width="1440" height="1440" loading="lazy" />
+    </picture>
+    <div class="olhar" role="group" tabindex="0" aria-label="Cena da cerimônia em 3D. Usem as setas para olhar em volta.">
+      <canvas role="img" aria-label="Cerimônia em frente à capela de pedra, montada com as escolhas de vocês"></canvas>
+    </div>
+    <div class="vistas" role="group" aria-label="Ponto de vista">
+      {vistas.map((v) => <button type="button" value={v.valor} aria-pressed={v.valor === 'altar' ? 'true' : 'false'}>{v.rotulo}</button>)}
+    </div>
+  </div>
+
+  <form autocomplete="off">
+    <h2 id="monte-titulo">Monte a cerimônia de vocês.</h2>
+    <fieldset>
+      <legend>Quem casa</legend>
+      <div class="dupla">
+        <input type="text" name="a" maxlength={NOME_MAX} placeholder="Seu nome" aria-label="Primeiro nome" />
+        <input type="text" name="b" maxlength={NOME_MAX} placeholder="Seu amor" aria-label="Segundo nome" />
+      </div>
+    </fieldset>
+    <div>
+      <label class="rotulo" for="monte-dia">Que dia</label>
+      <input type="date" name="d" id="monte-dia" aria-describedby="monte-passou" />
+      <p class="nota" id="monte-passou" aria-live="polite"><span class="passou" hidden>Esse dia já passou. Escolham outro.</span></p>
+    </div>
+    <GrupoOpcoes
+      nome="h"
+      legenda="Que horas"
+      marcados={['tarde']}
+      opcoes={[{ valor: 'manha', rotulo: '11h' }, { valor: 'tarde', rotulo: '15h' }, { valor: 'ocaso', rotulo: 'Pôr do sol' }]}
+    />
+    <GrupoOpcoes
+      nome="f"
+      legenda="Flores"
+      colunas={2}
+      marcados={['coral']}
+      opcoes={[
+        { valor: 'coral', rotulo: 'Coral', amostra: 'coral' },
+        { valor: 'branco', rotulo: 'Branco', amostra: 'branco' },
+        { valor: 'rosa', rotulo: 'Rosa', amostra: 'rosa' },
+        { valor: 'azulejo', rotulo: 'Azulejo', amostra: 'azulejo' },
+      ]}
+    />
+    <GrupoOpcoes
+      nome="c"
+      legenda="Corredor"
+      marcados={['arranjos']}
+      opcoes={[{ valor: 'arranjos', rotulo: 'Arranjos' }, { valor: 'petalas', rotulo: 'Pétalas' }, { valor: 'tudo', rotulo: 'Os dois' }]}
+    />
+    <div>
+      <input type="hidden" name="x" value="" />
+      <GrupoOpcoes
+        nome="x"
+        legenda="Detalhes"
+        escolha="varios"
+        colunas={2}
+        marcados={['tecido', 'luzes']}
+        opcoes={[
+          { valor: 'arco', rotulo: 'Arco' },
+          { valor: 'tecido', rotulo: 'Tecidos' },
+          { valor: 'luzes', rotulo: 'Luzes' },
+          { valor: 'chuva', rotulo: 'E se chover?' },
+        ]}
+      />
+      <p class="nota" aria-live="polite"><span class="chuva" hidden>O espaço é aberto. Na visita, combinem com a Villa o plano para dia de chuva.</span></p>
+    </div>
+    <div>
+      <label class="rotulo" for="monte-gente">Convidados <output for="monte-gente">100</output></label>
+      <input type="range" name="g" id="monte-gente" min={GENTE_MIN} max={capacidade?.cerimonia ?? GENTE_MAX_PENDENTE} step="5" value="100" />
+      {!capacidade && <p class="nota">Máximo provisório de {GENTE_MAX_PENDENTE}. A Villa ainda vai confirmar.</p>}
+    </div>
+    <p class="nota">Imagem ilustrativa, inspirada no espaço real. Decoração e capacidade são confirmadas na visita.</p>
+    <div class="acao">
+      <Botao class="enviar" href={linkWhatsApp({ tipo: 'visita' })} target="_blank" rel="noopener">Enviar para a Villa no WhatsApp</Botao>
+      <div class="extras">
+        <button type="button" class="baixar">Baixar a imagem</button>
+        <button type="button" class="copiar">Copiar o link</button>
+      </div>
+      <p class="aviso" role="status"></p>
+    </div>
+  </form>
+</section>
+
+<noscript>
+  <style is:inline>
+    .monte :is(.olhar, .vistas, .extras) { display: none !important }
+  </style>
+</noscript>
+
+<script>
+  import { iniciarMonte } from './monte';
+  for (const s of document.querySelectorAll<HTMLElement>('.monte')) iniciarMonte(s);
+</script>
+
+<style>
+  .monte {
+    position: relative;
+    background: var(--cal);
+    outline: none;
+    /* Ocupa a tela inteira, por baixo do topo: desfaz o scroll-padding de base.css. */
+    scroll-margin-top: -90px;
+  }
+  .lona {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 54svh;
+    overflow: hidden;
+    background: var(--cal2);
+  }
+  .foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .olhar {
+    position: absolute;
+    inset: 0;
+  }
+  .olhar:focus-visible {
+    outline: 4px solid var(--foco);
+    outline-offset: -4px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    touch-action: pan-y;
+    cursor: grab;
+    transition: opacity 0.7s;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  .lona[data-cena='viva'] canvas {
+    opacity: 1;
+  }
+  .lona[data-cena='foto'] :is(.olhar, .vistas) {
+    display: none;
+  }
+  .vistas {
+    position: absolute;
+    inset: auto 10px 10px;
+    display: flex;
+    justify-content: space-between;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--cal);
+  }
+  .vistas button {
+    min-height: 44px;
+    padding: 0 0.65em;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: var(--t-apoio);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .vistas button[aria-pressed='true'] {
+    background: var(--mata);
+    color: var(--cal);
+  }
+
+  form {
+    display: grid;
+    gap: 1.15rem;
+    padding: 24px 20px 0;
+    background: var(--cal);
+  }
+  h2 {
+    font-size: 2rem;
+  }
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend,
+  .rotulo {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: var(--e1);
+    padding: 0;
+    font-weight: 650;
+  }
+  .dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  input:is([type='text'], [type='date']) {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1.5px solid var(--texto2);
+    border-radius: var(--raio);
+    background: var(--cal);
+    color: inherit;
+    font: inherit;
+  }
+  ::placeholder {
+    color: var(--apoio);
+    opacity: 1;
+  }
+  input[type='range'] {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--porta);
+  }
+  .nota {
+    font-size: var(--t-apoio);
+    line-height: 1.35;
+    color: var(--apoio);
+  }
+  .nota span:not([hidden]) {
+    display: block;
+    padding-top: var(--e1);
+  }
+  .acao {
+    margin: 0 -20px;
+    padding: 16px 20px 28px;
+    border-top: 1.5px solid var(--linha);
+    background: var(--cal);
+  }
+  .acao :global(.enviar) {
+    width: 100%;
+  }
+  .extras {
+    display: flex;
+    justify-content: center;
+    gap: var(--e3);
+  }
+  .extras button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--t-apoio);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    cursor: pointer;
+  }
+  .extras button:disabled {
+    cursor: progress;
+  }
+  .aviso {
+    font-size: var(--t-apoio);
+    text-align: center;
+  }
+
+  @media (min-width: 900px) {
+    .monte {
+      height: 100svh;
+      min-height: 680px;
+    }
+    .lona {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+    form {
+      position: absolute;
+      z-index: 2;
+      left: clamp(16px, 2.4vw, 40px);
+      top: 84px;
+      bottom: calc(24px + var(--faixa-dev, 0px));
+      width: 390px;
+      align-content: start;
+      padding: 26px 26px 0;
+      overflow: auto;
+      overscroll-behavior: auto;
+      border-radius: 6px;
+      scrollbar-width: thin;
+    }
+    .acao {
+      position: sticky;
+      bottom: 0;
+      margin: 0 -26px;
+      padding: 14px 26px 10px;
+    }
+    .vistas {
+      inset: auto clamp(16px, 2.4vw, 40px) calc(24px + var(--faixa-dev, 0px)) auto;
+      gap: 4px;
+      padding: 5px;
+    }
+    .vistas button {
+      padding: 0 17px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    canvas {
+      transition: none;
+    }
+  }
+</style>

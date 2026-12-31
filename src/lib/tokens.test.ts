@@ -4,9 +4,9 @@ import { test } from 'node:test';
 
 const COR = /#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b|\b(?:rgba?|hsla?|oklch|lab|lch)\(|:\s*(?:white|black)\b/gi;
 
-test('nenhuma cor fora de tokens.css', () => {
+test('nenhuma cor fora de tokens.css e da paleta da cena 3D', () => {
   const fora = readdirSync('src', { recursive: true, encoding: 'utf8' })
-    .filter((f) => /\.(astro|css|ts)$/.test(f) && !/tokens\.(css|test\.ts)$/.test(f))
+    .filter((f) => /\.(astro|css|ts)$/.test(f) && !/tokens\.(css|test\.ts)$|Monte[\\/]cena[\\/]paleta\.ts$/.test(f))
     .flatMap((f) => [...readFileSync(`src/${f}`, 'utf8').matchAll(COR)].map((m) => `${f}: ${m[0]}`));
   assert.deepEqual(fora, []);
 });

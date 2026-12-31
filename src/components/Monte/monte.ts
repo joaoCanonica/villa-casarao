@@ -1,0 +1,212 @@
+import { linkParaNumero } from '../../lib/mensagem';
+import type { Cena } from './cena/cena';
+import type { Vista } from './cena/camera';
+import type { Texturas } from './cena/oficina';
+import { dataPorExtenso, escreverEstado, lerEstado, type Limites } from './estado';
+
+export function iniciarMonte(secao: HTMLElement): void {
+  const el = <T extends HTMLElement>(s: string) => secao.querySelector<T>(s)!;
+  const form = el<HTMLFormElement>('form');
+  const lona = el('.lona');
+  const olhar = el('.olhar');
+  const canvas = el<HTMLCanvasElement>('canvas');
+  const foto = el<HTMLImageElement>('.foto img');
+  const vistas = [...secao.querySelectorAll<HTMLButtonElement>('.vistas button')];
+  const enviar = el<HTMLAnchorElement>('.enviar');
+  const baixar = el<HTMLButtonElement>('.baixar');
+  const copiar = el<HTMLButtonElement>('.copiar');
+  const aviso = el('.aviso');
+  const dia = form.elements.namedItem('d') as HTMLInputElement;
+  const gente = form.elements.namedItem('g') as HTMLInputElement;
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const agora = new Date();
+  const hoje = [agora.getFullYear(), agora.getMonth() + 1, agora.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  const limites: Limites = { min: +gente.min, max: +gente.max, hoje };
+  dia.min = hoje;
+
+  let cena: Cena | null = null;
+  let vista: Vista = 'altar';
+  let mexeu = false;
+
+  const lerForm = () => lerEstado(new URLSearchParams([...new FormData(form)].map(([k, v]) => [k, String(v)])), limites);
+  let estado = lerEstado(new URLSearchParams(location.search), limites);
+
+  // A URL manda no formulário na chegada. Depois é o contrário.
+  for (const campo of form.elements)
+    if (campo instanceof HTMLInputElement && campo.type !== 'hidden') {
+      const p = escreverEstado(estado);
+      if (campo.type === 'radio' || campo.type === 'checkbox') campo.checked = p.getAll(campo.name).includes(campo.value);
+      else campo.value = p.get(campo.name) ?? '';
+    }
+
+  const endereco = () => `${location.origin}${location.pathname}?${escreverEstado(estado)}#${secao.id}`;
+  const mostrar = () => {
+    el('output').textContent = String(estado.gente);
+    el('.chuva').hidden = !estado.chuva;
+    el('.passou').hidden = !dia.value || estado.dia !== '';
+    enviar.href = linkParaNumero(secao.dataset.numero!, {
+      tipo: 'montador',
+      montagem: { ...estado, data: dataPorExtenso(estado.dia) },
+      link: endereco(),
+    });
+  };
+
+  const ver = (v: Vista) => {
+    vista = v;
+    for (const b of vistas) b.setAttribute('aria-pressed', String(b.value === v));
+    cena?.ver(v);
+  };
+
+  let espera = 0;
+  let esperaUrl = 0;
+  form.addEventListener('input', (ev) => {
+    const campo = ev.target as HTMLInputElement;
+    const { arco: tinhaArco } = estado;
+    mexeu = true;
+    aviso.textContent = '';
+    estado = lerForm();
+    mostrar();
+    clearTimeout(esperaUrl);
+    esperaUrl = window.setTimeout(() => history.replaceState(history.state, '', endereco()), 300);
+
+    clearTimeout(espera);
+    if (campo.name === 'a' || campo.name === 'b' || campo.name === 'd') {
+      espera = window.setTimeout(() => {
+        cena?.atualizar(estado);
+        if (estado.a && estado.b) ver('nomes');
+      }, 420);
+      return;
+    }
+    cena?.atualizar(estado);
+    if (campo.name === 'c' || (estado.arco && !tinhaArco)) ver('convidados');
+  });
+  form.addEventListener('submit', (ev) => ev.preventDefault());
+  for (const b of vistas)
+    b.addEventListener('click', () => {
+      mexeu = true;
+      ver(b.value as Vista);
+    });
+
+  // Olhar em volta: arrastar, ou setas com o foco na cena.
+  let arraste: { x: number; y: number; gx: number; gy: number } | null = null;
+  canvas.addEventListener('pointerdown', (ev) => {
+    if (!cena) return;
+    mexeu = true;
+    arraste = { x: ev.clientX, y: ev.clientY, gx: cena.giro[0], gy: cena.giro[1] };
+    canvas.setPointerCapture(ev.pointerId);
+  });
+  canvas.addEventListener('pointermove', (ev) => {
+    if (!arraste) return;
+    // No toque, o eixo vertical continua sendo a rolagem da página.
+    const y = ev.pointerType === 'mouse' ? arraste.gy + (ev.clientY - arraste.y) * 0.0016 : arraste.gy;
+    cena?.girar(arraste.gx + (ev.clientX - arraste.x) * 0.0028, y);
+  });
+  for (const nome of ['pointerup', 'pointercancel'] as const) canvas.addEventListener(nome, () => (arraste = null));
+  const SETAS: Record<string, [number, number]> = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] };
+  olhar.addEventListener('keydown', (ev) => {
+    const seta = SETAS[ev.key];
+    if (!seta || !cena || ev.target !== olhar) return;
+    ev.preventDefault();
+    mexeu = true;
+    cena.girar(cena.giro[0] + seta[0], cena.giro[1] + seta[1]);
+  });
+
+  const familia = (nome: string) => getComputedStyle(secao).getPropertyValue(nome).trim();
+  const fontes = { titulo: familia('--fonte-titulo'), texto: familia('--fonte-texto') };
+
+  const celular = matchMedia('(pointer: coarse)').matches && 'canShare' in navigator;
+  if (celular) baixar.textContent = 'Compartilhar a imagem';
+  baixar.addEventListener('click', async () => {
+    baixar.disabled = true;
+    aviso.textContent = '';
+    try {
+      const { criarConvite, FOTO } = await import('./convite');
+      if (!cena) await foto.decode();
+      const arquivo = await criarConvite(cena ? cena.fotografar(FOTO.w, FOTO.h) : foto, estado, fontes, {
+        fundo: familia('--cal'), tinta: familia('--tinta'), apoio: familia('--apoio'),
+      });
+      if (celular && navigator.canShare({ files: [arquivo] })) {
+        try {
+          await navigator.share({ files: [arquivo] });
+          return;
+        } catch (erro) {
+          if ((erro as DOMException).name === 'AbortError') return;
+        }
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(arquivo);
+      a.download = arquivo.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      aviso.textContent = 'Imagem salva.';
+    } catch (erro) {
+      console.error(erro);
+      aviso.textContent = 'A imagem não saiu. Tentem de novo.';
+    } finally {
+      baixar.disabled = false;
+    }
+  });
+  copiar.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(endereco());
+      aviso.textContent = 'Link copiado. Mandem um para o outro.';
+    } catch {
+      history.replaceState(history.state, '', endereco());
+      aviso.textContent = 'Não deu para copiar. O link já está na barra de endereço.';
+    }
+  });
+
+  mostrar();
+
+  const semCena = () => {
+    cena = null;
+    lona.dataset.cena = 'foto';
+    olhar.removeAttribute('tabindex');
+  };
+  const montar = async () => {
+    try {
+      const [{ criarCena }] = await Promise.all([
+        import('./cena/cena'),
+        // Sem a fonte, a placa sai com a letra reserva. Não é motivo para perder a cena.
+        Promise.allSettled([document.fonts.load(`40px ${fontes.titulo}`), document.fonts.load(`40px ${fontes.texto}`)]),
+      ]);
+      const pronta = await criarCena({
+        canvas, fontes, estado, parado, aoPerder: semCena, texturas: JSON.parse(secao.dataset.texturas!) as Texturas,
+      });
+      cena = pronta;
+      // O casal pode ter mexido no formulário enquanto a cena montava.
+      cena.atualizar(estado);
+      cena.ver(vista);
+      lona.dataset.cena = 'viva';
+      if (import.meta.env.DEV) Object.assign(window, { cenaDoMonte: cena });
+    } catch (erro) {
+      console.warn('Cena 3D indisponível, fica a foto.', erro);
+      semCena();
+    }
+  };
+  new IntersectionObserver(
+    ([i], o) => {
+      if (!i!.isIntersecting) return;
+      o.disconnect();
+      // Quem ainda está na Porta ganha um segundo para ela assentar. Quem já chegou aqui não espera.
+      setTimeout(() => void montar(), i!.boundingClientRect.top > innerHeight ? 1000 : 0);
+    },
+    // Entra na conta quando a Porta termina de abrir (PARADA), para não disputar com ela.
+    { rootMargin: '126% 0px' },
+  ).observe(secao);
+
+  // Chega na vista do altar e, se ninguém mexer, vai para o corredor.
+  if (!parado)
+    new IntersectionObserver(
+      ([i], o) => {
+        if (!i!.isIntersecting) return;
+        o.disconnect();
+        setTimeout(() => {
+          if (!mexeu && cena) ver('convidados');
+        }, 3200);
+      },
+      { threshold: 0.55 },
+    ).observe(lona);
+  addEventListener('scroll', () => cena?.acordar(), { passive: true });
+}

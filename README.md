@@ -24,3 +24,11 @@ Site estático em Astro. As regras do projeto estão em `CLAUDE.md`, e a sequên
 ## Sistema visual
 
 Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/styles/tokens.css`: `pnpm test` falha se aparecer cor em outro arquivo ou buganvília fora do botão.
+
+## Montador (`src/components/Monte`)
+
+- **Estado na URL:** `estado.ts` lê e escreve `a`, `b` (nomes), `d` (data), `h`, `f`, `c`, `x` (detalhes) e `g` (convidados). O formulário usa os mesmos nomes.
+- **Analytics:** nunca enviar o endereço cru, porque ele leva os nomes do casal. Usar `semNomes()`.
+- **Cena 3D:** `cena/` só é baixada perto da seção. As cores dos materiais ficam em `cena/paleta.ts`; as da interface, em `tokens.css`.
+- **Convidados:** o teto vem de `villa.capacidade`. Enquanto ela não for confirmada, vale 150 com aviso na página.
+- **Conferência:** no `pnpm dev`, `cenaDoMonte.medidas()` no console mostra desenhos por quadro e resolução, e `cenaDoMonte.ganso(7)` chama o ganso.

@@ -32,6 +32,8 @@ export function iniciarPorta(secao: HTMLElement): void {
   let desenhado = '';
   let rangido: { tocar: () => void; fechar: () => void } | null = null;
   let rangeu = false;
+  /** A viagem acabou e o foco vai para o próximo botão, assim que ele aparecer. */
+  let focarDentro = false;
 
   const progresso = () => limitar((scrollY - topo) / curso);
   const alvo = (p: number) => Math.max(clicou ? 1 : espiando ? ESPIA : 0, aberturaPelaRolagem(p));
@@ -76,6 +78,11 @@ export function iniciarPorta(secao: HTMLElement): void {
     } else if (ab < 0.05) rangeu = false;
 
     desenhar(p);
+    if (focarDentro && dentro.style.visibility === 'visible') {
+      focarDentro = false;
+      // Se a pessoa já foi para outro lugar, o foco fica com ela.
+      if (document.activeElement === entrar || document.activeElement === document.body) atravessar.focus({ preventScroll: true });
+    }
     const temPoeira = visivel && ab < 0.95;
     if (temPoeira) soprar(dt, agora / 1000, ab, anda / dt);
     if (ab !== destino || temPoeira) {
@@ -125,7 +132,10 @@ export function iniciarPorta(secao: HTMLElement): void {
     e.preventDefault();
     clicou = true;
     pedir();
-    viajar(Math.max(scrollY, topo + curso * PARADA), 2300, () => atravessar.focus({ preventScroll: true }));
+    viajar(Math.max(scrollY, topo + curso * PARADA), 2300, () => {
+      focarDentro = true;
+      pedir();
+    });
   });
   atravessar.addEventListener('click', (e) => {
     const proxima = document.querySelector<HTMLElement>(atravessar.hash);

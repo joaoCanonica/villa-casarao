@@ -208,6 +208,11 @@ const folhas = [
     will-change: opacity;
   }
 
+  /* A chamada some da tela na travessia, mas o título da página continua para leitores de tela. */
+  .chamada h1 {
+    visibility: visible;
+    pointer-events: none;
+  }
   .chamada {
     position: absolute;
     inset: 0;
