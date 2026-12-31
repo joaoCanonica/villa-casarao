@@ -11,6 +11,7 @@ const campoTexto = z.object({
 const avaliacoes = defineCollection({
   loader: file('src/content/avaliacoes.json'),
   schema: z.object({
+    ordem: z.number(),
     nome: z.string(),
     contexto: z.string().optional(),
     trecho: z.string(),

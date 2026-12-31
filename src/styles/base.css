@@ -1,54 +1,95 @@
-:root {
-  --porta: #1f5e4b;
-  --mata: #12312a;
-  --janela: #1e4e9c;
-  --cunhal: #e37b3e;
-  --buganvilia: #b8145a;
-  --cal: #f5f7f3;
-  --cal2: #e7ece5;
-  --tinta: #17302a;
-  --apoio: #4a625b;
-  --margem: clamp(20px, 5vw, 84px);
+@import './tokens.css';
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
 }
 
-body {
-  background: var(--cal);
-  color: var(--tinta);
-  font: 500 1.125rem/1.55 'Ysabeau Office', sans-serif;
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
 }
 
-h1 {
-  font-family: Rosarivo, serif;
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font: 500 var(--t-corpo) / 1.55 var(--fonte-texto);
+  font-feature-settings: 'lnum';
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
   font-weight: 400;
   line-height: 1.06;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
-img {
+h1 {
+  font-size: var(--t-h1);
+}
+
+h2 {
+  font-size: var(--t-h2);
+}
+
+h3 {
+  font-size: var(--t-h3);
+  line-height: 1.15;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button,
+input {
+  color: inherit;
+}
+
+a {
+  text-underline-offset: 0.25em;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img,
+video {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-a {
-  color: inherit;
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
 }
 
-:focus-visible {
-  outline: 3px solid var(--cunhal);
-  outline-offset: 3px;
+#conteudo:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--porta);
+  color: var(--cal);
 }
 
 .pular {
   position: absolute;
   left: 12px;
   top: 12px;
-  z-index: 10;
+  z-index: 30;
   padding: 12px 18px;
   background: var(--mata);
   color: var(--cal);
@@ -57,4 +98,14 @@ a {
 
 .pular:focus {
   transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::details-content {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

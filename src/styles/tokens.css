@@ -1,0 +1,43 @@
+/* Única fonte de cor do site. Fora daqui, só var() e color-mix(). Um teste garante. */
+:root {
+  --porta: #1f5e4b;
+  --mata: #12312a;
+  --janela: #1e4e9c;
+  --cunhal: #e37b3e;
+  --buganvilia: #b8145a; /* só no botão principal */
+  --cal: #f5f7f3;
+  --cal2: #e7ece5;
+  --tinta: #17302a;
+  --apoio: #4a625b;
+
+  /* Amostras das flores do montador. Nunca em interface. */
+  --flor-coral: #ff7a3c;
+  --flor-branco: #fffdf4;
+  --flor-rosa: #ee8bb0;
+  --flor-azulejo: #3a6fc6;
+
+  /* Tipo: do celular de 390 à tela de 1440, em rem para respeitar o zoom. */
+  --t-apoio: 1rem;
+  --t-corpo: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);
+  --t-abertura: clamp(1.25rem, 1.13rem + 0.5vw, 1.6rem);
+  --t-h3: clamp(1.5rem, 1.36rem + 0.57vw, 1.875rem);
+  --t-h2: clamp(2.4rem, 1.71rem + 2.85vw, 4.5rem);
+  --t-h1: clamp(3.2rem, 1.95rem + 5.1vw, 7rem);
+
+  --e1: 0.5rem;
+  --e2: 0.875rem;
+  --e3: 1.5rem;
+  --e4: clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
+  --e5: clamp(4.5rem, 3.4rem + 4.5vw, 8rem);
+  --margem: clamp(20px, 5vw, 84px);
+
+  --raio: 4px;
+  --abrir: cubic-bezier(0.6, 0, 0.15, 1);
+
+  /* Contexto claro. Faixas escuras trocam estes. */
+  --fundo: var(--cal);
+  --texto: var(--tinta);
+  --texto2: var(--apoio);
+  --linha: color-mix(in srgb, var(--texto) 22%, transparent);
+  --foco: var(--janela);
+}

@@ -1,0 +1,67 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Comum = { tipo?: 'principal' | 'contorno' };
+type Props = Comum & ((HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined }));
+
+const { tipo = 'principal', class: classe, ...resto } = Astro.props;
+const classes = ['botao', tipo, classe];
+---
+
+{
+  resto.href === undefined ? (
+    <button type="button" {...resto} class:list={classes}>
+      <slot />
+    </button>
+  ) : (
+    <a {...resto} class:list={classes}>
+      <slot />
+    </a>
+  )
+}
+
+<style>
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.55em 1.5em;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s;
+  }
+  .principal {
+    background: var(--buganvilia);
+    color: var(--cal);
+  }
+  .principal:hover {
+    background: color-mix(in srgb, var(--buganvilia) 82%, var(--mata));
+  }
+  .contorno {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .contorno:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .botao:active {
+    translate: 0 1px;
+  }
+  .botao:disabled {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--linha);
+    color: var(--texto2);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    .botao {
+      border: 1px solid;
+    }
+  }
+</style>

@@ -1,0 +1,228 @@
+---
+// Só em dev: rota /_sistema registrada em astro.config.ts.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Botao from '../components/Botao.astro';
+import Campo from '../components/Campo.astro';
+import Citacao from '../components/Citacao.astro';
+import Faixa from '../components/Faixa.astro';
+import GrupoOpcoes from '../components/GrupoOpcoes.astro';
+import Janela from '../components/Janela.astro';
+import Pergunta from '../components/Pergunta.astro';
+import Topo from '../components/Topo.astro';
+import Base from '../layouts/Base.astro';
+import { linkWhatsApp } from '../lib/contato';
+import { foto } from '../lib/midia';
+import { cores } from '../lib/tokens';
+
+const avaliacoes = (await getCollection('avaliacoes')).sort((a, b) => a.data.ordem - b.data.ordem);
+const duvidas = (await getCollection('duvidas')).sort((a, b) => a.data.ordem - b.data.ordem);
+const coreto = foto('lugar/coreto.webp');
+const visita = linkWhatsApp({ tipo: 'visita' });
+const links = [
+  { href: '#cores', rotulo: 'Cores' },
+  { href: '#tipo', rotulo: 'Tipo' },
+  { href: '#escolhas', rotulo: 'Escolhas' },
+  { href: '#janelas', rotulo: 'Janelas' },
+  { href: '#falas', rotulo: 'Falas' },
+];
+const escala = [
+  ['--t-h1', 'titulo', 'Abra a porta.'],
+  ['--t-h2', 'titulo', 'Cinco janelas, um dia inteiro.'],
+  ['--t-h3', 'titulo', 'Acordar na casa'],
+  ['--t-abertura', 'texto', 'Casamentos de frente para a baía, no Ribeirão da Ilha.'],
+  ['--t-corpo', 'texto', 'O espaço é aberto. No verão faz calor, e no inverno venta.'],
+  ['--t-apoio', 'texto', 'Imagem ilustrativa, inspirada no espaço real.'],
+];
+---
+
+<Base titulo="Sistema visual, Villa Casarão" descricao="Página interna, só em desenvolvimento.">
+  <Topo slot="topo" links={links} sobreFoto />
+  <Faixa tom="foto" nivel={1} titulo="Sistema visual">
+    <Image
+      slot="fundo"
+      src={coreto.src}
+      alt={coreto.alt}
+      widths={[640, 1276]}
+      sizes="100vw"
+      format="avif"
+      loading="eager"
+    />
+    <p slot="abertura">As peças do site, cada uma com o conteúdo de verdade. Esta página não existe em produção.</p>
+    <div class="botoes">
+      <Botao href={visita}>Marcar visita pelo WhatsApp</Botao>
+      <Botao tipo="contorno" href="#cores">Ver as peças</Botao>
+    </div>
+  </Faixa>
+
+  <Faixa id="cores" titulo="Cores tiradas da casa">
+    <ul class="cores">
+      {
+        [...cores].map(([nome, hex]) => (
+          <li>
+            <i style={`background:var(--${nome})`} />
+            <strong>{nome}</strong> {hex}
+          </li>
+        ))
+      }
+    </ul>
+  </Faixa>
+
+  <Faixa id="tipo" tom="cal2" titulo="Rosarivo fala, Ysabeau Office explica">
+    <dl class="escala">
+      {
+        escala.map(([token, fonte, frase]) => (
+          <div>
+            <dt>{token}</dt>
+            <dd style={`font-family:var(--fonte-${fonte});font-size:var(${token})`} class={fonte}>
+              {frase}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Faixa>
+
+  <Faixa id="escolhas" titulo="Escolhas e campos" arranjo="lado">
+    <div class="botoes" slot="abertura">
+      <Botao href={visita}>Principal</Botao>
+      <Botao tipo="contorno">Contorno</Botao>
+      <Botao disabled>Desligado</Botao>
+    </div>
+    <form class="painel">
+      <div class="dupla">
+        <Campo id="a" rotulo="Seu nome" autocomplete="off" maxlength={14} />
+        <Campo id="b" rotulo="Seu amor" autocomplete="off" maxlength={14} />
+      </div>
+      <Campo id="data" tipo="date" rotulo="Que dia" ajuda="Se ainda não sabem, deixem em branco." />
+      <GrupoOpcoes
+        nome="hora"
+        legenda="Que horas"
+        marcados={['tarde']}
+        opcoes={[
+          { valor: 'manha', rotulo: '11h' },
+          { valor: 'tarde', rotulo: '15h' },
+          { valor: 'ocaso', rotulo: 'Pôr do sol' },
+        ]}
+      />
+      <GrupoOpcoes
+        nome="flor"
+        legenda="Flores"
+        colunas={2}
+        marcados={['coral']}
+        opcoes={[
+          { valor: 'coral', rotulo: 'Coral', amostra: 'coral' },
+          { valor: 'branco', rotulo: 'Branco', amostra: 'branco' },
+          { valor: 'rosa', rotulo: 'Rosa', amostra: 'rosa' },
+          { valor: 'azulejo', rotulo: 'Azulejo', amostra: 'azulejo' },
+        ]}
+      />
+      <GrupoOpcoes
+        nome="detalhes"
+        legenda="Detalhes"
+        escolha="varios"
+        colunas={2}
+        marcados={['tecido', 'luzes']}
+        opcoes={[
+          { valor: 'arco', rotulo: 'Arco' },
+          { valor: 'tecido', rotulo: 'Tecidos' },
+          { valor: 'luzes', rotulo: 'Luzes' },
+          { valor: 'chuva', rotulo: 'E se chover?' },
+        ]}
+      />
+      <Campo id="gente" tipo="range" rotulo="Convidados" min={30} max={150} step={5} value={100} />
+      <Campo id="erro" tipo="date" rotulo="Campo com erro" value="2020-01-01" erro="Essa data já passou. Escolham outra." />
+    </form>
+  </Faixa>
+
+  <Faixa id="janelas" tom="cal2" titulo="A janela">
+    <p slot="abertura">Toquem para abrir ou fechar. Sem JavaScript, todas ficam abertas.</p>
+    <div class="janelas">
+      <Janela id="j1" titulo="As fotos" imagem="lugar/coreto.webp" aberta>
+        <p>Escadaria, coreto, lago, ponte. Tudo dentro da Villa, sem pegar carro.</p>
+      </Janela>
+      <Janela id="j2" titulo="O sim" imagem="lugar/silhueta-capela.webp">
+        <p>Em frente à capela de pedra, embaixo da buganvília.</p>
+      </Janela>
+      <Janela id="j3" titulo="O sol na água" imagem="lugar/por-do-sol.webp">
+        <p>Ele se põe bem na frente. A pista já está aberta.</p>
+      </Janela>
+    </div>
+  </Faixa>
+
+  <Faixa id="falas" tom="cunhal" titulo="Quem já foi" arranjo="lado">
+    {avaliacoes.map((a) => <Citacao avaliacao={a} />)}
+  </Faixa>
+
+  <Faixa id="perguntas" titulo="O que todo casal pergunta" arranjo="lado">
+    {duvidas.map((d) => <Pergunta duvida={d} />)}
+  </Faixa>
+
+  <Faixa tom="mata" titulo="Faixa mata">
+    <div class="botoes">
+      <Botao href={visita}>Principal</Botao>
+      <Botao tipo="contorno">Contorno</Botao>
+    </div>
+  </Faixa>
+</Base>
+
+<style>
+  .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e2);
+  }
+  .cores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--e3) var(--e2);
+    padding: 0;
+    list-style: none;
+  }
+  .cores i {
+    display: block;
+    height: 96px;
+    margin-bottom: var(--e1);
+    box-shadow: inset 0 0 0 1px var(--linha);
+  }
+  .cores strong {
+    display: block;
+  }
+  .escala div {
+    padding: var(--e2) 0;
+    border-top: 1.5px solid var(--linha);
+  }
+  .escala dt {
+    color: var(--texto2);
+    font-size: var(--t-apoio);
+    margin-bottom: var(--e1);
+  }
+  .escala dd {
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .escala .titulo {
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+  .painel {
+    display: grid;
+    gap: var(--e3);
+    max-width: 480px;
+  }
+  .dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e2);
+  }
+  .janelas {
+    display: grid;
+    gap: var(--e4);
+  }
+  @media (min-width: 900px) {
+    .janelas {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

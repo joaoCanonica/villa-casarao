@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { linkWhatsApp, type Montagem } from './contato.ts';
+import { linkWhatsApp, telefone, type Montagem } from './contato.ts';
 
 const texto = (url: string) => new URL(url).searchParams.get('text');
 const base: Montagem = {
@@ -39,4 +39,11 @@ test('dúvida e linha alternativa', () => {
   const url = linkWhatsApp({ tipo: 'duvida', pergunta: 'E se chover?' }, 'alternativa');
   assert.equal(new URL(url).pathname, '/5548992098800');
   assert.equal(texto(url), 'Olá! Vim pelo site da Villa Casarão e tenho uma dúvida: E se chover?');
+});
+
+test('telefone celular, fixo e não confirmado', () => {
+  const c = (v: string, s: 'confirmado' | 'aviso' = 'confirmado') => telefone({ v, s, fonte: '' });
+  assert.deepEqual(c('5548991520918'), { texto: '(48) 99152-0918', link: 'tel:+5548991520918' });
+  assert.equal(c('554832364251')?.texto, '(48) 3236-4251');
+  assert.equal(c('554832364251', 'aviso'), null);
 });

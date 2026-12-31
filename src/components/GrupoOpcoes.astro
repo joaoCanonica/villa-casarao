@@ -1,0 +1,109 @@
+---
+/** Escolha com inputs nativos: teclado, formulário e leitor de tela funcionam sem JS. */
+type Opcao = { valor: string; rotulo: string; amostra?: 'coral' | 'branco' | 'rosa' | 'azulejo' };
+type Props = {
+  nome: string;
+  legenda: string;
+  opcoes: Opcao[];
+  /** "um" usa radio, "varios" usa checkbox. */
+  escolha?: 'um' | 'varios';
+  marcados?: string[];
+  colunas?: number;
+};
+const { nome, legenda, opcoes, escolha = 'um', marcados = [], colunas } = Astro.props;
+---
+
+<fieldset>
+  <legend>{legenda}</legend>
+  <div class:list={['opcoes', { grade: colunas }]} style={colunas && `--colunas:${colunas}`}>
+    {
+      opcoes.map((o) => (
+        <label>
+          <input
+            type={escolha === 'um' ? 'radio' : 'checkbox'}
+            name={nome}
+            value={o.valor}
+            checked={marcados.includes(o.valor)}
+          />
+          {o.amostra && <i style={`background:var(--flor-${o.amostra})`} />}
+          <span>{o.rotulo}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
+
+<style>
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-bottom: var(--e1);
+    padding: 0;
+    font-weight: 650;
+  }
+  .opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e1);
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+  }
+  label {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e1);
+    min-height: 48px;
+    padding: 0.35em 0.9em;
+    border: 1.5px solid var(--texto2);
+    border-radius: var(--raio);
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  label:hover {
+    background: color-mix(in srgb, var(--porta) 10%, transparent);
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label:has(:checked) {
+    border-color: var(--porta);
+    background: var(--porta);
+    color: var(--cal);
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+  }
+  i {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px var(--texto2);
+  }
+  label:has(:checked) i {
+    box-shadow: 0 0 0 2px var(--cal);
+  }
+  @media (forced-colors: active) {
+    label:has(:checked) {
+      outline: 3px solid Highlight;
+    }
+  }
+</style>

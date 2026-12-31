@@ -1,7 +1,10 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/base.css';
 import FaixaPendencias from '../components/FaixaPendencias.astro';
+import Rodape from '../components/Rodape.astro';
 import { emProducao } from '../lib/etapa';
+import { cor } from '../lib/tokens';
 
 type Props = { titulo: string; descricao: string };
 const { titulo, descricao } = Astro.props;
@@ -13,9 +16,11 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--fonte-titulo" preload />
+    <Font cssVariable="--fonte-texto" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <meta name="theme-color" content="#12312A" />
+    <meta name="theme-color" content={cor('mata')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Villa Casarão" />
@@ -28,9 +33,11 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <slot name="topo" />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
+    <Rodape />
     {!emProducao && <FaixaPendencias />}
   </body>
 </html>

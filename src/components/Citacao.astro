@@ -1,0 +1,28 @@
+---
+/** Só recebe avaliação da coleção: o texto não é digitado em página. */
+import type { CollectionEntry } from 'astro:content';
+
+type Props = { avaliacao: CollectionEntry<'avaliacoes'> };
+const { nome, contexto, trecho } = Astro.props.avaliacao.data;
+---
+
+<figure>
+  <blockquote><p>“{trecho}”</p></blockquote>
+  <figcaption>{nome}{contexto && `, ${contexto}`}</figcaption>
+</figure>
+
+<style>
+  figure {
+    padding: var(--e3) 0;
+    border-top: 1.5px solid var(--linha);
+  }
+  blockquote p {
+    font: 400 clamp(1.5rem, 1.2rem + 1.25vw, 2.3rem) / 1.22 var(--fonte-titulo);
+    text-indent: -0.42em;
+    text-wrap: balance;
+  }
+  figcaption {
+    margin-top: var(--e1);
+    font-weight: 600;
+  }
+</style>

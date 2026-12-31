@@ -1,6 +1,7 @@
 [
   {
     "id": "maria-de-siqueira",
+    "ordem": 1,
     "nome": "Maria de Siqueira",
     "trecho": "Nem a chuva atrapalhou o casamento da minha irmã.",
     "link": "https://www.google.com/maps/search/?api=1&query=Villa+Casar%C3%A3o+Ribeir%C3%A3o+da+Ilha",
@@ -8,6 +9,7 @@
   },
   {
     "id": "arthur-william-alvarenga",
+    "ordem": 2,
     "nome": "Arthur William Alvarenga",
     "contexto": "casou aqui",
     "trecho": "Escolhemos para nosso casamento e não poderia ser lugar melhor.",
@@ -16,6 +18,7 @@
   },
   {
     "id": "rodrigo-moesch",
+    "ordem": 3,
     "nome": "Rodrigo Moesch",
     "trecho": "Cerimônia na capela é o ponto alto!!",
     "link": "https://www.google.com/maps/search/?api=1&query=Villa+Casar%C3%A3o+Ribeir%C3%A3o+da+Ilha",
@@ -23,6 +26,7 @@
   },
   {
     "id": "gabriel-santos",
+    "ordem": 4,
     "nome": "Gabriel Santos",
     "trecho": "Realmente não precisava nem de decoração.",
     "link": "https://www.google.com/maps/search/?api=1&query=Villa+Casar%C3%A3o+Ribeir%C3%A3o+da+Ilha",
@@ -30,6 +34,7 @@
   },
   {
     "id": "maria-cordeiro",
+    "ordem": 5,
     "nome": "Maria Cordeiro",
     "trecho": "Ambiente colonial e cinematográfico, com vista pro mar.",
     "link": "https://www.google.com/maps/search/?api=1&query=Villa+Casar%C3%A3o+Ribeir%C3%A3o+da+Ilha",

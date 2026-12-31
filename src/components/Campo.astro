@@ -1,0 +1,84 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'input'>, 'id' | 'type'> & {
+  id: string;
+  rotulo: string;
+  tipo?: 'text' | 'date' | 'range';
+  ajuda?: string;
+  erro?: string;
+};
+const { id, rotulo, tipo = 'text', ajuda, erro, name = id, class: classe, ...resto } = Astro.props;
+const descricao = [erro && `${id}-erro`, ajuda && `${id}-ajuda`].filter(Boolean).join(' ') || undefined;
+---
+
+<div class:list={['campo', classe]}>
+  <label for={id}>
+    {rotulo}
+    {tipo === 'range' && <output for={id}>{resto.value}</output>}
+  </label>
+  <input id={id} name={name} type={tipo} aria-describedby={descricao} aria-invalid={erro ? 'true' : undefined} {...resto} />
+  {erro && <p class="erro" id={`${id}-erro`}>{erro}</p>}
+  {ajuda && <p id={`${id}-ajuda`}>{ajuda}</p>}
+</div>
+
+<script>
+  for (const saida of document.querySelectorAll<HTMLOutputElement>('.campo output')) {
+    const barra = document.getElementById(saida.htmlFor.value) as HTMLInputElement;
+    const mostrar = () => (saida.value = barra.value);
+    barra.addEventListener('input', mostrar);
+    mostrar();
+  }
+</script>
+
+<style>
+  .campo {
+    min-width: 0;
+  }
+  label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--e1);
+    font-weight: 650;
+  }
+  input {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 0.8em;
+    border: 1.5px solid var(--texto2);
+    border-radius: var(--raio);
+    background: var(--cal);
+    color: var(--tinta);
+  }
+  input::placeholder {
+    color: var(--apoio);
+    opacity: 1;
+  }
+  input[type='date'] {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input[type='range'] {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    accent-color: var(--porta);
+    cursor: pointer;
+  }
+  input[aria-invalid] {
+    border-width: 3px;
+    border-color: var(--texto);
+  }
+  p {
+    margin-top: var(--e1);
+    color: var(--texto2);
+    font-size: var(--t-apoio);
+    line-height: 1.4;
+  }
+  .erro {
+    color: var(--texto);
+    font-weight: 650;
+  }
+</style>

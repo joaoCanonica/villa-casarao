@@ -1,0 +1,155 @@
+---
+/** Uma das cinco janelas do casarão. As folhas abrem e mostram a foto. */
+import { Image } from 'astro:assets';
+import { foto } from '../lib/midia';
+
+type Props = { id: string; titulo: string; imagem: string; aberta?: boolean; sizes?: string };
+const { id, titulo, imagem, aberta = false, sizes = '(min-width: 900px) 40vw, 80vw' } = Astro.props;
+const { src, alt } = foto(imagem);
+const widths = [360, 640, 960].filter((w) => w < src.width).concat(Math.min(src.width, 1280));
+---
+
+<article class="janela" data-aberta={String(aberta)}>
+  <div class="vao">
+    <Image src={src} alt={alt} widths={widths} sizes={sizes} format="avif" />
+    <i class="folha esquerda"></i>
+    <i class="folha direita"></i>
+  </div>
+  <div class="peitoril"></div>
+  <h3><button type="button" aria-expanded={aberta ? 'true' : 'false'} aria-controls={id}>{titulo}</button></h3>
+  <div class="texto" id={id}><slot /></div>
+</article>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const botao = e.target instanceof Element && e.target.closest<HTMLButtonElement>('.janela h3 button');
+    if (!botao) return;
+    const janela = botao.closest<HTMLElement>('.janela')!;
+    const abrir = janela.dataset.aberta !== 'true';
+    janela.dataset.aberta = String(abrir);
+    botao.setAttribute('aria-expanded', String(abrir));
+  });
+</script>
+
+<style>
+  .janela {
+    position: relative;
+    min-width: 0;
+    --sombra: color-mix(in srgb, var(--janela) 78%, var(--mata));
+    --luz: color-mix(in srgb, var(--janela) 86%, var(--cal));
+  }
+  .vao {
+    position: relative;
+    aspect-ratio: var(--proporcao, 3 / 4);
+    overflow: hidden;
+    border: 9px solid var(--janela);
+    border-radius: 50% 50% 0 0 / 14% 14% 0 0;
+    background: var(--mata);
+    perspective: 1100px;
+  }
+  .vao img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .folha {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.2%;
+    background: repeating-linear-gradient(90deg, var(--janela) 0 23%, var(--sombra) 23% 25%);
+    box-shadow: inset 0 0 0 5px var(--luz);
+    transition: transform 1s var(--abrir), visibility 0s 1s;
+    visibility: hidden;
+  }
+  .esquerda {
+    left: 0;
+    border-right: 2px solid var(--mata);
+    transform-origin: 0 50%;
+    transform: rotateY(-103deg);
+  }
+  .direita {
+    right: 0;
+    transform-origin: 100% 50%;
+    transform: rotateY(103deg);
+  }
+  /* Uma travessa em cada folha, como folha de madeira de verdade. */
+  .folha::before,
+  .folha::after {
+    content: '';
+    position: absolute;
+    inset-inline: 5px;
+    height: 12px;
+    background: var(--luz);
+    box-shadow: 0 2px 0 var(--sombra);
+  }
+  .folha::before {
+    top: 24%;
+  }
+  .folha::after {
+    bottom: 16%;
+  }
+  .peitoril {
+    height: 16px;
+    margin-inline: -7px;
+    background: color-mix(in srgb, var(--cal2) 88%, var(--tinta));
+    box-shadow: 0 5px 9px color-mix(in srgb, var(--tinta) 16%, transparent);
+  }
+  h3 {
+    margin-top: var(--e2);
+  }
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* A janela inteira é o alvo do toque. */
+  button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  button:focus-visible {
+    outline: none;
+  }
+  .janela:has(button:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 12px;
+  }
+  .texto {
+    margin-top: var(--e1);
+    transition: opacity 0.5s 0.35s;
+  }
+
+  /* Sem JavaScript nenhuma janela nasce fechada. */
+  @media (scripting: enabled) {
+    [data-aberta='false'] .folha {
+      visibility: visible;
+      transform: none;
+      transition: transform 1s var(--abrir), visibility 0s;
+    }
+    [data-aberta='false'] img {
+      transform: scale(1.12);
+    }
+    [data-aberta='false'] .texto {
+      visibility: hidden;
+      opacity: 0;
+      transition: none;
+    }
+    @media (hover: hover) {
+      [data-aberta='false']:hover .esquerda {
+        transform: rotateY(-24deg);
+      }
+      [data-aberta='false']:hover .direita {
+        transform: rotateY(24deg);
+      }
+    }
+  }
+</style>

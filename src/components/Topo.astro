@@ -1,0 +1,223 @@
+---
+import Botao from './Botao.astro';
+import { linkWhatsApp } from '../lib/contato';
+
+type Props = {
+  links?: { href: string; rotulo: string }[];
+  /** Transparente sobre a foto de abertura até ela passar. */
+  sobreFoto?: boolean;
+};
+const { links = [], sobreFoto = false } = Astro.props;
+---
+
+<header class:list={['topo', { 'sobre-foto': sobreFoto }]} data-solido={String(!sobreFoto)}>
+  <a class="nome" href="/">Villa Casarão</a>
+  <nav aria-label="Principal">
+    {
+      links.length > 0 && (
+        <>
+          <ul class="linha">
+            {links.map((l) => (
+              <li><a href={l.href}>{l.rotulo}</a></li>
+            ))}
+          </ul>
+          <details class="menu">
+            <summary>Menu</summary>
+            <ul>
+              {links.map((l) => (
+                <li><a href={l.href}>{l.rotulo}</a></li>
+              ))}
+            </ul>
+          </details>
+        </>
+      )
+    }
+    <Botao tipo="contorno" href={linkWhatsApp({ tipo: 'visita' })}>Marcar visita</Botao>
+  </nav>
+</header>
+
+<script>
+  const topo = document.querySelector<HTMLElement>('.topo')!;
+  const menu = topo.querySelector<HTMLDetailsElement>('.menu');
+  const sobreFoto = topo.classList.contains('sobre-foto');
+  let antes = scrollY;
+  let marcado = false;
+
+  const atualizar = () => {
+    marcado = false;
+    const y = Math.max(0, scrollY);
+    if (sobreFoto) topo.dataset.solido = String(y > innerHeight * 0.75);
+    if (Math.abs(y - antes) < 6) return;
+    topo.classList.toggle('some', y > antes && y > 120 && !menu?.open);
+    antes = y;
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (!marcado) requestAnimationFrame(atualizar);
+      marcado = true;
+    },
+    { passive: true },
+  );
+  atualizar();
+
+  if (menu) {
+    const fechar = () => (menu.open = false);
+    menu.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a')) fechar();
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target as Node)) fechar();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      fechar();
+      menu.querySelector('summary')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e2);
+    padding: 12px var(--margem);
+    background: var(--cal);
+    color: var(--tinta);
+    transition: transform 0.4s, background-color 0.3s, color 0.3s;
+  }
+  .sobre-foto {
+    position: fixed;
+    inset: 0 0 auto;
+  }
+  /* Sem JS ele não sabe quando a foto acabou: fica nela em vez de acompanhar. */
+  @media (scripting: none) {
+    .sobre-foto {
+      position: absolute;
+    }
+  }
+  .topo[data-solido='false']:not(:has(.menu[open])) {
+    background: transparent;
+    color: var(--cal);
+    --foco: var(--cunhal);
+  }
+  /* Sombra da mata atrás do texto enquanto o topo está sobre a foto. */
+  .topo[data-solido='false']::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -50px;
+    z-index: -1;
+    background: linear-gradient(
+      color-mix(in srgb, var(--mata) 85%, transparent),
+      color-mix(in srgb, var(--mata) 65%, transparent) 55%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  .topo[data-solido='false']:has(.menu[open])::before {
+    display: none;
+  }
+  .topo.some:not(:focus-within) {
+    transform: translateY(-110%);
+  }
+  .nome {
+    font: 400 1.65rem/1 var(--fonte-titulo);
+    padding: 10px 0;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  .linha {
+    display: none;
+    gap: clamp(18px, 2vw, 28px);
+  }
+  .linha a {
+    display: block;
+    padding: 10px 0;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu[open] summary {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+  }
+  .menu ul {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0 var(--margem) var(--e3);
+    background: var(--cal);
+  }
+  .menu li {
+    border-top: 1.5px solid var(--linha);
+  }
+  .menu li a {
+    display: block;
+    padding: 0.7em 0;
+    font: 400 var(--t-h3) / 1.2 var(--fonte-titulo);
+    text-decoration: none;
+  }
+  nav :global(.botao) {
+    min-height: 46px;
+    padding-inline: 1.1em;
+    white-space: nowrap;
+  }
+  @media (min-width: 900px) {
+    .linha {
+      display: flex;
+    }
+    .menu {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    .nome {
+      font-size: 1.4rem;
+    }
+    nav {
+      font-size: 1rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .topo {
+      gap: 8px;
+    }
+    .nome {
+      font-size: 1.2rem;
+    }
+    nav {
+      gap: 10px;
+    }
+    nav :global(.botao) {
+      padding-inline: 0.8em;
+    }
+  }
+</style>

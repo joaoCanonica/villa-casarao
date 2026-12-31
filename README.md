@@ -20,3 +20,7 @@ Site estático em Astro. As regras do projeto estão em `CLAUDE.md`, e a sequên
 ## Pastas fora do site
 
 `docs/` e `prototipo/` são referência. `assets/` e `videos/` são os originais, e o site usa só `src/assets/` e `public/`.
+
+## Sistema visual
+
+Com `pnpm dev`, abra `/_sistema`. A rota não existe no build. Cor só em `src/styles/tokens.css`: `pnpm test` falha se aparecer cor em outro arquivo ou buganvília fora do botão.

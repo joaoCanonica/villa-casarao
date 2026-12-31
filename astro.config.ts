@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import type { AstroIntegration } from 'astro';
 import { villa } from './src/config/villa.ts';
 import { publico } from './src/lib/campo.ts';
@@ -23,11 +23,39 @@ const travaDeProducao: AstroIntegration = {
   },
 };
 
+/** /_sistema existe só no `pnpm dev`: a rota nem é registrada no build. */
+const paginaDoSistema: AstroIntegration = {
+  name: 'pagina-do-sistema',
+  hooks: {
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command === 'dev') injectRoute({ pattern: '/_sistema', entrypoint: './src/sistema/Sistema.astro' });
+    },
+  },
+};
+
 const dominio = publico(villa.dominio);
 
 export default defineConfig({
   output: 'static',
   ...(dominio ? { site: dominio } : {}),
-  integrations: [travaDeProducao],
+  integrations: [travaDeProducao, paginaDoSistema],
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Rosarivo',
+      cssVariable: '--fonte-titulo',
+      fallbacks: ['serif'],
+      options: { variants: [{ src: ['./src/assets/fontes/rosarivo-latin-400-normal.woff2'], weight: 400, style: 'normal' }] },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Ysabeau Office',
+      cssVariable: '--fonte-texto',
+      fallbacks: ['sans-serif'],
+      options: {
+        variants: [{ src: ['./src/assets/fontes/ysabeau-office-latin-wght-normal.woff2'], weight: '100 1000', style: 'normal' }],
+      },
+    },
+  ],
   devToolbar: { enabled: false },
 });

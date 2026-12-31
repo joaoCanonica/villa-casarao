@@ -1,0 +1,95 @@
+---
+/** Faixa de borda a borda. O tom troca fundo, texto, linhas e foco de tudo que está dentro. */
+type Props = {
+  id?: string;
+  titulo: string;
+  nivel?: 1 | 2;
+  tom?: 'cal' | 'cal2' | 'mata' | 'cunhal' | 'foto';
+  /** "lado" põe o título à esquerda e o conteúdo à direita. */
+  arranjo?: 'pilha' | 'lado';
+};
+const { id, titulo, nivel = 2, tom = 'cal', arranjo = 'pilha' } = Astro.props;
+const Titulo = nivel === 1 ? 'h1' : 'h2';
+---
+
+<section id={id} class:list={['faixa', tom, arranjo]}>
+  {tom === 'foto' && <div class="fundo"><slot name="fundo" /></div>}
+  <header>
+    <Titulo class="titulo">{titulo}</Titulo>
+    <slot name="abertura" />
+  </header>
+  <div class="miolo"><slot /></div>
+</section>
+
+<style>
+  .faixa {
+    position: relative;
+    display: grid;
+    gap: var(--e4);
+    padding: var(--e5) var(--margem);
+    background: var(--fundo);
+    color: var(--texto);
+    --linha: color-mix(in srgb, var(--texto) 22%, transparent);
+  }
+  .cal2 {
+    --fundo: var(--cal2);
+  }
+  .mata,
+  .foto {
+    --fundo: var(--mata);
+    --texto: var(--cal);
+    --texto2: var(--cal2);
+    --foco: var(--cunhal);
+  }
+  .cunhal {
+    --fundo: var(--cunhal);
+    --texto: var(--mata);
+    --texto2: var(--mata);
+    --foco: var(--mata);
+  }
+  header {
+    display: grid;
+    gap: var(--e3);
+    align-content: start;
+    max-width: 62rem;
+  }
+  .titulo {
+    max-width: 14em;
+  }
+  header :global(p) {
+    max-width: 34em;
+  }
+  .miolo {
+    min-width: 0;
+  }
+  .foto {
+    min-height: 88svh;
+    align-content: end;
+    overflow: hidden;
+    gap: var(--e3);
+  }
+  .foto > :not(.fundo) {
+    position: relative;
+  }
+  .fundo {
+    position: absolute;
+    inset: 0;
+  }
+  .fundo :global(:is(img, video)) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fundo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 20%, color-mix(in srgb, var(--mata) 88%, transparent) 72%);
+  }
+  @media (min-width: 900px) {
+    .lado {
+      grid-template-columns: 0.8fr 1.2fr;
+      column-gap: clamp(30px, 6vw, 100px);
+    }
+  }
+</style>

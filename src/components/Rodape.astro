@@ -1,0 +1,87 @@
+---
+import { villa } from '../config/villa';
+import { publico } from '../lib/campo';
+import { linkWhatsApp, telefone } from '../lib/contato';
+
+const e = publico(villa.endereco);
+const google = publico(villa.google);
+const instagram = publico(villa.instagram);
+const atendimento = publico(villa.atendimento);
+const principal = telefone(villa.whatsapp);
+const alternativo = telefone(villa.whatsappAlternativo);
+const fixo = telefone(villa.telefoneFixo);
+---
+
+<footer>
+  <p class="nome">Villa Casarão</p>
+  <div class="colunas">
+    {
+      e && (
+        <address>
+          {e.rua}, {e.numero}
+          <br />
+          {e.bairro}, {e.cidade}/{e.uf}
+          <br />
+          {e.cep}
+          {google && (
+            <a class="mapa" href={google.link}>
+              Ver no mapa
+            </a>
+          )}
+        </address>
+      )
+    }
+    <ul>
+      {principal && <li>WhatsApp <a href={linkWhatsApp({ tipo: 'visita' })}>{principal.texto}</a></li>}
+      {alternativo && <li>WhatsApp <a href={linkWhatsApp({ tipo: 'visita' }, 'alternativa')}>{alternativo.texto}</a></li>}
+      {fixo && <li>Telefone <a href={fixo.link}>{fixo.texto}</a></li>}
+      {instagram && <li>Instagram <a href={instagram}>@villa_casarao</a></li>}
+    </ul>
+    <p>
+      {atendimento && <>Atendimento {atendimento}.<br /></>}
+      Site feito pela WAXLO.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    --texto: var(--cal);
+    --foco: var(--cunhal);
+    padding: var(--e4) var(--margem);
+    background: var(--mata);
+    color: var(--texto);
+  }
+  .nome {
+    font: 400 var(--t-h2) / 1.06 var(--fonte-titulo);
+    letter-spacing: -0.012em;
+  }
+  .colunas {
+    display: grid;
+    gap: var(--e3) var(--e4);
+    margin-top: var(--e3);
+    color: var(--cal2);
+  }
+  address {
+    font-style: normal;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li a,
+  .mapa {
+    display: inline-block;
+    padding: 5px 0;
+    color: var(--cal);
+    font-weight: 600;
+  }
+  .mapa {
+    display: table;
+  }
+  @media (min-width: 900px) {
+    .colunas {
+      grid-template-columns: 1.2fr 1.2fr 1fr;
+    }
+  }
+</style>
